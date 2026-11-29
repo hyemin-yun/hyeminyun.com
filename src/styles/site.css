@@ -130,7 +130,7 @@
 
 .work-row__desc { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .work-row__desc--stack { justify-content: flex-start; }
-.work-row__desc .body-m { max-width: 400px; }
+.work-row__desc .body-m { max-width: 400px; text-wrap: balance; } /* 마지막 줄에 한 단어만 떨어지지 않게 */
 .work-row__meta { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }

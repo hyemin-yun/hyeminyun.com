@@ -111,6 +111,7 @@ export const WORK: WorkCase[] = [
     tags: ['Web', 'Copy'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
     org: 'Cocode · 배포됨',
+    highlight: '10개 언어',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
     meta: [
@@ -147,7 +148,7 @@ export const WORK: WorkCase[] = [
     heroTitle: 'Fainders ERP',
     heroLabel: 'Workflow · Field QA',
     heroPill: '무인매장 운영 흐름',
-    dates: ['2023', '~ 24'],
+    dates: ['2023', '~ 2024'],
     tags: ['Workflow', 'Field QA'],
     summary: '바코드로 상품을 찾고 필요한 업무로 잇는 무인매장 운영 흐름',
     org: 'Fainders.AI',
@@ -168,15 +169,15 @@ export const WORK: WorkCase[] = [
     heroTitle: 'Norric',
     heroLabel: 'Rules · UX writing',
     heroPill: '협업 알림과 기록 규칙',
-    dates: ['2026', '~ 05'],
+    dates: ['2026.02', '~ 05'],
     tags: ['Rules', 'UX writing'],
     summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
-    org: 'Norric · Intern',
+    org: 'Norric · New York',
     overviewLead:
-      '기관투자자의 실사 질의서(DDQ)를 자동화하는 뉴욕 기반 SaaS에서 인턴으로 일했습니다. 여러 화면에 걸쳐 적용되는 규칙을 정리하는 일을 주로 맡았습니다.',
+      '기관투자자의 실사 질의서(DDQ)를 자동화하는 뉴욕 기반 SaaS에서 일했습니다. 여러 화면에 걸쳐 적용되는 규칙을 정리하는 일을 주로 맡았습니다.',
     meta: [
       { label: 'Period', value: '2026.02 ~ 2026.05' },
-      { label: 'Role', value: 'Product Designer, Intern' },
+      { label: 'Role', value: 'Product Designer' },
       { label: 'Status', value: '출시 여부 확인 필요', unconfirmed: true },
     ],
   },
