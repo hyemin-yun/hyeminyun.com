@@ -174,18 +174,28 @@
   font-weight: 500;
   font-size: var(--fs-label);
   letter-spacing: -0.02em;
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--ink);
+  /* 파란 링크 대신: 검정 글자 + 네온 형광펜 밑줄 (작업 단어 = 라임, 성격 단어 = 시안) */
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 1px;
+  text-decoration-skip-ink: none;
   white-space: nowrap;
 }
+
+.clue--work .clue__link { text-decoration-color: var(--work); }
+.clue--trait .clue__link { text-decoration-color: var(--trait); }
 
 .clue__link--hidden {
   /* 글자는 숨기고 줄 전체를 덮는 ::after만 남김 */
   margin-left: -10px;
 }
 
+/* 줄에 마우스를 올리면 배경이 네온으로 칠해지니, 밑줄은 검정으로 바꿔 보이게 */
+.clue.is-active .clue__link,
 .clue__link:hover {
-  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
@@ -278,11 +288,6 @@
   content: '';
   position: absolute;
   inset: 0;
-}
-
-.clue.is-active .clue__link {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
