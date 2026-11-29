@@ -2,15 +2,15 @@
    값은 Figma "Wireframe v0.4 · 실제 화면" 토큰 기준 (좌우 여백 24px, 3열 456 / 464 / 나머지). */
 
 /* ── 글자 스타일 (Figma 텍스트 스타일 이름과 맞춤) ── */
-.h1 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 400; word-break: keep-all; }
+.h1 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 400; word-break: keep-all; overflow-wrap: anywhere; }
 .h2 { margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 400; }
 .display { margin: 0; font-size: clamp(72px, 13.9vw, 200px); line-height: 0.88; letter-spacing: -0.035em; font-weight: 400; text-align: center; word-break: keep-all; }
 .display-sm { font-size: clamp(40px, 6vw, 96px); line-height: 1; letter-spacing: -0.035em; }
-.body-l { margin: 0; font-size: 18px; line-height: 1.5; letter-spacing: -0.005em; word-break: keep-all; }
-.body-m { margin: 0; font-size: 14px; line-height: 1.5; letter-spacing: -0.002em; font-weight: 400; word-break: keep-all; }
-.body-s { margin: 0; font-size: 12px; line-height: 1.5; word-break: keep-all; }
-.mono-l { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.3; letter-spacing: 0; font-weight: 400; }
-.mono-s { margin: 0; font-family: var(--font-mono); font-size: 10px; line-height: 1.3; letter-spacing: 0; font-weight: 400; }
+.body-l { margin: 0; font-size: var(--fs-lead); line-height: 1.5; letter-spacing: -0.005em; word-break: keep-all; }
+.body-m { margin: 0; font-size: var(--fs-body); line-height: 1.5; letter-spacing: -0.002em; font-weight: 400; word-break: keep-all; }
+.body-s { margin: 0; font-size: var(--fs-body); line-height: 1.5; word-break: keep-all; }
+.mono-l { margin: 0; font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.3; letter-spacing: 0; font-weight: 400; }
+.mono-s { margin: 0; font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.3; letter-spacing: 0; font-weight: 400; }
 .muted { color: var(--text-muted); }
 
 /* 대소문자 규칙: 대문자는 퍼즐 낱말과 짧은 라벨(WORK, (01), (ABOUT), 태그, 표 항목 이름)에만.
@@ -30,7 +30,7 @@
   align-items: flex-start;
   justify-content: space-between;
   font-family: var(--font-helvetica);
-  font-size: 12px;
+  font-size: var(--fs-label);
 }
 
 .page__header { padding-block: 36px 0; }
@@ -82,11 +82,11 @@
 /* ── Statement ── */
 .statement {
   display: grid;
-  grid-template-columns: 456px 1fr;
+  grid-template-columns: 456px minmax(0, 1fr);
   gap: 16px;
   padding-block: 200px;
 }
-.statement__text { display: flex; flex-direction: column; gap: 40px; }
+.statement__text { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 
 /* ── Work 목록 ── */
 .work-list { padding-bottom: 160px; }
@@ -96,7 +96,7 @@
 .work-row {
   position: relative;
   display: grid;
-  grid-template-columns: 456px 464px 1fr;
+  grid-template-columns: 456px 464px minmax(0, 1fr);
   border-top: 1px solid var(--line);
   transition: background-color 0.15s ease;
 }
@@ -212,7 +212,7 @@
   border-radius: 999px;
   background: var(--text);
   color: #fff;
-  font-size: 18px;
+  font-size: var(--fs-lead);
   line-height: 1.5;
   text-decoration: none;
 }
@@ -232,13 +232,13 @@
 .case-hero { display: flex; flex-direction: column; gap: 32px; padding-block: 64px 32px; }
 .case-hero__strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .case-hero__note { text-align: center; }
-.pill-lg { margin: 0; padding: 14px 28px; border: 1px solid var(--line); border-radius: 999px; font-size: 18px; line-height: 1.5; word-break: keep-all; }
+.pill-lg { margin: 0; padding: 14px 28px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-lead); line-height: 1.5; word-break: keep-all; }
 
 .case-visual { height: min(56vw, 860px); margin-bottom: 80px; background: var(--surface); }
 
 .overview {
   display: grid;
-  grid-template-columns: 456px 456px 1fr;
+  grid-template-columns: 456px 456px minmax(0, 1fr);
   gap: 16px;
   padding-bottom: 160px;
 }
@@ -260,22 +260,22 @@
 .next-case__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* ── About ── */
-.about-intro { display: grid; grid-template-columns: 456px 1fr; gap: 16px; padding-block: 120px 200px; }
+.about-intro { display: grid; grid-template-columns: 456px minmax(0, 1fr); gap: 16px; padding-block: 120px 200px; }
 .about-intro__portrait { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .about-intro__photo { aspect-ratio: 4 / 5; border-radius: 0; }
-.about-intro__text { display: flex; flex-direction: column; gap: 48px; }
+.about-intro__text { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 .about-intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); gap: 16px; }
 .about-block { padding-bottom: 160px; }
 
 .edu-list { margin: 0; padding: 0; list-style: none; }
-.edu-row { display: grid; grid-template-columns: 456px 1fr auto; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.edu-row { display: grid; grid-template-columns: 456px minmax(0, 1fr) auto; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
 
 /* ── Colophon ── */
-.colophon-strip { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding-block: 80px 160px; }
+.colophon-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-block: 80px 160px; }
 .colophon-strip h1 { font-weight: 400; }
 .colophon-strip__visual { height: 420px; background: var(--surface); text-align: center; padding: 16px; }
 .step-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.step-row { display: grid; grid-template-columns: 456px 456px 1fr; gap: 16px; align-items: center; padding-block: 14px; border-top: 1px solid var(--line); }
+.step-row { display: grid; grid-template-columns: 456px 456px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 14px; border-top: 1px solid var(--line); }
 .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .two-up__item { height: 420px; background: var(--surface); border-radius: 24px; }
 
@@ -285,13 +285,13 @@
 @media (max-width: 1100px) {
   .statement,
   .about-intro,
-  .colophon-strip { grid-template-columns: 1fr; }
+  .colophon-strip { grid-template-columns: minmax(0, 1fr); }
   .statement { padding-block: 120px; }
 
-  .work-row { grid-template-columns: 200px 1fr 1fr; }
+  .work-row { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); }
   .work-row__thumb { width: 96px; height: 76px; }
 
-  .overview { grid-template-columns: 1fr 1fr; }
+  .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .overview .mono-l { grid-column: 1 / -1; }
 
   .card-grid--4 { grid-template-columns: repeat(2, 1fr); }
@@ -315,7 +315,7 @@
   .work-row__title,
   .work-row__desc { padding: 0; border: 0; }
   .work-row__date { padding-right: 0; align-items: center; }
-  .work-row__years { flex-direction: row; gap: 8px; font-size: 16px; }
+  .work-row__years { flex-direction: row; gap: 8px; font-size: var(--fs-lead); }
   .work-row__title { gap: 12px; }
 
   .card-grid--3,
@@ -332,11 +332,11 @@
   .contact__card { gap: 96px; padding: 24px 20px; }
   .contact__bottom { flex-direction: column; align-items: flex-start; }
   .contact__buttons { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
-  .pill-btn { font-size: 15px; padding: 10px 20px; }
+  .pill-btn { font-size: var(--fs-body); padding: 10px 20px; }
   .site-footer { flex-wrap: wrap; row-gap: 8px; }
 
   .case-hero__strip { justify-content: center; }
-  .pill-lg { font-size: 15px; padding: 10px 20px; }
+  .pill-lg { font-size: var(--fs-body); padding: 10px 20px; }
 
   .step-row { grid-template-columns: 40px 1fr; }
   .step-row .body-m { grid-column: 2; }

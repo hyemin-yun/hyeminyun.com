@@ -101,7 +101,7 @@
   top: 2.5px;
   left: 3.5px;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8px; /* 칸 안 번호: 칸 크기 때문에 라벨보다 작게 둔 유일한 예외 */
   line-height: normal;
   color: #333336;
 }
@@ -152,7 +152,7 @@
 .clue__num {
   flex-shrink: 0;
   min-width: 8px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--muted);
 }
 
@@ -160,7 +160,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1.5;
   letter-spacing: -0.02em;
   word-break: keep-all; /* 한국어는 단어 단위로 줄바꿈 */
@@ -170,7 +170,7 @@
 .clue__link {
   flex-shrink: 0;
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: -0.02em;
   color: var(--accent);
   text-decoration: none;
@@ -222,7 +222,7 @@
   .crossword__num {
     top: 1.5px;
     left: 2.5px;
-    font-size: 6px;
+    font-size: 7px;
   }
 
   .clues {
