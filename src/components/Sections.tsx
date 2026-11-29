@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
-import { CONTACT_LINE, CONTACT_LINKS, HOW_I_WORK, STATEMENT, TOOLS } from '../content/site'
+import { CONTACT_LINE, CONTACT_LINKS, PRINCIPLES, STATEMENT, TOOLS } from '../content/site'
 
 /* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
 
@@ -153,21 +153,32 @@ export function ToolsGrid() {
   )
 }
 
-export function HowIWork() {
+// 일하는 원칙 4가지. 칸마다 근거 한 줄과 해당 케이스 링크 (칸 전체가 링크)
+export function Principles() {
   return (
-    <section className="how page-pad" id="how-i-work">
-      <SectionHead title="How I work" aside={<p className="mono-l muted">(0{HOW_I_WORK.length})</p>} />
+    <section className="principles page-pad" id="principles">
+      <SectionHead title="Principles" aside={<p className="mono-l muted">(0{PRINCIPLES.length})</p>} />
       <ol className="card-grid card-grid--4">
-        {HOW_I_WORK.map((s) => (
-          <li key={s.n} className="card card--how">
-            <div className="card__top mono-s">
-              <span>({s.n})</span>
-              <span>{s.title}</span>
-            </div>
-            <Placeholder label="illustration" className="card__visual card__visual--tall" />
-            <p className="body-m">{s.text}</p>
-          </li>
-        ))}
+        {PRINCIPLES.map((p) => {
+          const item = WORK.find((w) => w.slug === p.case)
+          return (
+            <li key={p.n} className="card card--principle">
+              <div className="card__top mono-s">
+                <span>({p.n})</span>
+                <span className="muted">{p.label}</span>
+              </div>
+              <div className="principle__body">
+                <h3 className="h2">{p.title}</h3>
+                <p className="body-m">{p.proof}</p>
+              </div>
+              {item && (
+                <Link className="card__link mono-l principle__link" to={`/work/${item.slug}`}>
+                  {item.title} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </li>
+          )
+        })}
       </ol>
     </section>
   )

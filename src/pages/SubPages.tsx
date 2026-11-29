@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
-import { ContactSection, HowIWork, Placeholder, ProfilePhoto, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
+import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
@@ -240,7 +240,7 @@ export function AboutPage() {
         ))}
       </section>
 
-      <HowIWork />
+      <Principles />
       <ContactSection />
     </PageShell>
   )

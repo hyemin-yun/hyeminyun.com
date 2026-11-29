@@ -35,11 +35,12 @@ export const TOOLS: Tool[] = [
   },
 ]
 
-export const HOW_I_WORK = [
-  { n: '01', title: 'Flow & rules', text: '흐름과 규칙부터 설계' },
-  { n: '02', title: 'System', text: '토큰·컴포넌트로 정리' },
-  { n: '03', title: 'Build with AI', text: 'AI로 구현하고 검수' },
-  { n: '04', title: 'QA & docs', text: 'QA와 문서로 마무리' },
+// 일하는 원칙. 각 칸은 근거가 되는 케이스로 연결돼요. 수치는 케이스에서 확인된 것만 써요.
+export const PRINCIPLES = [
+  { n: '01', label: 'Fewer steps', title: '단계를 줄인다', proof: '무인매장 ERP 6단계 → 3단계', case: 'store-operations-flow' },
+  { n: '02', label: 'Edge cases', title: '예외까지 설계한다', proof: '화면 106, 연결 727, 끊김 0', case: 'meetswap' },
+  { n: '03', label: 'Pixel check', title: '1px까지 확인한다', proof: '26구역 픽셀 비교로 라이브러리 복구', case: 'cocode-ide' },
+  { n: '04', label: 'Constraints', title: '제약 안에서 푼다', proof: 'iOS AlarmKit 제약 속 알람 설계', case: 'miracle-alarm' },
 ]
 
 export const ABOUT = {
