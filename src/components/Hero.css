@@ -69,11 +69,11 @@
   grid-template-columns: repeat(var(--cols), var(--cell));
   grid-template-rows: repeat(var(--rows), var(--cell));
   margin-top: 74px;
-  /* 퍼즐 뒤 11×10 배경 그리드. 1px 여백은 맨 오른쪽·아래 선이 들어갈 자리 */
-  padding: 0 1px 1px 0;
+  /* 퍼즐 뒤 11×10 배경 그리드. 오른쪽·아래 얇은 여백은 맨 오른쪽·아래 선이 들어갈 자리 */
+  padding: 0 var(--hairline) var(--hairline) 0;
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--grid-line) var(--hairline), transparent var(--hairline));
   background-size: var(--cell) var(--cell);
 }
 
@@ -81,11 +81,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  /* 칸을 1px 더 크게 만들어 옆·아래 칸과 테두리가 겹치게 → 선이 두 겹(2px)이 되지 않아요 */
-  width: calc(var(--cell) + 1px);
-  height: calc(var(--cell) + 1px);
+  /* 칸을 선 두께만큼 더 크게 만들어 옆·아래 칸과 테두리가 겹치게 → 선이 두 겹이 되지 않아요 */
+  width: calc(var(--cell) + var(--hairline));
+  height: calc(var(--cell) + var(--hairline));
   background: var(--bg);
-  border: 1px solid var(--cell-line);
+  border: var(--hairline) solid var(--cell-line);
   color: var(--cell-line);
 }
 
@@ -145,7 +145,7 @@
   gap: 10px;
   padding: 4px 12px 4px 10px;
   background: var(--bg);
-  border: 1px solid var(--ink);
+  border: var(--hairline) solid var(--ink);
   font-family: var(--font-sans);
 }
 

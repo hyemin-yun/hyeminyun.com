@@ -20,6 +20,7 @@
   --work: #ffd9e3;
   --trait: #d8e6ff;
   --grid-line: #e9e9ec; /* 퍼즐 뒤 배경 그리드 선 */
+  --hairline: 0.5px; /* 퍼즐 칸·배경 그리드·단서 박스 선 두께 */
 
   /* 글꼴: Figma에서 쓴 서체 → 웹에서 쓸 수 있는 서체 */
   /* Helvetica와 모노 라벨 자리는 Arimo 하나로 통일 (Figma와 같은 웹 폰트, 자간 0) */
