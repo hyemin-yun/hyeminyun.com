@@ -11,7 +11,7 @@ function ClueList({ direction }: { direction: Direction }) {
       </h2>
       <ol className="clues__list">
         {words.map((w) => (
-          <li key={w.number} className="clue" data-obstacle>
+          <li key={w.number} className="clue">
             <span className="clue__num">{w.number}</span>
             <p className="clue__text">
               {/* 화면엔 안 보이지만 스크린리더는 정답 단어도 함께 읽어요 */}

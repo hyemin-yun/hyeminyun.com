@@ -39,7 +39,6 @@ export function Crossword() {
         <div
           key={`${cell.row}-${cell.col}`}
           className="crossword__cell"
-          data-obstacle
           style={{ gridRow: cell.row + 1, gridColumn: cell.col + 1 }}
         >
           {cell.number !== undefined && (

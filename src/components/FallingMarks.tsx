@@ -5,8 +5,8 @@ import { useEffect, useRef, type RefObject } from 'react'
 
   어떻게 움직이나 (아주 단순한 물리):
   - 별표 하나 = 동그라미 하나로 계산해요. 모양은 별표지만 부딪힘은 원으로 처리하면 훨씬 가볍거든요.
-  - 매 프레임마다 중력으로 아래로 빨라지고, 다른 별표·바닥·벽·[data-obstacle] 요소(퍼즐 칸, 단서 박스)와
-    겹치면 밀어내요.
+  - 매 프레임마다 중력으로 아래로 빨라지고, 다른 별표·바닥·벽과 겹치면 밀어내요.
+  - 퍼즐 칸과 단서 박스에는 걸리지 않고 그 뒤(배경)로 지나가 바닥에 쌓여요.
   - 모두 멈추면 애니메이션 루프를 꺼서 배터리를 아껴요.
   - 화면을 다시 그리는 건 React가 아니라 img의 transform을 직접 바꿔서 해요. 1초에 60번 리렌더하면 느려지니까요.
   - prefers-reduced-motion(동작 줄이기)이 켜져 있으면 결과를 미리 계산해서 처음부터 쌓인 모습만 보여 줘요.
@@ -20,8 +20,6 @@ const SPIN_DAMPING = 0.985 // 매 계산마다 회전을 줄이는 비율 (작�
 const STEP = 1 / 120 // 물리 계산 한 번의 시간 (초)
 const RESTITUTION = 0.18 // 튕기는 정도 (0 = 안 튕김)
 const MAX_MARKS = 20
-
-type Rect = { left: number; top: number; right: number; bottom: number }
 
 type Body = {
   x: number
@@ -59,7 +57,7 @@ function createBody(x: number, y: number, size: number): Body {
   }
 }
 
-function step(bodies: Body[], obstacles: Rect[], width: number, height: number) {
+function step(bodies: Body[], width: number, height: number) {
   for (const b of bodies) {
     b.vy = Math.min(b.vy + GRAVITY * STEP, MAX_FALL_SPEED)
     b.x += b.vx * STEP
@@ -112,33 +110,6 @@ function step(bodies: Body[], obstacles: Rect[], width: number, height: number) 
     }
 
     for (const b of bodies) {
-      // 퍼즐 칸·단서 박스 (사각형)
-      for (const o of obstacles) {
-        const cx = Math.max(o.left, Math.min(b.x, o.right))
-        const cy = Math.max(o.top, Math.min(b.y, o.bottom))
-        const dx = b.x - cx
-        const dy = b.y - cy
-        const d2 = dx * dx + dy * dy
-        if (d2 >= b.r * b.r) continue
-        let nx: number
-        let ny: number
-        let depth: number
-        if (d2 === 0) {
-          // 중심이 사각형 안에 들어온 경우: 위로 꺼내기
-          nx = 0
-          ny = -1
-          depth = b.y - o.top + b.r
-        } else {
-          const d = Math.sqrt(d2)
-          nx = dx / d
-          ny = dy / d
-          depth = b.r - d
-        }
-        b.x += nx * depth
-        b.y += ny * depth
-        settleAgainst(b, nx, ny)
-      }
-
       // 바닥
       if (b.y + b.r > height) {
         b.y = height - b.r
@@ -156,7 +127,7 @@ function step(bodies: Body[], obstacles: Rect[], width: number, height: number) 
   }
 }
 
-// 고정된 면(바닥, 칸)에 닿았을 때: 튕기고, 마찰로 느려지고, 굴러가는 만큼 돈다
+// 고정된 면(바닥)에 닿았을 때: 튕기고, 마찰로 느려지고, 굴러가는 만큼 돈다
 function settleAgainst(b: Body, nx: number, ny: number) {
   const vn = b.vx * nx + b.vy * ny
   if (vn < 0) {
@@ -194,7 +165,6 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let width = container.clientWidth
     let height = container.clientHeight
-    let obstacles: Rect[] = []
     const bodies: Body[] = []
     let raf = 0
     let last = 0
@@ -204,16 +174,6 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     const measure = () => {
       width = container.clientWidth
       height = container.clientHeight
-      const base = container.getBoundingClientRect()
-      obstacles = [...container.querySelectorAll<HTMLElement>('[data-obstacle]')].map((el) => {
-        const r = el.getBoundingClientRect()
-        return {
-          left: r.left - base.left,
-          top: r.top - base.top,
-          right: r.right - base.left,
-          bottom: r.bottom - base.top,
-        }
-      })
     }
 
     const addMark = (x: number, y: number) => {
@@ -238,7 +198,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
       last = now
       acc += dt
       while (acc >= STEP) {
-        step(bodies, obstacles, width, height)
+        step(bodies, width, height)
         acc -= STEP
       }
       bodies.forEach(render)
@@ -255,12 +215,12 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
 
     const settleInstantly = () => {
       for (let i = 0; i < 2400 && !(i > 30 && isResting(bodies)); i++) {
-        step(bodies, obstacles, width, height)
+        step(bodies, width, height)
       }
       bodies.forEach(render)
     }
 
-    // 웹폰트가 늦게 들어오면 칸 위치가 바뀌니 폰트 로딩 뒤에 시작
+    // 웹폰트가 늦게 들어오면 히어로 높이(=바닥 위치)가 바뀌니 폰트 로딩 뒤에 시작
     let cancelled = false
     const timers: number[] = []
     document.fonts.ready.then(() => {
@@ -285,7 +245,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
       if (reduceMotion.matches) settleInstantly()
     })
 
-    // 화면 크기가 바뀌면 칸 위치를 다시 재고 더미를 다시 정리
+    // 화면 크기가 바뀌면 바닥·벽 위치를 다시 재고 더미를 다시 정리
     const resize = new ResizeObserver(() => {
       measure()
       if (reduceMotion.matches) settleInstantly()
