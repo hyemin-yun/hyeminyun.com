@@ -84,14 +84,14 @@
   display: grid;
   grid-template-columns: 456px minmax(0, 1fr);
   gap: 16px;
-  padding-block: 200px;
+  padding-block: var(--space-section);
 }
 .statement__text { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 
 /* ── Work 목록 ── */
-.work-list { padding-bottom: 160px; }
+.work-list { padding-bottom: var(--space-section); }
 .work-list__rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.work-list__short-head { padding-top: 120px; }
+.work-list__short-head { padding-top: calc(var(--space-section) * 0.6); }
 
 .work-row {
   position: relative;
@@ -137,8 +137,8 @@
 .pill { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; }
 
 /* ── 카드 그리드 (Tools, How I work, Capabilities) ── */
-.tools { padding-bottom: 160px; }
-.how { padding-top: 160px; }
+.tools { padding-bottom: var(--space-section); }
+.how { padding-top: 0; }
 
 .card-grid {
   display: grid;
@@ -178,13 +178,13 @@
 .card__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 
 /* ── Contact: 사이트 톤에 맞춘 차분한 버전 (라벨 + 큰 문장 + 0.5px 선 목록) ── */
-.contact { padding-block: 160px 24px; }
+.contact { padding-block: var(--space-section) 32px; }
 
 .contact__intro {
   display: grid;
   grid-template-columns: 456px minmax(0, 1fr);
   gap: 16px;
-  padding-bottom: 80px;
+  padding-bottom: 160px;
 }
 
 .contact__list { margin: 0; padding: 0; list-style: none; border-bottom: var(--hairline) solid var(--line); }
@@ -195,7 +195,7 @@
   grid-template-columns: 456px minmax(0, 1fr);
   gap: 16px;
   align-items: center;
-  padding-block: 16px;
+  padding-block: 28px;
   border-top: var(--hairline) solid var(--line);
   transition: background-color 0.15s ease;
 }
@@ -210,7 +210,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 20px;
+  padding-top: 64px;
 }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover,
@@ -253,7 +253,7 @@
 .about-intro__photo { aspect-ratio: 4 / 5; border-radius: 0; }
 .about-intro__text { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 .about-intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); gap: 16px; }
-.about-block { padding-bottom: 160px; }
+.about-block { padding-bottom: var(--space-section); }
 
 .edu-list { margin: 0; padding: 0; list-style: none; }
 .edu-row { display: grid; grid-template-columns: 456px minmax(0, 1fr) auto; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
@@ -275,7 +275,7 @@
   .about-intro,
   .colophon-strip,
   .contact__intro { grid-template-columns: minmax(0, 1fr); }
-  .statement { padding-block: 120px; }
+
 
   .work-row { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); }
   .work-row__thumb { width: 96px; height: 76px; }
@@ -294,6 +294,7 @@
 
 /* ── 모바일 ── */
 @media (max-width: 700px) {
+  :root { --space-section: 120px; }
   .page-pad { padding-inline: 19px; }
   .page__header { padding-top: 24px; }
   .site-header__nav { gap: 14px; }
@@ -318,10 +319,11 @@
   .two-up { grid-template-columns: 1fr; }
   .overview { padding-bottom: 96px; }
 
-  .contact { padding-top: 96px; }
+  .contact { padding-top: var(--space-section); }
   .contact__intro,
   .contact__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .contact__intro { padding-bottom: 48px; }
+  .contact__intro { padding-bottom: 96px; }
+  .contact__row { padding-block: 20px; }
   .site-footer { flex-wrap: wrap; row-gap: 8px; }
 
   .case-hero__strip { justify-content: center; }
