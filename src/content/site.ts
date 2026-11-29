@@ -56,7 +56,7 @@ export const ABOUT = {
       company: 'Cocode',
       role: 'Lead Product Designer, Design Engineering',
       desc: '디자인과 코드를 잇는 CoUI 파이프라인, Cocode IDE, 클라이언트 앱, 회사 사이트 개편',
-      type: 'Full-time · Hybrid',
+      type: 'Full-time · AI App Builder · Hybrid',
     },
     {
       from: '2026.02',
@@ -72,7 +72,7 @@ export const ABOUT = {
       company: 'Fainders.AI',
       role: 'Product Designer',
       desc: 'AI 무인매장 Web·Mobile ERP, 키오스크와 입장 게이트, 전자영수증, 현장 QA',
-      type: 'Full-time',
+      type: 'Full-time · Retail Tech',
     },
   ],
   capabilities: [
