@@ -107,7 +107,7 @@ export const COLOPHON_STEPS = [
 
 // 연락처. href가 null이면 '링크 확인 필요'로 보여요 (Resume는 파일이 생기면 채우기).
 // display = 화면에 보일 글자 (예: 메일 주소). 없으면 label을 보여 줘요.
-export const CONTACT_LINE = ['사용자의 고민을 줄이는', '프로덕트 디자이너 윤혜민입니다.']
+export const CONTACT_LINE = ['보이지 않는 불편까지 찾아 고치는', '프로덕트 디자이너 윤혜민입니다.']
 
 export const CONTACT_LINKS: { label: string; href: string | null; display?: string }[] = [
   { label: 'Mail', href: 'mailto:yuigkdl@gmail.com', display: 'yuigkdl@gmail.com' },
