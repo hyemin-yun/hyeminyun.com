@@ -95,10 +95,12 @@ export const COLOPHON_STEPS = [
   { n: '05', title: 'Deploy & QA', text: '배포와 점검' },
 ]
 
-// 연락처 주소는 아직 정해지지 않아서 비워 뒀어요. 주소가 정해지면 href만 채우면 버튼이 살아나요.
+// 연락처. href가 null이면 '링크 확인 필요'로 보여요 (Resume는 파일이 생기면 채우기).
 // display = 화면에 보일 글자 (예: 메일 주소). 없으면 label을 보여 줘요.
+export const CONTACT_LINE = ['다음 팀을 찾고 있습니다.', '메일이 가장 빠릅니다.']
+
 export const CONTACT_LINKS: { label: string; href: string | null; display?: string }[] = [
-  { label: 'Mail', href: null },
-  { label: 'LinkedIn', href: null },
+  { label: 'Mail', href: 'mailto:yuigkdl@gmail.com', display: 'yuigkdl@gmail.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hyemin-yun-797a323b4/', display: 'linkedin.com/in/hyemin-yun' },
   { label: 'Resume', href: null },
 ]

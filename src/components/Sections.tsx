@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
-import { CONTACT_LINKS, HOW_I_WORK, STATEMENT, TOOLS } from '../content/site'
+import { CONTACT_LINE, CONTACT_LINKS, HOW_I_WORK, STATEMENT, TOOLS } from '../content/site'
 
 /* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
 
@@ -154,9 +154,9 @@ export function ContactSection() {
       <div className="contact__intro">
         <p className="mono-l muted caps">(Contact)</p>
         <h2 id="contact-title" className="h1">
-          프로젝트, 협업, 커피챗 무엇이든
+          {CONTACT_LINE[0]}
           <br />
-          편하게 연락 주세요.
+          {CONTACT_LINE[1]}
         </h2>
       </div>
       <ul className="contact__list">
@@ -164,7 +164,11 @@ export function ContactSection() {
           <li key={l.label} className={`contact__row${l.href ? '' : ' is-todo'}`}>
             <span className="mono-l caps">{l.label}</span>
             {l.href ? (
-              <a className="contact__link body-m" href={l.href} target="_blank" rel="noreferrer">
+              <a
+                className="contact__link body-m"
+                href={l.href}
+                {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
                 {l.display ?? l.label} <span aria-hidden="true">↗</span>
               </a>
             ) : (
