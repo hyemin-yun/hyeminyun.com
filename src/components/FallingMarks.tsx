@@ -20,6 +20,8 @@ const SPIN_DAMPING = 0.985 // 매 계산마다 회전을 줄이는 비율 (작�
 const STEP = 1 / 120 // 물리 계산 한 번의 시간 (초)
 const RESTITUTION = 0.18 // 튕기는 정도 (0 = 안 튕김)
 const MAX_MARKS = 20
+const PUSH_RATIO = 0.04 // 마우스 속도 중 별표에 전달되는 비율 (클수록 세게)
+const PUSH_MAX = 140 // 밀릴 때 최대 속도 px/s (클수록 빠르게)
 
 type Rect = { left: number; top: number; right: number; bottom: number }
 
@@ -307,7 +309,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     }
     container.addEventListener('pointerdown', onPointerDown)
 
-    // 마우스를 휙 지나가면 근처 별표가 밀려나요 (빠르게 움직일수록 세게)
+    // 마우스를 휙 지나가면 근처 별표가 아주 천천히 밀려나요 (혜민님 피드백: 너무 빠르지 않게)
     let lastPointer: { x: number; y: number; t: number } | null = null
     const onPointerMove = (e: PointerEvent) => {
       if (reduceMotion.matches || e.pointerType !== 'mouse') return
@@ -325,10 +327,10 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
           const dy = b.y - y
           const reach = b.r + 24
           if (dx * dx + dy * dy > reach * reach) continue
-          // 마우스 속도의 일부를 별표에 전달 (최대치 제한)
-          b.vx += Math.max(-900, Math.min(900, vx * 0.35))
-          b.vy += Math.max(-900, Math.min(900, vy * 0.35)) - 120
-          b.spin += (vx * 0.002) * (dy > 0 ? -1 : 1)
+          // 마우스 속도의 아주 작은 일부만 전달하고, 최대 속도도 낮게 묶어요
+          b.vx = Math.max(-PUSH_MAX, Math.min(PUSH_MAX, b.vx + vx * PUSH_RATIO))
+          b.vy = Math.max(-PUSH_MAX, Math.min(PUSH_MAX, b.vy + vy * PUSH_RATIO))
+          b.spin += vx * 0.0003 * (dy > 0 ? -1 : 1)
           pushed = true
         }
         if (pushed) wake()
