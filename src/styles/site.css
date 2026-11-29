@@ -271,7 +271,7 @@
 
 /* ── About ── */
 .about-intro { display: grid; grid-template-columns: 456px minmax(0, 1fr); gap: 16px; padding-block: 120px 200px; }
-.about-intro__portrait { margin: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; } /* 왼쪽 칸(456px)보다 좁게 둬서 오른쪽 글과 약 110px 띄움. 글은 다른 섹션과 같은 세로선에서 시작 */
+.about-intro__portrait { margin: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 416px; } /* 왼쪽 칸(456px)보다 조금 좁게 둬서 오른쪽 글과 56px 띄움. 글은 다른 섹션과 같은 세로선에서 시작 */
 .about-intro__photo { width: 100%; }
 .about-intro__text { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 .about-intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); gap: 16px; }
