@@ -21,6 +21,19 @@ function buildCells(): Cell[] {
 
 const CELLS = buildCells()
 
+// 손글씨 글자: 같은 글자도 3가지 버전(1~3)이 있어서 칸마다 돌려 가며 쓰고,
+// 기울기·위치를 칸마다 조금씩 다르게 줘서 사람이 직접 채운 것처럼 보이게 해요.
+// 매번 새로고침할 때 바뀌지 않도록 칸 위치로 계산한 고정값을 써요.
+function handwriting(row: number, col: number) {
+  const seed = (row * 31 + col * 17) % 97
+  const variant = ((row * 7 + col * 3) % 3) + 1
+  const rotate = ((seed % 13) - 6) * 1.1 // -6.6° ~ 6.6°
+  const dx = ((seed * 7) % 5) - 2 // -2 ~ 2px
+  const dy = ((seed * 11) % 5) - 2
+  const scale = 0.94 + ((seed * 3) % 9) * 0.015 // 0.94 ~ 1.06
+  return { variant, rotate, dx, dy, scale }
+}
+
 const across = WORDS.filter((w) => w.direction === 'across').map((w) => w.answer)
 const down = WORDS.filter((w) => w.direction === 'down').map((w) => w.answer)
 const LABEL = `가로세로 퍼즐. 가로: ${across.join(', ')}. 세로: ${down.join(', ')}. 아래 단서 목록에서 각 낱말의 페이지로 갈 수 있어요.`
@@ -89,7 +102,22 @@ export function Crossword({ active, solving, onHover, onSolve }: Props) {
             {cell.number !== undefined && (
               <span className="crossword__num">{String(cell.number).padStart(2, '0')}</span>
             )}
-            <span className="crossword__letter">{cell.letter}</span>
+            {(() => {
+              const h = handwriting(cell.row, cell.col)
+              return (
+                <img
+                  className="crossword__hand"
+                  src={`/handwriting/${cell.letter}${h.variant}.png`}
+                  alt=""
+                  draggable={false}
+                  style={{
+                    transform: `translate(${h.dx}px, ${h.dy}px) rotate(${h.rotate}deg) scale(${h.scale})`,
+                  }}
+                />
+              )
+            })()}
+            {/* 실제 글자도 남겨 둬요 (복사·검색용, 화면엔 안 보임) */}
+            <span className="sr-only">{cell.letter}</span>
           </div>
         )
       })}

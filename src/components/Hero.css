@@ -89,11 +89,13 @@
   color: var(--cell-line);
 }
 
-.crossword__letter {
-  font-family: var(--font-grotesk);
-  font-weight: 500;
-  font-size: calc(var(--cell) * 0.475); /* 40px 칸에서 19px */
-  line-height: 1;
+/* 손글씨 글자 이미지 (배경 투명 PNG). 칸 높이의 약 70% */
+.crossword__hand {
+  display: block;
+  height: calc(var(--cell) * 0.7);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
 }
 
 .crossword__num {
@@ -250,10 +252,6 @@
   background: var(--trait);
 }
 
-.crossword__letter {
-  transition: transform 0.15s ease;
-}
-
 .crossword .crossword__cell.is-solved {
   background: var(--ink);
   color: var(--bg);
@@ -262,6 +260,12 @@
 
 .crossword__cell.is-solved .crossword__num {
   color: var(--bg);
+}
+
+/* 검게 칠해지면 연필 글씨를 흰색으로 */
+.crossword__cell.is-solved .crossword__hand {
+  filter: invert(1);
+  transition: filter 0.15s ease calc(var(--i) * 45ms);
 }
 
 /* 단서 줄 전체를 링크로: 링크의 ::after가 줄 전체를 덮어요 */
@@ -283,7 +287,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .crossword__cell,
-  .crossword__letter,
+  .crossword__hand,
   .clue {
     transition: none;
   }
