@@ -18,7 +18,7 @@ export type WorkCase = {
   tags: string[]
   summary: string
   org: string
-  highlight?: string // 목록에서 빨간 글씨로 보이는 성과 한 줄
+  highlight?: string // 목록 메타 줄에 검정으로 보이는 성과 한 줄
   overviewLead: string
   overviewBody?: string
   meta: MetaRow[]
@@ -33,10 +33,10 @@ export const WORK: WorkCase[] = [
     title: 'CoUI Pipeline',
     heroTitle: 'CoUI',
     heroLabel: 'Design System · Design Engineering',
-    heroPill: '코드를 정본으로 두는 디자인-코드 파이프라인',
+    heroPill: '디자인과 코드를 잇는 파이프라인',
     dates: ['2026', 'Now'],
     tags: ['System', 'Tokens', 'Tooling'],
-    summary: '코드를 정본으로 두고 Figma와 문서를 맞추는 디자인-코드 파이프라인',
+    summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
     org: 'Cocode',
     highlight: '160+ components',
     overviewLead: '코코드의 UI 컴포넌트 시스템 CoUI를 코드 기준으로 정리했습니다.',
@@ -82,10 +82,10 @@ export const WORK: WorkCase[] = [
     title: 'Meetswap (가명)',
     heroTitle: 'Meetswap',
     heroLabel: 'Brand · Mobile · Console',
-    heroPill: '여행자끼리 만나서 돈을 바꾸는 개인 간 환전 앱',
+    heroPill: '개인 간 환전 앱과 운영 콘솔',
     dates: ['2026'],
     tags: ['Brand', 'Mobile', 'Console'],
-    summary: '여행자끼리 만나서 돈을 바꾸는 개인 간 환전 앱과 운영 콘솔',
+    summary: '개인 간 환전 앱과 운영 콘솔',
     org: 'Client project',
     highlight: '106 screens · 727 links · 0 broken',
     overviewLead: '개인 간 환전 앱과 웹 운영 콘솔을 브랜드부터 만든 외주 프로젝트입니다.',

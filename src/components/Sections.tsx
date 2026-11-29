@@ -73,7 +73,7 @@ function WorkRow({ item }: { item: WorkCase }) {
         <p className="body-m">{item.summary}</p>
         <p className="mono-s work-row__meta">
           <span className="muted">{item.org}</span>
-          {item.highlight && <span className="accent">{item.highlight}</span>}
+          {item.highlight && <span>{item.highlight}</span>}
         </p>
       </div>
     </li>

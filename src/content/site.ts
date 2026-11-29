@@ -55,7 +55,7 @@ export const ABOUT = {
       to: 'Now',
       company: 'Cocode',
       role: 'Lead Product Designer, Design Engineering',
-      desc: 'CoUI 디자인-코드 파이프라인, Cocode IDE, 클라이언트 앱, 회사 사이트 개편',
+      desc: '디자인과 코드를 잇는 CoUI 파이프라인, Cocode IDE, 클라이언트 앱, 회사 사이트 개편',
       type: 'Full-time · Hybrid',
     },
     {
