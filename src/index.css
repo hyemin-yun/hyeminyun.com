@@ -21,12 +21,13 @@
   --trait: #d8e6ff;
 
   /* 글꼴: Figma에서 쓴 서체 → 웹에서 쓸 수 있는 서체 */
-  --font-helvetica: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Helvetica와 모노 라벨 자리는 Arimo 하나로 통일 (Figma와 같은 웹 폰트, 자간 0) */
+  --font-helvetica: 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-script: 'Italianno', cursive;
   --font-serif: 'Noto Serif KR', 'Source Han Serif K', serif; /* Source Han Serif K와 같은 글꼴 계열 */
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-grotesk: 'Space Grotesk', var(--font-helvetica);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: var(--font-helvetica); /* 예전 JetBrains Mono 자리. 이름은 그대로 두고 Arimo를 가리켜요 */
   --font-display-serif: 'Instrument Serif', serif;
 
   color-scheme: light;
