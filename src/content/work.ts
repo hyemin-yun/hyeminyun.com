@@ -131,13 +131,13 @@ export const WORK: WorkCase[] = [
     dates: ['2026'],
     tags: ['iOS', 'Android'],
     summary: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
-    org: 'Cocode · 출시 준비 중',
+    org: 'Cocode · 출시됨',
     overviewLead:
       '앱(iOS, Android, 태블릿), 운영 콘솔, 제품 사이트를 함께 디자인했습니다. 가장 오래 붙잡은 것은 OS 알람 규격이었습니다.',
     meta: [
       { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
       { label: 'Role', value: '브랜드 · 앱 · 콘솔 · 사이트' },
-      { label: 'Status', value: '출시 준비 중' },
+      { label: 'Status', value: '출시됨' },
     ],
   },
   {
@@ -162,11 +162,11 @@ export const WORK: WorkCase[] = [
     ],
   },
   {
-    slug: 'norric',
+    slug: 'notification-rules',
     kind: 'short',
     number: '07',
-    title: 'Norric Notifications',
-    heroTitle: 'Norric',
+    title: 'Notification Rules',
+    heroTitle: 'Notification Rules',
     heroLabel: 'Rules · UX writing',
     heroPill: '협업 알림과 기록 규칙',
     dates: ['2026.02', '~ 05'],

@@ -64,7 +64,7 @@ export const ABOUT = {
       company: 'Norric',
       role: 'Product Designer',
       desc: '디자인 시스템 0→1, 협업 알림과 기록 규칙, UX Writing과 QA 문서',
-      type: 'New York based',
+      type: 'Intern · New York based',
     },
     {
       from: '2023.05',
