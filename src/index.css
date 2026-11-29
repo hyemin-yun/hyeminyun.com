@@ -38,7 +38,6 @@
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-grotesk: 'Space Grotesk', var(--font-helvetica);
   --font-mono: var(--font-helvetica); /* 예전 JetBrains Mono 자리. 이름은 그대로 두고 Arimo를 가리켜요 */
-  --font-display-serif: 'Instrument Serif', serif;
 
   color-scheme: light;
   font-synthesis: none;

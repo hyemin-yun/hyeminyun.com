@@ -150,37 +150,30 @@ export function HowIWork() {
 export function ContactSection() {
   return (
     <section className="contact page-pad" id="contact" aria-labelledby="contact-title">
-      <div className="contact__card">
-        <div className="contact__top">
-          <p className="body-s">
-            프로젝트, 협업, 커피챗 무엇이든
-            <br />
-            편하게 연락 주세요.
-          </p>
-          <div className="contact__mark" aria-hidden="true" />
-        </div>
-        <div className="contact__bottom">
-          <h2 id="contact-title" className="contact__title">
-            Contact©
-          </h2>
-          <ul className="contact__buttons">
-            {CONTACT_LINKS.map((l) => (
-              <li key={l.label}>
-                {l.href ? (
-                  <a className="pill-btn" href={l.href} target="_blank" rel="noreferrer">
-                    {l.label}
-                  </a>
-                ) : (
-                  // 주소가 정해지기 전까지는 눌러도 아무 일 없는 자리표시 버튼
-                  <span className="pill-btn is-todo" title="링크 확인 필요">
-                    {l.label}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* 사이트의 다른 섹션처럼: 왼쪽 라벨 + 오른쪽 문장, 그 아래 얇은 선으로 나눈 연락처 목록 */}
+      <div className="contact__intro">
+        <p className="mono-l muted caps">(Contact)</p>
+        <h2 id="contact-title" className="h1">
+          프로젝트, 협업, 커피챗 무엇이든
+          <br />
+          편하게 연락 주세요.
+        </h2>
       </div>
+      <ul className="contact__list">
+        {CONTACT_LINKS.map((l) => (
+          <li key={l.label} className={`contact__row${l.href ? '' : ' is-todo'}`}>
+            <span className="mono-l caps">{l.label}</span>
+            {l.href ? (
+              <a className="contact__link body-m" href={l.href} target="_blank" rel="noreferrer">
+                {l.display ?? l.label} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              // 주소가 정해지기 전까지는 자리표시
+              <span className="body-m muted">링크 확인 필요</span>
+            )}
+          </li>
+        ))}
+      </ul>
       <footer className="site-footer mono-s muted">
         <span>© 2026 Hyemin Yun</span>
         <span>Seoul, KR</span>

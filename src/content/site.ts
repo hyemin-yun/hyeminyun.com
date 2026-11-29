@@ -96,7 +96,8 @@ export const COLOPHON_STEPS = [
 ]
 
 // 연락처 주소는 아직 정해지지 않아서 비워 뒀어요. 주소가 정해지면 href만 채우면 버튼이 살아나요.
-export const CONTACT_LINKS: { label: string; href: string | null }[] = [
+// display = 화면에 보일 글자 (예: 메일 주소). 없으면 label을 보여 줘요.
+export const CONTACT_LINKS: { label: string; href: string | null; display?: string }[] = [
   { label: 'Mail', href: null },
   { label: 'LinkedIn', href: null },
   { label: 'Resume', href: null },
