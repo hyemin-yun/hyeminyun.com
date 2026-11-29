@@ -13,12 +13,14 @@ export type CrosswordWord = {
   clue: string
   /** 단서 뒤에 파란색으로 붙는 힌트 */
   hint?: string
-  link?: { label: string; href: string }
+  /** work = 작업 단어(누르면 케이스로), trait = 성격 단어(누르면 근거 케이스로). Figma Crossword/Cell 설명 기준 */
+  kind: 'work' | 'trait'
+  link: { label: string; to: string }
 }
 
 export const GRID = { rows: 10, cols: 11 }
 
-// 링크 주소는 케이스 페이지가 생기면 실제 주소로 바꿔 주세요.
+// to = 낱말이나 단서를 눌렀을 때 이동할 페이지 주소
 export const WORDS: CrosswordWord[] = [
   {
     number: 1,
@@ -28,7 +30,8 @@ export const WORDS: CrosswordWord[] = [
     col: 9,
     clue: '코드를 정본 삼아 디자인과 같은 값을 맞추는 태도',
     hint: '일관된',
-    link: { label: 'CoUI', href: '#coui' },
+    kind: 'trait',
+    link: { label: 'CoUI', to: '/work/coui' },
   },
   {
     number: 2,
@@ -37,6 +40,8 @@ export const WORDS: CrosswordWord[] = [
     row: 2,
     col: 4,
     clue: '문제를 정하고 화면으로 푸는 일',
+    kind: 'trait',
+    link: { label: 'About', to: '/about' },
   },
   {
     number: 3,
@@ -45,7 +50,8 @@ export const WORDS: CrosswordWord[] = [
     row: 4,
     col: 4,
     clue: '이름도 로고도 없던 환전 앱에 처음부터 입힌 것',
-    link: { label: '환전 앱(가명)', href: '#exchange-app' },
+    kind: 'work',
+    link: { label: '환전 앱(가명)', to: '/work/bottari' },
   },
   {
     number: 4,
@@ -54,7 +60,8 @@ export const WORDS: CrosswordWord[] = [
     row: 4,
     col: 6,
     clue: '디자인과 코드가 같은 값을 쓰게 만든 디자인 시스템',
-    link: { label: 'CoUI', href: '#coui' },
+    kind: 'work',
+    link: { label: 'CoUI', to: '/work/coui' },
   },
   {
     number: 5,
@@ -64,7 +71,8 @@ export const WORDS: CrosswordWord[] = [
     col: 0,
     clue: '필요한 도구를 직접 만들어 쓰는 사람',
     hint: '직접 만드는',
-    link: { label: 'Tools', href: '#tools' },
+    kind: 'trait',
+    link: { label: 'Tools', to: '/tools' },
   },
   {
     number: 6,
@@ -73,7 +81,8 @@ export const WORDS: CrosswordWord[] = [
     row: 5,
     col: 1,
     clue: '몰래 바꾸지 않고 먼저 묻는 AI 동료',
-    link: { label: 'Cocode IDE', href: '#cocode' },
+    kind: 'work',
+    link: { label: 'Cocode IDE', to: '/work/cocode-ide' },
   },
   {
     number: 7,
@@ -82,5 +91,24 @@ export const WORDS: CrosswordWord[] = [
     row: 7,
     col: 3,
     clue: '그 화면을 직접 만들어 돌아가게 하는 일',
+    kind: 'trait',
+    link: { label: 'Colophon', to: '/colophon' },
   },
 ]
+
+export const findWord = (number: number | null) => WORDS.find((w) => w.number === number)
+
+/** 이 칸(row, col)을 지나는 단어들 */
+export function wordsAt(row: number, col: number) {
+  return WORDS.filter((w) => {
+    const len = w.answer.length
+    return w.direction === 'across'
+      ? row === w.row && col >= w.col && col < w.col + len
+      : col === w.col && row >= w.row && row < w.row + len
+  })
+}
+
+/** 단어 안에서 이 칸이 몇 번째 글자인지 (클릭 애니메이션 순서용) */
+export function letterIndex(word: CrosswordWord, row: number, col: number) {
+  return word.direction === 'across' ? col - word.col : row - word.row
+}

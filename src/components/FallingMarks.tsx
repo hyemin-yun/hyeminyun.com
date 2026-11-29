@@ -296,7 +296,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     // 빈 곳을 누르면 그 자리에서 별표가 하나 더 떨어짐 (링크·버튼을 누를 땐 제외)
     const onPointerDown = (e: PointerEvent) => {
       if (reduceMotion.matches || bodies.length >= MAX_MARKS) return
-      if ((e.target as HTMLElement).closest('a, button, input, textarea, select')) return
+      if ((e.target as HTMLElement).closest('a, button, input, textarea, select, .crossword__cell, .clue')) return
       const base = container.getBoundingClientRect()
       const size = markSize(width)
       const x = Math.max(size / 2, Math.min(width - size / 2, e.clientX - base.left))

@@ -1,9 +1,43 @@
-import { Hero } from './components/Hero'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router'
+import { HomePage } from './pages/HomePage'
+import {
+  AboutPage,
+  CasePage,
+  ColophonPage,
+  ContactPage,
+  NotFoundPage,
+  ToolPage,
+  ToolsPage,
+  WorkIndexPage,
+} from './pages/SubPages'
+import './styles/site.css'
 
+// 페이지를 옮기면 맨 위에서 시작하게 (SPA는 기본으로 스크롤 위치를 유지해서)
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+// 주소 → 페이지 연결표
 function App() {
   return (
     <main>
-      <Hero />
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/work" element={<WorkIndexPage />} />
+        <Route path="/work/:slug" element={<CasePage />} />
+        <Route path="/tools" element={<ToolsPage />} />
+        <Route path="/tools/:slug" element={<ToolPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/colophon" element={<ColophonPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </main>
   )
 }

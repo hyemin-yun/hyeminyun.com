@@ -1,0 +1,310 @@
+import type { ReactNode } from 'react'
+import { Link, useParams } from 'react-router'
+import { SiteHeader } from '../components/SiteHeader'
+import { ContactSection, HowIWork, Placeholder, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
+import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
+import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
+import { usePageTitle } from './usePageTitle'
+
+/* Home 말고 나머지 페이지들. 지금은 와이어프레임 수준이에요. */
+
+function PageShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="page">
+      <SiteHeader className="page-pad page__header" />
+      {children}
+    </div>
+  )
+}
+
+/* ── /work ── */
+export function WorkIndexPage() {
+  usePageTitle('Work')
+  return (
+    <PageShell>
+      <h1 className="sr-only">Work</h1>
+      <div className="page__top-space" />
+      <WorkList />
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /work/:slug ── */
+export function CasePage() {
+  const { slug } = useParams()
+  const item = findCase(slug)
+  usePageTitle(item?.title ?? 'Not found')
+  if (!item) return <NotFoundPage />
+
+  const index = WORK.indexOf(item)
+  const next = WORK[(index + 1) % WORK.length]
+  const sections = item.kind === 'main' ? MAIN_SECTIONS : SHORT_SECTIONS
+
+  return (
+    <PageShell>
+      <article>
+        <header className="case-hero page-pad">
+          <h1 className="display">{item.heroTitle}</h1>
+          <div className="case-hero__strip">
+            <p className="mono-l">{item.heroLabel}</p>
+            <p className="pill-lg">{item.heroPill}</p>
+            <p className="pill-lg">{item.dates[0]}</p>
+            <p className="mono-l">By Hyemin Yun</p>
+          </div>
+          {item.note && <p className="case-hero__note body-s muted">{item.note}</p>}
+        </header>
+
+        <div className="page-pad">
+          <Placeholder label="hero visual" className="case-visual" />
+        </div>
+
+        <section className="overview page-pad" aria-labelledby="overview-label">
+          <p id="overview-label" className="mono-l muted">
+            (Overview)
+          </p>
+          <div className="overview__text">
+            <p className="body-l">{item.overviewLead}</p>
+            {item.overviewBody && <p className="body-m muted">{item.overviewBody}</p>}
+          </div>
+          <dl className="meta-table">
+            {item.meta.map((m) => (
+              <div key={m.label} className="meta-table__row">
+                <dt className="mono-s muted">{m.label}</dt>
+                <dd className={`body-s${m.unconfirmed ? ' accent' : ''}`}>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* Figma 케이스 페이지와 같은 섹션 순서. 내용은 아직 자리표시 */}
+        {sections.map((name, i) => (
+          <section key={name} className="wire-section page-pad">
+            <SectionHead
+              title={name}
+              aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
+            />
+            <div className="wire-section__body">
+              <Placeholder label={`${name} · 준비 중`} className="wire-section__visual" />
+              <div className="wire-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          </section>
+        ))}
+
+        <nav className="next-case page-pad" aria-label="다음 케이스">
+          <p className="mono-l muted">(Next)</p>
+          <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
+            {next.title} →
+          </Link>
+        </nav>
+      </article>
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /tools ── */
+export function ToolsPage() {
+  usePageTitle('Tools')
+  return (
+    <PageShell>
+      <h1 className="sr-only">Tools</h1>
+      <div className="page__top-space" />
+      <ToolsGrid />
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /tools/:slug ── */
+export function ToolPage() {
+  const { slug } = useParams()
+  const tool = TOOLS.find((t) => t.slug === slug)
+  usePageTitle(tool?.name ?? 'Not found')
+  if (!tool) return <NotFoundPage />
+  return (
+    <PageShell>
+      <article>
+        <header className="case-hero page-pad">
+          <h1 className="display">{tool.name}</h1>
+          <div className="case-hero__strip">
+            <p className="mono-l">{tool.type}</p>
+            <p className="mono-l">By Hyemin Yun</p>
+          </div>
+        </header>
+        <div className="page-pad">
+          <Placeholder label="tool demo · 준비 중" className="case-visual" />
+        </div>
+        <section className="overview page-pad">
+          <p className="mono-l muted">(Overview)</p>
+          <div className="overview__text">
+            <p className="body-l">{tool.description}</p>
+          </div>
+          <div className="link-row mono-l">
+            <Link to="/tools">← All tools</Link>
+          </div>
+        </section>
+      </article>
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /about ── */
+export function AboutPage() {
+  usePageTitle('About')
+  return (
+    <PageShell>
+      <section className="about-intro page-pad">
+        <figure className="about-intro__portrait">
+          <Placeholder label="portrait 4:5" className="about-intro__photo" />
+          <figcaption className="mono-s muted">(Fig.) Hyemin, 2026</figcaption>
+        </figure>
+        <div className="about-intro__text">
+          <p className="mono-l muted">(About)</p>
+          <h1 className="h1">{ABOUT.headline}</h1>
+          <div className="about-intro__cols">
+            {ABOUT.paragraphs.map((p) => (
+              <p key={p} className="body-m">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-pad about-block">
+        <SectionHead title="Experience" aside={<p className="h1">2023 ~ Now</p>} />
+        <ul className="work-list__rows">
+          {ABOUT.experience.map((e) => (
+            <li key={e.company} className="work-row">
+              <div className="work-row__date work-row__date--end">
+                <p className="h2 work-row__years">
+                  {e.from}
+                  <span className="muted">{e.to}</span>
+                </p>
+              </div>
+              <div className="work-row__title work-row__title--stack">
+                <h3 className="h2">{e.company}</h3>
+                <p className="mono-s muted">{e.role}</p>
+              </div>
+              <div className="work-row__desc work-row__desc--stack">
+                <p className="body-m">{e.desc}</p>
+                <p className="mono-s muted">{e.type}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="page-pad about-block">
+        <SectionHead title="Capabilities" aside={<p className="mono-l muted">(04)</p>} />
+        <ul className="card-grid card-grid--4">
+          {ABOUT.capabilities.map((c, i) => (
+            <li key={c.title} className="card card--cap">
+              <h3 className="mono-s">
+                (0{i + 1}) {c.title}
+              </h3>
+              <ul className="body-m card__list">
+                {c.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="page-pad about-block">
+        <SectionHead title="Education · Awards" />
+        <ul className="edu-list">
+          {ABOUT.education.map((e) => (
+            <li key={e.text} className="edu-row">
+              <span className={`mono-l${e.unconfirmed ? ' accent' : ''}`}>{e.year}</span>
+              <span className="body-m">{e.text}</span>
+              <span className="mono-s muted">{e.tag}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <HowIWork />
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /colophon : 이 사이트를 만든 과정 ── */
+export function ColophonPage() {
+  usePageTitle('Colophon')
+  return (
+    <PageShell>
+      <section className="colophon-strip page-pad">
+        <h1 className="mono-l">
+          (00)
+          <br />
+          How this site was built:
+          <br />
+          Figma tokens to code, with AI.
+          <br />© 2026
+        </h1>
+        <Placeholder label="(04) Token pipeline: Figma variables → JSON → CSS" className="colophon-strip__visual" />
+      </section>
+
+      <section className="page-pad about-block">
+        <SectionHead title="Process" aside={<p className="mono-l muted">(0{COLOPHON_STEPS.length})</p>} />
+        <ol className="step-list">
+          {COLOPHON_STEPS.map((s) => (
+            <li key={s.n} className="step-row">
+              <span className="mono-l muted">({s.n})</span>
+              <span className="h2">{s.title}</span>
+              <span className="body-m muted">{s.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="page-pad about-block">
+        <p className="mono-l muted">(06) Where AI was wrong, and how I fixed it</p>
+        <div className="two-up">
+          <Placeholder label="AI output" className="two-up__item" />
+          <Placeholder label="My fix · why" className="two-up__item" />
+        </div>
+      </section>
+
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── /contact ── */
+export function ContactPage() {
+  usePageTitle('Contact')
+  return (
+    <PageShell>
+      <h1 className="sr-only">Contact</h1>
+      <ContactSection />
+    </PageShell>
+  )
+}
+
+/* ── 없는 주소 ── */
+export function NotFoundPage() {
+  usePageTitle('Not found')
+  return (
+    <PageShell>
+      <section className="not-found page-pad">
+        <p className="mono-l muted">(404)</p>
+        <h1 className="h1">이 칸은 아직 비어 있어요.</h1>
+        <div className="link-row mono-l">
+          <Link to="/">← Home</Link>
+          <Link to="/work">Work</Link>
+        </div>
+      </section>
+    </PageShell>
+  )
+}

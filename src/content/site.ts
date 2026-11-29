@@ -1,0 +1,103 @@
+// 사이트 공통 데이터: 메뉴, 도구, 일하는 방식, 소개, 연락처.
+// 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 옮겼어요.
+
+export const NAV = [
+  { label: 'WORK', to: '/work' },
+  { label: 'ABOUT', to: '/about' },
+  { label: 'CONTACT', to: '/contact' },
+]
+
+export const STATEMENT =
+  '구현까지 하는 프로덕트 디자이너. 흐름과 규칙을 설계하고, 시스템으로 정리한 뒤, AI와 함께 코드로 완성합니다.'
+
+export type Tool = { slug: string; name: string; type: string; description: string }
+
+export const TOOLS: Tool[] = [
+  {
+    slug: 'store-screenshot-kit',
+    name: 'Store Screenshot Kit',
+    type: 'Figma kit · Plugin',
+    description:
+      '앱 화면만 넣으면 App Store, Google Play, Microsoft Store 규격 스크린샷을 만드는 키트. 브랜드 색 하나로 배경 끝 색을 계산하고, 상태바 없는 화면은 알아서 내려 맞춤',
+  },
+  {
+    slug: 'brand-color-generator',
+    name: 'Brand Color Generator',
+    type: 'Figma plugin',
+    description:
+      '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
+  },
+  {
+    slug: 'playground',
+    name: 'Playground',
+    type: 'Demo',
+    description: '브랜드 색을 넣으면 팔레트와 대비가 바뀌는 데모 자리. 제너레이터 규칙만 가져와 새로 구현 예정',
+  },
+]
+
+export const HOW_I_WORK = [
+  { n: '01', title: 'Flow & rules', text: '흐름과 규칙부터 설계' },
+  { n: '02', title: 'System', text: '토큰·컴포넌트로 정리' },
+  { n: '03', title: 'Build with AI', text: 'AI로 구현하고 검수' },
+  { n: '04', title: 'QA & docs', text: 'QA와 문서로 마무리' },
+]
+
+export const ABOUT = {
+  headline:
+    '안녕하세요, 윤혜민입니다. 화면보다 흐름을 먼저 보고, 규칙을 시스템으로 만들고, 그 시스템을 코드로 옮깁니다.',
+  paragraphs: [
+    '복잡한 업무를 사람이 이해하고 움직일 수 있는 흐름으로 정리해 왔습니다. 무인매장 ERP에서는 현장 운영 흐름을, 기관투자자용 SaaS에서는 디자인 시스템과 협업 규칙을 만들었습니다.',
+    '지금은 코코드에서 코드 기반 디자인 시스템 CoUI와 제품 디자인을 맡고 있습니다. 설계는 제가 하고 구현은 AI와 함께 합니다. AI가 틀린 부분을 찾아 고치는 일도 제 몫입니다.',
+  ],
+  experience: [
+    {
+      from: '2026.08',
+      to: 'Now',
+      company: 'Cocode',
+      role: 'Lead Product Designer, Design Engineering',
+      desc: 'CoUI 디자인-코드 파이프라인, Cocode IDE, 클라이언트 앱, 회사 사이트 개편',
+      type: 'Full-time · Hybrid',
+    },
+    {
+      from: '2026.02',
+      to: '~ 2026.05',
+      company: 'Norric',
+      role: 'Product Designer, Intern',
+      desc: '디자인 시스템 0→1, 협업 알림과 기록 규칙, UX Writing과 QA 문서',
+      type: 'Intern · New York based',
+    },
+    {
+      from: '2023.05',
+      to: '~ 2024.06',
+      company: 'Fainders.AI',
+      role: 'Product Designer',
+      desc: 'AI 무인매장 Web·Mobile ERP, 키오스크와 입장 게이트, 전자영수증, 현장 QA',
+      type: 'Full-time',
+    },
+  ],
+  capabilities: [
+    { title: 'Product design', items: ['Workflow · IA', 'B2B · Admin', '권한 설계', 'UX writing'] },
+    { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+    { title: 'Design engineering', items: ['Figma ↔ code', 'Claude Code · MCP', 'Figma plugins', 'GitHub'] },
+    { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
+  ],
+  education: [
+    { year: '(확인 필요)', unconfirmed: true, text: '홍익대학교 디자인컨버전스학부 · 디지털미디어디자인', tag: '학사' },
+    { year: '2021', text: '졸업전시 우수작', tag: 'Award' },
+  ],
+}
+
+export const COLOPHON_STEPS = [
+  { n: '01', title: 'References & structure', text: '레퍼런스와 페이지 구조' },
+  { n: '02', title: 'Wireframe in Figma', text: '피그마 와이어프레임' },
+  { n: '03', title: 'Tokens', text: '색 · 타이포 · 간격 토큰' },
+  { n: '04', title: 'Build with AI', text: 'AI로 구현하고 검수' },
+  { n: '05', title: 'Deploy & QA', text: '배포와 점검' },
+]
+
+// 연락처 주소는 아직 정해지지 않아서 비워 뒀어요. 주소가 정해지면 href만 채우면 버튼이 살아나요.
+export const CONTACT_LINKS: { label: string; href: string | null }[] = [
+  { label: 'Mail', href: null },
+  { label: 'LinkedIn', href: null },
+  { label: 'Resume', href: null },
+]

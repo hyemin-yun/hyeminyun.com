@@ -1,0 +1,194 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { WORK, type WorkCase } from '../content/work'
+import { CONTACT_LINKS, HOW_I_WORK, STATEMENT, TOOLS } from '../content/site'
+
+/* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
+
+/** 이미지가 들어갈 자리. 실제 이미지가 생기면 이 자리에 <img>를 넣으면 돼요. */
+export function Placeholder({ label, className = '' }: { label: string; className?: string }) {
+  return (
+    <div className={`placeholder ${className}`} aria-hidden="true">
+      <span className="mono-s">{label}</span>
+    </div>
+  )
+}
+
+export function SectionHead({ title, aside, muted }: { title: string; aside?: ReactNode; muted?: boolean }) {
+  return (
+    <div className={`section-head${muted ? ' is-muted' : ''}`}>
+      <h2 className="body-m">{title}</h2>
+      {aside}
+    </div>
+  )
+}
+
+export function Statement() {
+  return (
+    <section className="statement page-pad" aria-labelledby="statement-label">
+      <p id="statement-label" className="mono-l muted statement__label">
+        (About)
+      </p>
+      <div className="statement__text">
+        <p className="h1">{STATEMENT}</p>
+        <div className="link-row mono-l">
+          <Link to="/about">More about me →</Link>
+          <span className="todo-link" title="이력서 파일이 아직 없어요">
+            Resume (PDF) ↓
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function WorkRow({ item }: { item: WorkCase }) {
+  return (
+    <li className={`work-row work-row--${item.kind}`}>
+      {/* 줄 전체가 링크: ::after가 줄을 덮어요 */}
+      <div className="work-row__date">
+        {item.kind === 'main' ? <Placeholder label="thumb" className="work-row__thumb" /> : (
+          <span className="mono-l muted">({item.number})</span>
+        )}
+        <p className="h2 work-row__years">
+          {item.dates[0]}
+          {item.dates[1] && <span className="muted">{item.dates[1]}</span>}
+        </p>
+      </div>
+      <div className="work-row__title">
+        <h3 className="h2">
+          <Link className="work-row__link" to={`/work/${item.slug}`}>
+            {item.title}
+          </Link>
+        </h3>
+        <ul className="pills" aria-label="분야">
+          {item.tags.map((t) => (
+            <li key={t} className="pill mono-s">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="work-row__desc">
+        <p className="body-m">{item.summary}</p>
+        <p className="mono-s work-row__meta">
+          <span className="muted">{item.org}</span>
+          {item.highlight && <span className="accent">{item.highlight}</span>}
+        </p>
+      </div>
+    </li>
+  )
+}
+
+export function WorkList({ headingYear = '2026' }: { headingYear?: string }) {
+  const main = WORK.filter((w) => w.kind === 'main')
+  const short = WORK.filter((w) => w.kind === 'short')
+  return (
+    <section className="work-list page-pad" id="work">
+      <SectionHead title="Selected work" aside={<p className="h1">{headingYear}</p>} />
+      <ul className="work-list__rows">
+        {main.map((w) => (
+          <WorkRow key={w.slug} item={w} />
+        ))}
+      </ul>
+      <div className="work-list__short-head">
+        <SectionHead title="Short cases" muted aside={<p className="h1">2023 ~ 2026</p>} />
+      </div>
+      <ul className="work-list__rows">
+        {short.map((w) => (
+          <WorkRow key={w.slug} item={w} />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function ToolsGrid() {
+  return (
+    <section className="tools page-pad" id="tools">
+      <SectionHead title="Tools I made" aside={<p className="mono-l muted">(0{TOOLS.length})</p>} />
+      <ul className="card-grid card-grid--3">
+        {TOOLS.map((t) => (
+          <li key={t.slug} className="card">
+            <div className="card__top mono-s">
+              <h3 className="mono-s">
+                <Link className="card__link" to={`/tools/${t.slug}`}>
+                  {t.name}
+                </Link>
+              </h3>
+              <span className="muted">{t.type}</span>
+            </div>
+            <Placeholder label="tool screen" className="card__visual" />
+            <p className="body-s">{t.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function HowIWork() {
+  return (
+    <section className="how page-pad" id="how-i-work">
+      <SectionHead title="How I work" aside={<p className="mono-l muted">(0{HOW_I_WORK.length})</p>} />
+      <ol className="card-grid card-grid--4">
+        {HOW_I_WORK.map((s) => (
+          <li key={s.n} className="card card--how">
+            <div className="card__top mono-s">
+              <span>({s.n})</span>
+              <span>{s.title}</span>
+            </div>
+            <Placeholder label="illustration" className="card__visual card__visual--tall" />
+            <p className="body-m">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+export function ContactSection() {
+  return (
+    <section className="contact page-pad" id="contact" aria-labelledby="contact-title">
+      <div className="contact__card">
+        <div className="contact__top">
+          <p className="body-s">
+            프로젝트, 협업, 커피챗 무엇이든
+            <br />
+            편하게 연락 주세요.
+          </p>
+          <div className="contact__mark" aria-hidden="true" />
+        </div>
+        <div className="contact__bottom">
+          <h2 id="contact-title" className="contact__title">
+            Contact©
+          </h2>
+          <ul className="contact__buttons">
+            {CONTACT_LINKS.map((l) => (
+              <li key={l.label}>
+                {l.href ? (
+                  <a className="pill-btn" href={l.href} target="_blank" rel="noreferrer">
+                    {l.label}
+                  </a>
+                ) : (
+                  // 주소가 정해지기 전까지는 눌러도 아무 일 없는 자리표시 버튼
+                  <span className="pill-btn is-todo" title="링크 확인 필요">
+                    {l.label}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <footer className="site-footer mono-s muted">
+        <span>© 2026 Hyemin Yun</span>
+        <span>Seoul, KR</span>
+        <Link to="/colophon">Built with Figma tokens + Claude Code</Link>
+        <button type="button" className="link-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          Back to top ↑
+        </button>
+      </footer>
+    </section>
+  )
+}

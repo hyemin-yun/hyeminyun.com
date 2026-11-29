@@ -1,8 +1,15 @@
+import { Link } from 'react-router'
 import { WORDS, type Direction } from '../content/hero'
 
 const TITLES: Record<Direction, string> = { across: 'Across', down: 'Down' }
 
-function ClueList({ direction }: { direction: Direction }) {
+type Props = {
+  active: number | null
+  onHover: (number: number | null) => void
+  onSolve: (number: number) => void
+}
+
+function ClueList({ direction, active, onHover, onSolve }: Props & { direction: Direction }) {
   const words = WORDS.filter((w) => w.direction === direction)
   return (
     <section className={`clues__group clues__group--${direction}`} aria-labelledby={`clues-${direction}`}>
@@ -11,7 +18,13 @@ function ClueList({ direction }: { direction: Direction }) {
       </h2>
       <ol className="clues__list">
         {words.map((w) => (
-          <li key={w.number} className="clue" data-obstacle>
+          <li
+            key={w.number}
+            className={`clue clue--${w.kind}${active === w.number ? ' is-active' : ''}`}
+            data-obstacle
+            onMouseEnter={() => onHover(w.number)}
+            onMouseLeave={() => onHover(null)}
+          >
             <span className="clue__num">{w.number}</span>
             <p className="clue__text">
               {/* 화면엔 안 보이지만 스크린리더는 정답 단어도 함께 읽어요 */}
@@ -19,11 +32,21 @@ function ClueList({ direction }: { direction: Direction }) {
               {w.clue}
               {w.hint && <span className="clue__hint">{w.hint}</span>}
             </p>
-            {w.link && (
-              <a className="clue__link" href={w.link.href}>
-                {w.link.label} <span aria-hidden="true">→</span>
-              </a>
-            )}
+            {/* 링크가 줄 전체를 덮어서(CSS ::after) 단서 어디를 눌러도 이동해요 */}
+            <Link
+              className="clue__link"
+              to={w.link.to}
+              onFocus={() => onHover(w.number)}
+              onBlur={() => onHover(null)}
+              onClick={(e) => {
+                // Cmd/Ctrl+클릭(새 탭)은 브라우저 기본 동작 그대로
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+                e.preventDefault()
+                onSolve(w.number)
+              }}
+            >
+              {w.link.label} <span aria-hidden="true">→</span>
+            </Link>
           </li>
         ))}
       </ol>
@@ -31,11 +54,11 @@ function ClueList({ direction }: { direction: Direction }) {
   )
 }
 
-export function Clues() {
+export function Clues(props: Props) {
   return (
     <div className="clues">
-      <ClueList direction="across" />
-      <ClueList direction="down" />
+      <ClueList direction="across" {...props} />
+      <ClueList direction="down" {...props} />
     </div>
   )
 }

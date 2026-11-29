@@ -1,0 +1,199 @@
+// 케이스(작업) 데이터. 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 그대로 옮겼어요.
+// 아직 확인이 안 된 값은 지어내지 않고 TBD(확인 필요)로 둬요. 화면에는 빨간 글씨로 보여요.
+
+export const TBD = '(확인 필요)'
+
+export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
+
+export type WorkCase = {
+  slug: string
+  kind: 'main' | 'short'
+  number: string // 목록 번호 (04) 등
+  title: string
+  /** 케이스 페이지 큰 제목 */
+  heroTitle: string
+  heroLabel: string
+  heroPill: string
+  dates: [string, string?] // [위, 아래(회색)]
+  tags: string[]
+  summary: string
+  org: string
+  highlight?: string // 목록에서 빨간 글씨로 보이는 성과 한 줄
+  overviewLead: string
+  overviewBody?: string
+  meta: MetaRow[]
+  note?: string // 가명 안내 등
+}
+
+export const WORK: WorkCase[] = [
+  {
+    slug: 'coui',
+    kind: 'main',
+    number: '01',
+    title: 'CoUI Pipeline',
+    heroTitle: 'CoUI',
+    heroLabel: 'Design System · Design Engineering',
+    heroPill: '코드를 정본으로 두는 디자인-코드 파이프라인',
+    dates: ['2026', 'Now'],
+    tags: ['System', 'Tokens', 'Tooling'],
+    summary: '코드를 정본으로 두고 Figma와 문서를 맞추는 디자인-코드 파이프라인',
+    org: 'Cocode',
+    highlight: '160+ components',
+    overviewLead: '코코드의 UI 컴포넌트 시스템 CoUI를 코드 기준으로 정리했습니다.',
+    overviewBody:
+      'Figma 라이브러리는 코드에서 생성하고, 디자이너가 Figma에서 바꾼 내용은 이슈로 받아 코드에 반영합니다. Flutter와 Web이 같은 이름과 같은 토큰을 쓰고, 문서 사이트 coui.cocode.im에서 확인합니다.',
+    meta: [
+      { label: 'Period', value: '2026.08 ~ 현재' },
+      { label: 'Team', value: TBD, unconfirmed: true },
+      { label: 'Role', value: 'Lead Product Designer' },
+      {
+        label: 'What I did',
+        value: '문서 사이트 설계와 구현, cc-coui-sync 제작, 브랜드 컬러 제너레이터 제작, Token Sync 만드는 데 기여',
+      },
+    ],
+  },
+  {
+    slug: 'cocode-ide',
+    kind: 'main',
+    number: '02',
+    title: 'Cocode IDE',
+    heroTitle: 'Cocode IDE',
+    heroLabel: 'Product · AI agent',
+    heroPill: '말로 앱을 만들고 AI 에이전트로 이어서 고치는 IDE',
+    dates: ['2026', 'Now'],
+    tags: ['Product', 'Roles', 'AI agent'],
+    summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
+    org: 'Cocode',
+    highlight: 'Free · Pro · Admin',
+    overviewLead: '한 제품을 세 권한(Free, Pro, Admin)이 다르게 쓰도록 기획하고 디자인했습니다.',
+    overviewBody:
+      '코드를 모르는 소규모 사업자가 말로 앱을 만들고 체험한 뒤 결제하는 SaaS이면서, 코코드 팀이 쓰는 사내 개발 도구입니다. macOS, Windows, Linux 데스크톱 앱입니다.',
+    meta: [
+      { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
+      { label: 'Team', value: TBD, unconfirmed: true },
+      { label: 'Role', value: '기획 · 디자인' },
+      { label: 'What I did', value: '요구사항 R1~R7 정리, 권한별 화면 설계, IDE 도메인 컴포넌트, CoUI 개선 제안' },
+    ],
+  },
+  {
+    slug: 'bottari',
+    kind: 'main',
+    number: '03',
+    title: '보따리 (가명)',
+    heroTitle: '보따리',
+    heroLabel: 'Brand · Mobile · Console',
+    heroPill: '여행자끼리 만나서 돈을 바꾸는 개인 간 환전 앱',
+    dates: ['2026'],
+    tags: ['Brand', 'Mobile', 'Console'],
+    summary: '여행자끼리 만나서 돈을 바꾸는 개인 간 환전 앱과 운영 콘솔',
+    org: 'Client project',
+    highlight: '106 screens · 727 links · 0 broken',
+    overviewLead: '개인 간 환전 앱과 웹 운영 콘솔을 브랜드부터 만든 외주 프로젝트입니다.',
+    overviewBody:
+      '화면을 먼저 완성한 뒤 CoUI로 옮겼고, 옮기면서 나온 차이는 CoUI 개선으로 돌려보냈습니다. 개발을 마치고 출시를 준비하고 있습니다.',
+    meta: [
+      { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
+      { label: 'Team', value: TBD, unconfirmed: true },
+      { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
+      { label: 'What I did', value: '브랜드, 화면 106개, 프로토타입, CoUI 적용과 개선' },
+    ],
+    note: '클라이언트 요청으로 일부 정보를 바꿨어요.',
+  },
+  {
+    slug: 'cocode-im',
+    kind: 'short',
+    number: '04',
+    title: 'cocode.im',
+    heroTitle: 'cocode.im',
+    heroLabel: 'Web · Copy',
+    heroPill: '회사 사이트 개편',
+    dates: ['2026'],
+    tags: ['Web', 'Copy'],
+    summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
+    org: 'Cocode · 배포됨',
+    overviewLead:
+      '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
+    meta: [
+      { label: 'Period', value: '2026.09 ~ 2026.11' },
+      { label: 'Role', value: '디자인 · 카피 (범위 확인 필요)', unconfirmed: true },
+      { label: 'Status', value: '배포됨' },
+    ],
+  },
+  {
+    slug: 'miracle-alarm',
+    kind: 'short',
+    number: '05',
+    title: 'Miracle Alarm',
+    heroTitle: 'Miracle Alarm',
+    heroLabel: 'iOS · Android',
+    heroPill: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
+    dates: ['2026'],
+    tags: ['iOS', 'Android'],
+    summary: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
+    org: 'Cocode · 출시 준비 중',
+    overviewLead:
+      '앱(iOS, Android, 태블릿), 운영 콘솔, 제품 사이트를 함께 디자인했습니다. 가장 오래 붙잡은 것은 OS 알람 규격이었습니다.',
+    meta: [
+      { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
+      { label: 'Role', value: '브랜드 · 앱 · 콘솔 · 사이트' },
+      { label: 'Status', value: '출시 준비 중' },
+    ],
+  },
+  {
+    slug: 'fainders-erp',
+    kind: 'short',
+    number: '06',
+    title: 'Fainders ERP',
+    heroTitle: 'Fainders ERP',
+    heroLabel: 'Workflow · Field QA',
+    heroPill: '무인매장 운영 흐름',
+    dates: ['2023', '~ 24'],
+    tags: ['Workflow', 'Field QA'],
+    summary: '바코드로 상품을 찾고 필요한 업무로 잇는 무인매장 운영 흐름',
+    org: 'Fainders.AI',
+    highlight: '6 → 3 steps',
+    overviewLead:
+      'AI 무인매장을 운영하는 사람이 쓰는 Web과 Mobile ERP를 맡았습니다. 매장 운영과 디지털 시스템이 동시에 돌아가야 하는 환경이라 현장에서 검증했습니다.',
+    meta: [
+      { label: 'Period', value: '2023.05 ~ 2024.06' },
+      { label: 'Role', value: 'Product Designer' },
+      { label: 'Status', value: '선임 디자이너 피드백을 받으며 주도' },
+    ],
+  },
+  {
+    slug: 'norric',
+    kind: 'short',
+    number: '07',
+    title: 'Norric Notifications',
+    heroTitle: 'Norric',
+    heroLabel: 'Rules · UX writing',
+    heroPill: '협업 알림과 기록 규칙',
+    dates: ['2026', '~ 05'],
+    tags: ['Rules', 'UX writing'],
+    summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
+    org: 'Norric · Intern',
+    overviewLead:
+      '기관투자자의 실사 질의서(DDQ)를 자동화하는 뉴욕 기반 SaaS에서 인턴으로 일했습니다. 여러 화면에 걸쳐 적용되는 규칙을 정리하는 일을 주로 맡았습니다.',
+    meta: [
+      { label: 'Period', value: '2026.02 ~ 2026.05' },
+      { label: 'Role', value: 'Product Designer, Intern' },
+      { label: 'Status', value: '출시 여부 확인 필요', unconfirmed: true },
+    ],
+  },
+]
+
+// Figma 케이스 페이지의 섹션 순서. 내용은 아직 와이어프레임 자리표시예요.
+export const MAIN_SECTIONS = [
+  'Results',
+  'Context',
+  'Decision 01',
+  'Decision 02',
+  'Decision 03',
+  'Outputs',
+  'Interactive demo',
+  'Validation',
+  'Retrospective',
+]
+export const SHORT_SECTIONS = ['Visual', 'Points']
+
+export const findCase = (slug?: string) => WORK.find((w) => w.slug === slug)
