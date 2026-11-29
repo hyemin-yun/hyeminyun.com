@@ -61,7 +61,7 @@ export const WORK: WorkCase[] = [
     heroLabel: 'Product · AI agent',
     heroPill: '말로 앱을 만들고 AI 에이전트로 이어서 고치는 IDE',
     dates: ['2026', 'Now'],
-    tags: ['Product', 'Roles', 'AI agent'],
+    tags: ['Product', 'Permissions', 'AI agent'],
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
     org: 'Cocode',
     highlight: 'Free · Pro · Admin',
@@ -85,7 +85,7 @@ export const WORK: WorkCase[] = [
     heroPill: '개인 간 환전 앱과 운영 콘솔',
     dates: ['2026'],
     tags: ['Brand', 'Mobile', 'Console'],
-    summary: '개인 간 환전 앱과 운영 콘솔',
+    summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
     org: 'Client project',
     highlight: '106 screens · 727 links · 0 broken',
     overviewLead: '개인 간 환전 앱과 웹 운영 콘솔을 브랜드부터 만든 외주 프로젝트입니다.',
@@ -110,14 +110,14 @@ export const WORK: WorkCase[] = [
     dates: ['2026'],
     tags: ['Web', 'Copy'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
-    org: 'Cocode · 배포됨',
+    org: 'Cocode · 출시됨',
     highlight: '10개 언어',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
     meta: [
       { label: 'Period', value: '2026.09 ~ 2026.11' },
       { label: 'Role', value: '디자인 · 카피 (범위 확인 필요)', unconfirmed: true },
-      { label: 'Status', value: '배포됨' },
+      { label: 'Status', value: '출시됨' },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const WORK: WorkCase[] = [
     heroLabel: 'iOS · Android',
     heroPill: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
     dates: ['2026'],
-    tags: ['iOS', 'Android'],
+    tags: ['Mobile', 'Brand'],
     summary: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
     org: 'Cocode · 출시됨',
     overviewLead:
