@@ -141,13 +141,13 @@ export const WORK: WorkCase[] = [
     ],
   },
   {
-    slug: 'fainders-erp',
+    slug: 'store-operations-flow',
     kind: 'short',
     number: '06',
-    title: 'Fainders ERP',
-    heroTitle: 'Fainders ERP',
+    title: 'Store Operations Flow',
+    heroTitle: 'Store Operations Flow',
     heroLabel: 'Workflow · Field QA',
-    heroPill: '무인매장 운영 흐름',
+    heroPill: '무인매장 ERP 운영 흐름 개선',
     dates: ['2023', '~ 2024'],
     tags: ['Workflow', 'Field QA'],
     summary: '바코드로 상품을 찾고 필요한 업무로 잇는 무인매장 운영 흐름',
@@ -178,7 +178,6 @@ export const WORK: WorkCase[] = [
     meta: [
       { label: 'Period', value: '2026.02 ~ 2026.05' },
       { label: 'Role', value: 'Product Designer' },
-      { label: 'Status', value: '출시 여부 확인 필요', unconfirmed: true },
     ],
   },
 ]
