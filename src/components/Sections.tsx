@@ -26,7 +26,7 @@ export function SectionHead({ title, aside, muted }: { title: string; aside?: Re
 export function Statement() {
   return (
     <section className="statement page-pad" aria-labelledby="statement-label">
-      <p id="statement-label" className="mono-l muted statement__label">
+      <p id="statement-label" className="mono-l muted caps statement__label">
         (About)
       </p>
       <div className="statement__text">

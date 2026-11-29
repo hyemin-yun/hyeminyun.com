@@ -60,7 +60,7 @@ export function CasePage() {
         </div>
 
         <section className="overview page-pad" aria-labelledby="overview-label">
-          <p id="overview-label" className="mono-l muted">
+          <p id="overview-label" className="mono-l muted caps">
             (Overview)
           </p>
           <div className="overview__text">
@@ -96,7 +96,7 @@ export function CasePage() {
         ))}
 
         <nav className="next-case page-pad" aria-label="다음 케이스">
-          <p className="mono-l muted">(Next)</p>
+          <p className="mono-l muted caps">(Next)</p>
           <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
             {next.title} →
           </Link>
@@ -140,7 +140,7 @@ export function ToolPage() {
           <Placeholder label="tool demo · 준비 중" className="case-visual" />
         </div>
         <section className="overview page-pad">
-          <p className="mono-l muted">(Overview)</p>
+          <p className="mono-l muted caps">(Overview)</p>
           <div className="overview__text">
             <p className="body-l">{tool.description}</p>
           </div>
@@ -165,7 +165,7 @@ export function AboutPage() {
           <figcaption className="mono-s muted">(Fig.) Hyemin, 2026</figcaption>
         </figure>
         <div className="about-intro__text">
-          <p className="mono-l muted">(About)</p>
+          <p className="mono-l muted caps">(About)</p>
           <h1 className="h1">{ABOUT.headline}</h1>
           <div className="about-intro__cols">
             {ABOUT.paragraphs.map((p) => (
@@ -298,7 +298,7 @@ export function NotFoundPage() {
   return (
     <PageShell>
       <section className="not-found page-pad">
-        <p className="mono-l muted">(404)</p>
+        <p className="mono-l muted caps">(404)</p>
         <h1 className="h1">이 칸은 아직 비어 있어요.</h1>
         <div className="link-row mono-l">
           <Link to="/">← Home</Link>

@@ -9,9 +9,15 @@
 .body-l { margin: 0; font-size: 18px; line-height: 1.5; letter-spacing: -0.005em; word-break: keep-all; }
 .body-m { margin: 0; font-size: 14px; line-height: 1.5; letter-spacing: -0.002em; font-weight: 400; word-break: keep-all; }
 .body-s { margin: 0; font-size: 12px; line-height: 1.5; word-break: keep-all; }
-.mono-l { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
-.mono-s { margin: 0; font-family: var(--font-mono); font-size: 10px; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
+.mono-l { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.3; letter-spacing: 0.02em; font-weight: 400; }
+.mono-s { margin: 0; font-family: var(--font-mono); font-size: 10px; line-height: 1.3; letter-spacing: 0.02em; font-weight: 400; }
 .muted { color: var(--text-muted); }
+
+/* 대소문자 규칙: 대문자는 퍼즐 낱말과 짧은 라벨(WORK, (01), (ABOUT), 태그, 표 항목 이름)에만.
+   제목·버튼·링크·본문 영어는 쓴 그대로(문장형) 보여요. */
+.caps,
+.pill,
+.meta-table dt { text-transform: uppercase; }
 .accent { color: var(--alert); }
 
 .page-pad { padding-inline: 24px; }
