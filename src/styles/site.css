@@ -86,8 +86,6 @@
   gap: 16px;
   padding-block: var(--space-section);
 }
-.statement__side { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-.statement__photo { width: 240px; }
 
 /* 프로필 사진: 4:5 비율, 얼굴 대신 뒷모습이라 아래쪽(사람) 기준으로 맞춤 */
 .profile-photo {
@@ -329,7 +327,6 @@
 /* ── 모바일 ── */
 @media (max-width: 700px) {
   :root { --space-section: 120px; }
-  .statement__photo { width: 160px; }
   .page-pad { padding-inline: 19px; }
   .page__header { padding-top: 24px; }
   .site-header__nav { gap: 14px; }
