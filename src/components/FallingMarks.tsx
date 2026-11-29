@@ -217,6 +217,8 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     }
 
     const addMark = (x: number, y: number) => {
+      // 퍼즐 칸이 등장 애니메이션 중일 수 있어서 별표를 만들 때마다 칸 위치를 다시 재요
+      measure()
       const size = markSize(width)
       const body = createBody(x, y, size)
       const img = document.createElement('img')
@@ -278,7 +280,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
             window.setTimeout(() => {
               addMark(x, -size)
               wake()
-            }, 250 + i * 320),
+            }, 900 + i * 320), // 퍼즐이 먼저 나타난 다음 떨어지기 시작
           )
         }
       }
@@ -305,12 +307,48 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     }
     container.addEventListener('pointerdown', onPointerDown)
 
+    // 마우스를 휙 지나가면 근처 별표가 밀려나요 (빠르게 움직일수록 세게)
+    let lastPointer: { x: number; y: number; t: number } | null = null
+    const onPointerMove = (e: PointerEvent) => {
+      if (reduceMotion.matches || e.pointerType !== 'mouse') return
+      const base = container.getBoundingClientRect()
+      const x = e.clientX - base.left
+      const y = e.clientY - base.top
+      const now = performance.now()
+      if (lastPointer) {
+        const dt = Math.max((now - lastPointer.t) / 1000, 1 / 120)
+        const vx = (x - lastPointer.x) / dt
+        const vy = (y - lastPointer.y) / dt
+        let pushed = false
+        for (const b of bodies) {
+          const dx = b.x - x
+          const dy = b.y - y
+          const reach = b.r + 24
+          if (dx * dx + dy * dy > reach * reach) continue
+          // 마우스 속도의 일부를 별표에 전달 (최대치 제한)
+          b.vx += Math.max(-900, Math.min(900, vx * 0.35))
+          b.vy += Math.max(-900, Math.min(900, vy * 0.35)) - 120
+          b.spin += (vx * 0.002) * (dy > 0 ? -1 : 1)
+          pushed = true
+        }
+        if (pushed) wake()
+      }
+      lastPointer = { x, y, t: now }
+    }
+    const onPointerLeave = () => {
+      lastPointer = null
+    }
+    container.addEventListener('pointermove', onPointerMove)
+    container.addEventListener('pointerleave', onPointerLeave)
+
     return () => {
       cancelled = true
       timers.forEach(clearTimeout)
       cancelAnimationFrame(raf)
       resize.disconnect()
       container.removeEventListener('pointerdown', onPointerDown)
+      container.removeEventListener('pointermove', onPointerMove)
+      container.removeEventListener('pointerleave', onPointerLeave)
       layer.replaceChildren()
     }
   }, [containerRef])

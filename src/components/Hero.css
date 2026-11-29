@@ -250,10 +250,6 @@
   background: var(--trait);
 }
 
-.crossword__cell.is-active .crossword__letter {
-  transform: translateY(-1px);
-}
-
 .crossword__letter {
   transition: transform 0.15s ease;
 }
@@ -290,5 +286,64 @@
   .crossword__letter,
   .clue {
     transition: none;
+  }
+}
+
+/* ── 처음 들어왔을 때 등장 모션 ──
+   1) 이름이 아래에서 살짝 올라오고  2) 퍼즐 칸이 대각선 물결로 톡톡 나타나고
+   3) 단서 박스가 차례로 올라온 다음  4) 별표가 떨어지기 시작해요 (FallingMarks에서 0.9초 뒤) */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cell-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes letter-wave {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+
+.hero__name { animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__year { animation: hero-rise 0.6s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.crossword__cell {
+  animation: cell-pop 0.35s calc(0.25s + var(--d) * 28ms) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.clues__title { animation: hero-rise 0.5s 0.7s ease-out both; }
+/* backwards: 등장이 끝나면 애니메이션이 transform을 붙잡지 않아서 아래 호버 이동이 동작해요 */
+.clue { animation: hero-rise 0.5s calc(0.75s + var(--d) * 60ms) ease-out backwards; }
+
+/* 호버하면 글자가 첫 글자부터 물결처럼 한 번 튀어요 */
+.crossword__cell.is-active .crossword__letter {
+  animation: letter-wave 0.45s calc(var(--i) * 35ms) ease-out;
+}
+
+/* 단서 박스에 마우스를 올리면 살짝 떠올라요 */
+.clue {
+  transition: background-color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clue.is-active {
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__name,
+  .hero__year,
+  .crossword__cell,
+  .clues__title,
+  .clue,
+  .crossword__cell.is-active .crossword__letter {
+    animation: none;
+  }
+
+  .clue.is-active {
+    transform: none;
   }
 }

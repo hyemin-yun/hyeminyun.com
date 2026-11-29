@@ -70,8 +70,15 @@ export function Crossword({ active, solving, onHover, onSolve }: Props) {
             style={{
               gridRow: cell.row + 1,
               gridColumn: cell.col + 1,
-              // 클릭하면 단어 첫 글자부터 차례로 칠해지게 하는 순서
-              '--i': inSolving && solvingWord ? letterIndex(solvingWord, cell.row, cell.col) : 0,
+              // 단어 안에서 몇 번째 글자인지: 호버 물결·클릭 채우기를 첫 글자부터 차례로
+              '--i':
+                inSolving && solvingWord
+                  ? letterIndex(solvingWord, cell.row, cell.col)
+                  : inActive && activeWord
+                    ? letterIndex(activeWord, cell.row, cell.col)
+                    : 0,
+              // 처음 들어왔을 때 왼쪽 위에서 오른쪽 아래로 칸이 차례로 나타나는 순서
+              '--d': cell.row + cell.col,
             } as CSSProperties}
             onPointerEnter={() => onHover(pick(cell)?.number ?? null)}
             onClick={() => {

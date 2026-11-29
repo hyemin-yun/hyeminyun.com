@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { WORDS, type Direction } from '../content/hero'
 
@@ -17,10 +18,11 @@ function ClueList({ direction, active, onHover, onSolve }: Props & { direction: 
         {TITLES[direction]}
       </h2>
       <ol className="clues__list">
-        {words.map((w) => (
+        {words.map((w, i) => (
           <li
             key={w.number}
             className={`clue clue--${w.kind}${active === w.number ? ' is-active' : ''}`}
+            style={{ '--d': i } as CSSProperties}
             data-obstacle
             onMouseEnter={() => onHover(w.number)}
             onMouseLeave={() => onHover(null)}
