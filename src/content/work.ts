@@ -105,13 +105,12 @@ export const WORK: WorkCase[] = [
     number: '04',
     title: 'cocode.im',
     heroTitle: 'cocode.im',
-    heroLabel: 'Web · Copy',
+    heroLabel: 'Web · Prompt demo',
     heroPill: '회사 사이트 개편',
     dates: ['2026'],
-    tags: ['Web', 'Copy'],
+    tags: ['Web', 'Prompt demo'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
     org: 'Cocode · 출시됨',
-    highlight: '10개 언어',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
     meta: [
