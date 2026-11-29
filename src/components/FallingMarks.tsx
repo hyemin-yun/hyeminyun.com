@@ -13,7 +13,10 @@ import { useEffect, useRef, type RefObject } from 'react'
 */
 
 const MARK_SRC = '/marks/mark-a5.svg'
-const GRAVITY = 2400 // px/s²
+const GRAVITY = 1100 // px/s² (작을수록 천천히 떨어짐)
+const MAX_FALL_SPEED = 650 // px/s 공기 저항처럼 최고 낙하 속도 제한
+const MAX_SPIN = 2.5 // 라디안/초 회전 속도 상한
+const SPIN_DAMPING = 0.985 // 매 계산마다 회전을 줄이는 비율 (작을수록 빨리 멈춤)
 const STEP = 1 / 120 // 물리 계산 한 번의 시간 (초)
 const RESTITUTION = 0.18 // 튕기는 정도 (0 = 안 튕김)
 const MAX_MARKS = 20
@@ -48,7 +51,7 @@ function createBody(x: number, y: number, size: number): Body {
     vx: (Math.random() - 0.5) * 60,
     vy: 0,
     angle: Math.random() * Math.PI * 2,
-    spin: (Math.random() - 0.5) * 4,
+    spin: (Math.random() - 0.5) * 1.5,
     // Mark A5는 그림 상자의 약 73%를 채워요. 반지름을 살짝 작게 잡아 별표끼리 조금 겹쳐 맞물리게 했어요.
     r: size * 0.34,
     size,
@@ -58,11 +61,12 @@ function createBody(x: number, y: number, size: number): Body {
 
 function step(bodies: Body[], obstacles: Rect[], width: number, height: number) {
   for (const b of bodies) {
-    b.vy += GRAVITY * STEP
+    b.vy = Math.min(b.vy + GRAVITY * STEP, MAX_FALL_SPEED)
     b.x += b.vx * STEP
     b.y += b.vy * STEP
     b.angle += b.spin * STEP
-    b.spin *= 0.995
+    b.spin *= SPIN_DAMPING
+    b.spin = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, b.spin))
   }
 
   // 겹침을 여러 번 나눠서 풀면 쌓인 더미가 덜 떨려요
@@ -101,8 +105,8 @@ function step(bodies: Body[], obstacles: Rect[], width: number, height: number) 
           a.vy += f * ty
           b.vx -= f * tx
           b.vy -= f * ty
-          a.spin -= (vt / a.r) * 0.1
-          b.spin += (vt / b.r) * 0.1
+          a.spin -= (vt / a.r) * 0.03
+          b.spin += (vt / b.r) * 0.03
         }
       }
     }
@@ -165,11 +169,12 @@ function settleAgainst(b: Body, nx: number, ny: number) {
   const slowed = vt * 0.9
   b.vx += (slowed - vt) * tx
   b.vy += (slowed - vt) * ty
-  b.spin = b.spin * 0.8 + (slowed / b.r) * 0.2
+  // 닿아 있으면 회전을 빨리 죽여서 혼자 오래 빙글빙글 돌지 않게
+  b.spin = b.spin * 0.6 + (slowed / b.r) * 0.1
 }
 
 function isResting(bodies: Body[]) {
-  return bodies.every((b) => Math.abs(b.vx) < 6 && Math.abs(b.vy) < 6 && Math.abs(b.spin) < 0.05)
+  return bodies.every((b) => Math.abs(b.vx) < 6 && Math.abs(b.vy) < 6 && Math.abs(b.spin) < 0.08)
 }
 
 function render(b: Body) {
@@ -273,7 +278,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
             window.setTimeout(() => {
               addMark(x, -size)
               wake()
-            }, 250 + i * 220),
+            }, 250 + i * 320),
           )
         }
       }
