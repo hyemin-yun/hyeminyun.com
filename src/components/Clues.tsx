@@ -30,11 +30,10 @@ function ClueList({ direction, active, onHover, onSolve }: Props & { direction: 
               {/* 화면엔 안 보이지만 스크린리더는 정답 단어도 함께 읽어요 */}
               <span className="sr-only">{w.answer}: </span>
               {w.clue}
-              {w.hint && <span className="clue__hint">{w.hint}</span>}
             </p>
             {/* 링크가 줄 전체를 덮어서(CSS ::after) 단서 어디를 눌러도 이동해요 */}
             <Link
-              className="clue__link"
+              className={`clue__link${w.link.hidden ? ' clue__link--hidden' : ''}`}
               to={w.link.to}
               onFocus={() => onHover(w.number)}
               onBlur={() => onHover(null)}
@@ -45,7 +44,13 @@ function ClueList({ direction, active, onHover, onSolve }: Props & { direction: 
                 onSolve(w.number)
               }}
             >
-              {w.link.label} <span aria-hidden="true">→</span>
+              {w.link.hidden ? (
+                <span className="sr-only">{w.link.label} 페이지로 이동</span>
+              ) : (
+                <>
+                  {w.link.label} <span aria-hidden="true">→</span>
+                </>
+              )}
             </Link>
           </li>
         ))}

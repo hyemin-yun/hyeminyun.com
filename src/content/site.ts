@@ -2,9 +2,9 @@
 // 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 옮겼어요.
 
 export const NAV = [
-  { label: 'WORK', to: '/work' },
-  { label: 'ABOUT', to: '/about' },
-  { label: 'CONTACT', to: '/contact' },
+  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const STATEMENT =

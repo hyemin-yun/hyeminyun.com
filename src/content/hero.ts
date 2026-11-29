@@ -11,11 +11,10 @@ export type CrosswordWord = {
   row: number
   col: number
   clue: string
-  /** 단서 뒤에 파란색으로 붙는 힌트 */
-  hint?: string
   /** work = 작업 단어(누르면 케이스로), trait = 성격 단어(누르면 근거 케이스로). Figma Crossword/Cell 설명 기준 */
   kind: 'work' | 'trait'
-  link: { label: string; to: string }
+  /** hidden = Figma처럼 링크 글자를 안 보이게 (줄은 그대로 눌러서 이동, 스크린리더는 읽음) */
+  link: { label: string; to: string; hidden?: boolean }
 }
 
 export const GRID = { rows: 10, cols: 11 }
@@ -29,7 +28,6 @@ export const WORDS: CrosswordWord[] = [
     row: 0,
     col: 9,
     clue: '코드를 정본 삼아 디자인과 같은 값을 맞추는 태도',
-    hint: '일관된',
     kind: 'trait',
     link: { label: 'CoUI', to: '/work/coui' },
   },
@@ -41,7 +39,7 @@ export const WORDS: CrosswordWord[] = [
     col: 4,
     clue: '문제를 정하고 화면으로 푸는 일',
     kind: 'trait',
-    link: { label: 'About', to: '/about' },
+    link: { label: 'About', to: '/about', hidden: true },
   },
   {
     number: 3,
@@ -51,7 +49,7 @@ export const WORDS: CrosswordWord[] = [
     col: 4,
     clue: '이름도 로고도 없던 환전 앱에 처음부터 입힌 것',
     kind: 'work',
-    link: { label: '환전 앱(가명)', to: '/work/bottari' },
+    link: { label: 'Meetswap(가명)', to: '/work/meetswap' },
   },
   {
     number: 4,
@@ -70,7 +68,6 @@ export const WORDS: CrosswordWord[] = [
     row: 5,
     col: 0,
     clue: '필요한 도구를 직접 만들어 쓰는 사람',
-    hint: '직접 만드는',
     kind: 'trait',
     link: { label: 'Tools', to: '/tools' },
   },
@@ -80,7 +77,7 @@ export const WORDS: CrosswordWord[] = [
     direction: 'down',
     row: 5,
     col: 1,
-    clue: '몰래 바꾸지 않고 먼저 묻는 AI 동료',
+    clue: '혼자 바꾸지 않고 먼저 묻는 AI 동료',
     kind: 'work',
     link: { label: 'Cocode IDE', to: '/work/cocode-ide' },
   },
@@ -90,9 +87,9 @@ export const WORDS: CrosswordWord[] = [
     direction: 'across',
     row: 7,
     col: 3,
-    clue: '그 화면을 직접 만들어 돌아가게 하는 일',
+    clue: '화면을 직접 만들어 돌아가게 하는 일',
     kind: 'trait',
-    link: { label: 'Colophon', to: '/colophon' },
+    link: { label: 'Colophon', to: '/colophon', hidden: true },
   },
 ]
 

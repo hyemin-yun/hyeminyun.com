@@ -41,7 +41,7 @@ export function Hero() {
 
       <div className="hero__body">
         <h1 className="hero__title">
-          <span className="hero__name">HYEMIN YUN</span>
+          <span className="hero__name">Hyemin Yun</span>
           <span className="hero__year">Portfolio 2027</span>
         </h1>
 

@@ -5,7 +5,7 @@ export function SiteHeader({ className = '' }: { className?: string }) {
   return (
     <header className={`site-header ${className}`}>
       <Link className="site-header__brand" to="/">
-        HYEMIN YUN
+        Hyemin Yun
       </Link>
       <nav aria-label="주요 메뉴">
         <ul className="site-header__nav">

@@ -69,12 +69,21 @@
   grid-template-columns: repeat(var(--cols), var(--cell));
   grid-template-rows: repeat(var(--rows), var(--cell));
   margin-top: 74px;
+  /* 퍼즐 뒤 11×10 배경 그리드. 1px 여백은 맨 오른쪽·아래 선이 들어갈 자리 */
+  padding: 0 1px 1px 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
 }
 
 .crossword__cell {
   position: relative;
   display: grid;
   place-items: center;
+  /* 칸을 1px 더 크게 만들어 옆·아래 칸과 테두리가 겹치게 → 선이 두 겹(2px)이 되지 않아요 */
+  width: calc(var(--cell) + 1px);
+  height: calc(var(--cell) + 1px);
   background: var(--bg);
   border: 1px solid var(--cell-line);
   color: var(--cell-line);
@@ -157,11 +166,6 @@
   word-break: keep-all; /* 한국어는 단어 단위로 줄바꿈 */
 }
 
-.clue__hint {
-  margin-left: 0.5em;
-  color: var(--accent);
-  white-space: nowrap; /* "직접 만드는"이 두 줄로 쪼개지지 않게 */
-}
 
 .clue__link {
   flex-shrink: 0;
@@ -171,6 +175,11 @@
   color: var(--accent);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.clue__link--hidden {
+  /* 글자는 숨기고 줄 전체를 덮는 ::after만 남김 */
+  margin-left: -10px;
 }
 
 .clue__link:hover {
