@@ -169,7 +169,7 @@ export const WORK: WorkCase[] = [
     heroTitle: 'Notification Rules',
     heroLabel: 'Rules · UX writing',
     heroPill: '협업 알림과 기록 규칙',
-    dates: ['2026.02', '~ 05'],
+    dates: ['2026'], // 목록은 연도만. 정확한 기간(2026.02 ~ 05)은 케이스 페이지 Period에
     tags: ['Rules', 'UX writing'],
     summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
     org: 'Norric · B2B SaaS',
