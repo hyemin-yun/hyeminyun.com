@@ -14,6 +14,32 @@ export function Placeholder({ label, className = '' }: { label: string; classNam
   )
 }
 
+/** 프로필 사진 (4:5로 자른 JPG, 화면 크기에 맞춰 480/960px 중 하나를 받아요) */
+export function ProfilePhoto({
+  className = '',
+  sizes = '456px',
+  eager = false,
+}: {
+  className?: string
+  sizes?: string
+  /** 첫 화면에 바로 보이는 자리면 true (미리 불러옴) */
+  eager?: boolean
+}) {
+  return (
+    <img
+      className={`profile-photo ${className}`}
+      src="/images/profile-960.jpg"
+      srcSet="/images/profile-480.jpg 480w, /images/profile-960.jpg 960w"
+      sizes={sizes}
+      width={960}
+      height={1200}
+      alt="해 질 녘 공원에서 휴대폰으로 하늘을 찍고 있는 윤혜민의 뒷모습"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  )
+}
+
 export function SectionHead({ title, aside, muted }: { title: string; aside?: ReactNode; muted?: boolean }) {
   return (
     <div className={`section-head${muted ? ' is-muted' : ''}`}>
@@ -26,9 +52,12 @@ export function SectionHead({ title, aside, muted }: { title: string; aside?: Re
 export function Statement() {
   return (
     <section className="statement page-pad" aria-labelledby="statement-label">
-      <p id="statement-label" className="mono-l muted caps statement__label">
-        (About)
-      </p>
+      <div className="statement__side">
+        <p id="statement-label" className="mono-l muted caps statement__label">
+          (About)
+        </p>
+        <ProfilePhoto className="statement__photo" sizes="240px" />
+      </div>
       <div className="statement__text">
         <p className="h1">{STATEMENT}</p>
         <div className="link-row mono-l">

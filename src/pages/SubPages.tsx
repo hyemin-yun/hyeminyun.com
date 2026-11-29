@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
-import { ContactSection, HowIWork, Placeholder, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
+import { ContactSection, HowIWork, Placeholder, ProfilePhoto, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
@@ -161,7 +161,7 @@ export function AboutPage() {
     <PageShell>
       <section className="about-intro page-pad">
         <figure className="about-intro__portrait">
-          <Placeholder label="portrait 4:5" className="about-intro__photo" />
+          <ProfilePhoto className="about-intro__photo" sizes="(max-width: 1100px) 100vw, 456px" eager />
           <figcaption className="mono-s muted">(Fig.) Hyemin, 2026</figcaption>
         </figure>
         <div className="about-intro__text">
