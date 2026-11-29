@@ -39,7 +39,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 136px;
+  margin-top: 64px; /* 위로 당김 (예전 136px) */
 }
 
 .hero__title {
@@ -68,7 +68,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--cell));
   grid-template-rows: repeat(var(--rows), var(--cell));
-  margin-top: 74px;
+  margin-top: 48px;
   /* 퍼즐 뒤 11×10 배경 그리드. 오른쪽·아래 얇은 여백은 맨 오른쪽·아래 선이 들어갈 자리 */
   padding: 0 var(--hairline) var(--hairline) 0;
   background-image:
@@ -206,7 +206,7 @@
   }
 
   .hero__body {
-    margin-top: 72px;
+    margin-top: 40px;
   }
 
   .hero__title {
