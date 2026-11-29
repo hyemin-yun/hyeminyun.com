@@ -219,17 +219,25 @@ export function AboutPage() {
         </ul>
       </section>
 
-      <section className="page-pad about-block">
-        <SectionHead title="Education · Awards" />
-        <ul className="edu-list">
-          {ABOUT.education.map((e) => (
-            <li key={e.text} className="edu-row">
-              <span className={`mono-l${e.unconfirmed ? ' accent' : ''}`}>{e.year}</span>
-              <span className="body-m">{e.text}</span>
-              <span className="mono-s muted">{e.tag}</span>
-            </li>
-          ))}
-        </ul>
+      {/* 학력·수상: 왼쪽 라벨, 오른쪽에 기관 · 내용 · 연도 */}
+      <section className="page-pad about-block" aria-label="Education and awards">
+        {ABOUT.records.map((group) => (
+          <div key={group.label} className="record-group">
+            <h2 className="body-m muted">{group.label}</h2>
+            <ul className="record-list">
+              {group.items.map((it) => (
+                <li key={it.title} className="record-row">
+                  <span className="body-m muted">{it.org}</span>
+                  <span className="record-row__title">
+                    <span className="body-m">{it.title}</span>
+                    {it.sub && <span className="body-m muted">{it.sub}</span>}
+                  </span>
+                  <span className="mono-l muted record-row__year">{it.year}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <HowIWork />

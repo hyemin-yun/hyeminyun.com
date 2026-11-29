@@ -81,10 +81,20 @@ export const ABOUT = {
     { title: 'Design engineering', items: ['Figma ↔ code', 'Claude Code · MCP', 'Figma plugins', 'GitHub'] },
     { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
   ],
-  education: [
-    { year: '(확인 필요)', unconfirmed: true, text: '홍익대학교 디자인컨버전스학부 · 디지털미디어디자인', tag: '학사' },
-    { year: '2021', text: '졸업전시 우수작', tag: 'Award' },
-  ],
+  // 학력·수상 (혜민님 이력서 기준). 자격증(2018)은 오래되고 직무 연관이 약해 넣지 않았어요.
+  records: [
+    {
+      label: 'Education',
+      items: [{ org: '홍익대학교', title: '디지털미디어디자인학과', sub: 'Digital Media Design', year: '2019 ~ 2022' }],
+    },
+    {
+      label: 'Awards',
+      items: [
+        { org: '홍익대학교', title: '제1회 디자인컨버전스학부 졸업전시 우수작 선정', year: '2021' },
+        { org: '홍익대학교', title: '크라우드펀딩 해커톤 종합 2등', year: '2021' },
+      ],
+    },
+  ] as { label: string; items: { org: string; title: string; sub?: string; year: string }[] }[],
 }
 
 export const COLOPHON_STEPS = [

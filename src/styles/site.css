@@ -98,6 +98,15 @@
   object-fit: cover;
   object-position: center bottom;
   background: var(--skeleton);
+  /* 사이트 흑백 톤에 맞춰 기본은 흑백, 마우스를 올리면 컬러로 */
+  filter: grayscale(1);
+  transition: filter 0.5s ease;
+}
+
+.profile-photo:hover { filter: grayscale(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-photo { transition: none; }
 }
 
 .statement__text { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
@@ -269,8 +278,19 @@
 .about-intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); gap: 16px; }
 .about-block { padding-bottom: var(--space-section); }
 
-.edu-list { margin: 0; padding: 0; list-style: none; }
-.edu-row { display: grid; grid-template-columns: 456px minmax(0, 1fr) auto; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+/* 학력·수상 */
+.record-group {
+  display: grid;
+  grid-template-columns: 456px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 20px 56px;
+  border-top: var(--hairline) solid var(--line);
+}
+.record-group h2 { margin: 0; }
+.record-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.record-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+.record-row__title { display: flex; flex-direction: column; gap: 4px; }
+.record-row__year { white-space: nowrap; }
 
 /* ── Colophon ── */
 .colophon-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-block: 80px 160px; }
@@ -301,8 +321,8 @@
   .card-grid--4 .card:nth-child(2n) { border-right: 0; }
   .card-grid--4 .card:nth-child(n + 3) { border-top: 1px solid var(--line-subtle); }
 
-  .step-row,
-  .edu-row { grid-template-columns: 120px 1fr auto; }
+  .step-row { grid-template-columns: 120px 1fr auto; }
+  .record-group { grid-template-columns: 200px minmax(0, 1fr); }
   .wire-section__body { grid-template-columns: 1fr; }
 }
 
@@ -346,7 +366,9 @@
 
   .step-row { grid-template-columns: 40px 1fr; }
   .step-row .body-m { grid-column: 2; }
-  .edu-row { grid-template-columns: 1fr; gap: 4px; }
+  .record-group { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .record-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .record-row > .muted:first-child { grid-column: 1 / -1; }
   .wire-section { padding-bottom: 72px; }
   .wire-section__visual { height: 200px; }
   .next-case { margin-inline: 19px; }
