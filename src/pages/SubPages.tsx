@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
-import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid, WorkList } from '../components/Sections'
+import { WorkGrid } from '../components/WorkGrid'
+import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
@@ -22,9 +23,7 @@ export function WorkIndexPage() {
   usePageTitle('Work')
   return (
     <PageShell>
-      <h1 className="sr-only">Work</h1>
-      <div className="page__top-space" />
-      <WorkList />
+      <WorkGrid />
       <ContactSection />
     </PageShell>
   )
