@@ -172,7 +172,7 @@ export const WORK: WorkCase[] = [
     dates: ['2026.02', '~ 05'],
     tags: ['Rules', 'UX writing'],
     summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
-    org: 'Norric · New York',
+    org: 'Norric · B2B SaaS',
     overviewLead:
       '기관투자자의 실사 질의서(DDQ)를 자동화하는 뉴욕 기반 SaaS에서 일했습니다. 여러 화면에 걸쳐 적용되는 규칙을 정리하는 일을 주로 맡았습니다.',
     meta: [
