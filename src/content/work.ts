@@ -27,8 +27,15 @@ export type WorkCase = {
   context?: { heading: string; body: string; constraints: { id: string; text: string }[] }
   /** Results 섹션의 근거 숫자 (확인된 것만) */
   results?: { value: string; label: string }[]
-  /** 같은 일을 권한별로 비교하는 정지 화면 (Cocode IDE) */
-  compare?: { title: string; items: { label: string; src: string; caption: string }[] }
+  /** Decision 섹션들 (문제 · 선택지 · 결정 · 이유 + 그림). MAIN_SECTIONS의 Decision 01~03 순서대로 */
+  decisions?: {
+    title: string
+    problem: string
+    options: string
+    decision: string
+    why: string
+    figure: { caption: string; images: { label?: string; src: string; alt: string; caption?: string }[] }
+  }[]
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
   heroVideo?: {
     src: string
@@ -98,14 +105,46 @@ export const WORK: WorkCase[] = [
       { value: '185', label: '권한별로 설계한 화면 (Free 24 · Pro 24 · Admin 137)' },
       { value: '40+', label: '막히는 순간을 위한 예외 상태 화면' },
     ],
-    compare: {
-      title: '같은 일, 세 가지 권한',
-      items: [
-        { label: 'Free', src: '/media/ide-role-free.jpg', caption: '대화와 미리보기만. 말로 고치고 바로 확인해요.' },
-        { label: 'Pro', src: '/media/ide-role-pro.jpg', caption: '코드는 읽기만 해요. 고칠 줄을 골라 대화로 넘겨요.' },
-        { label: 'Admin', src: '/media/ide-role-admin.jpg', caption: '코드를 직접 편집하고, AI의 변경은 승인 카드로 확인해요.' },
-      ],
-    },
+    decisions: [
+      {
+        title: '에이전트를 몰래 바꾸지 않는다',
+        problem: '한도나 오류가 나면 다른 에이전트로 자동 전환하는 편이 빨라 보입니다. 하지만 사용자는 누가 내 코드를 고치고 있는지 알 수 없게 됩니다.',
+        options: '자동 전환. 오류만 알리기. 먼저 제안하고 사람이 고르기.',
+        decision: '채팅 머리에 현재 에이전트를 항상 보여 줍니다. 파일 쓰기와 명령 실행은 승인 카드로 묻고, 세션을 넘길 때는 목표, 한 일, 바뀐 파일, 남은 일을 먼저 보여 줍니다. 비밀값은 넘기지 않습니다.',
+        why: '한도나 오류가 날 때마다 에이전트가 바뀌면 지금 누가 작업 중인지 화면에서 알 수 없었습니다.',
+        figure: {
+          caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
+          images: [
+            { src: '/media/ide-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드 화면' },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 화면' },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 화면' },
+          ],
+        },
+      },
+      {
+        title: '잠긴 기능은 숨기지 않는다',
+        problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 모릅니다. 권한마다 메뉴를 숨기면 화면 구조가 세 벌로 갈라집니다.',
+        options: '권한별로 메뉴 숨기기. 모두 열어 두고 누르면 결제창. 잠금 표시와 이유, 다음 행동을 함께 보여 주기.',
+        decision: '잠긴 기능은 자리에 두고 잠금 표시, 이유, 다음 행동을 보여 줍니다. 등급은 서버가 판정하고, 바뀌면 앱을 다시 켜지 않아도 반영됩니다.',
+        why: '사이드바 컴포넌트에 Role 축(Free, Pro, Admin)을 두면 세 권한이 같은 구조를 씁니다.',
+        figure: {
+          caption: 'Fig. 02  같은 일, 세 가지 권한: Free · Pro · Admin',
+          images: [
+            { label: 'Free', src: '/media/ide-role-free.jpg', alt: 'Free 권한 화면', caption: '대화와 미리보기만. 말로 고치고 바로 확인해요.' },
+            { label: 'Pro', src: '/media/ide-role-pro.jpg', alt: 'Pro 권한 화면', caption: '코드는 읽기만 해요. 고칠 줄을 골라 대화로 넘겨요.' },
+            { label: 'Admin', src: '/media/ide-role-admin.jpg', alt: 'Admin 권한 화면', caption: '코드를 직접 편집하고, AI의 변경은 승인 카드로 확인해요.' },
+          ],
+        },
+      },
+      {
+        title: '라이브러리 업데이트는 픽셀로 비교한다',
+        problem: '2026년 11월 6일 CoUI 라이브러리 업데이트 뒤 Button의 바탕 레이어가 지워져 primary, secondary, tonal, destructive 바탕이 사라졌습니다. RadioGroup 120개 변형 중 1개만 라벨 속성에 연결돼 "Radio" 글자가 나타났습니다.',
+        options: '화면을 하나씩 눈으로 확인. 업데이트를 미루기. 같은 배율로 구역을 찍어 전후 비교.',
+        decision: '26개 구역을 같은 배율로 찍어 픽셀을 비교했습니다. 원인을 정리해 코드 쪽에서 바탕 레이어와 라벨 연결을 복구했습니다.',
+        why: '185개 화면을 눈으로 다 볼 수 없고, 바뀐 곳이 작아서 놓치기 쉬웠습니다.',
+        figure: { caption: 'Fig. 03  업데이트 전후 26구역 비교', images: [] },
+      },
+    ],
     kind: 'main',
     number: '02',
     title: 'Cocode IDE',

@@ -5,7 +5,7 @@ import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
-import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
+import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
 /* Home 말고 나머지 페이지들. 지금은 와이어프레임 수준이에요. */
@@ -27,6 +27,47 @@ export function WorkIndexPage() {
       <WorkGrid />
       <ContactSection />
     </PageShell>
+  )
+}
+
+/* 결정 하나: 제목 → 문제 · 선택지 · 결정 · 이유 4칸 → 그림 */
+function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] }) {
+  const cells = [
+    ['Problem', '문제', d.problem],
+    ['Options', '선택지', d.options],
+    ['Decision', '결정', d.decision],
+    ['Why', '이유', d.why],
+  ]
+  return (
+    <div className="decision">
+      <h3 className="h2 decision__title">{d.title}</h3>
+      <dl className="decision__cells">
+        {cells.map(([en, ko, text]) => (
+          <div key={en} className={`decision__cell${en === 'Decision' ? ' is-key' : ''}`}>
+            <dt className="mono-l">
+              {en} <span className="muted">{ko}</span>
+            </dt>
+            <dd className="body-m">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <figure className="decision__figure">
+        {d.figure.images.length ? (
+          <ul className={`decision__images decision__images--${d.figure.images.length}`}>
+            {d.figure.images.map((img) => (
+              <li key={img.src}>
+                <img src={img.src} alt={img.alt} loading="lazy" width={1440} height={900} />
+                {img.label && <p className="mono-l caps">{img.label}</p>}
+                {img.caption && <p className="body-m">{img.caption}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Placeholder label="이미지 준비 중" className="decision__placeholder" />
+        )}
+        <figcaption className="body-s muted">{d.figure.caption}</figcaption>
+      </figure>
+    </div>
   )
 }
 
@@ -81,21 +122,6 @@ export function CasePage() {
           </dl>
         </section>
 
-        {item.compare && (
-          <section className="compare page-pad" aria-labelledby="compare-title">
-            <SectionHead title={item.compare.title} aside={<p className="mono-l muted">(0{item.compare.items.length})</p>} />
-            <ul className="compare__grid">
-              {item.compare.items.map((c) => (
-                <li key={c.label} className="compare__item">
-                  <img src={c.src} alt={`${c.label} 권한 화면. ${c.caption}`} loading="lazy" width={1440} height={900} />
-                  <p className="mono-l caps">{c.label}</p>
-                  <p className="body-m">{c.caption}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         {/* Figma 케이스 페이지와 같은 섹션 순서. 내용은 아직 자리표시 */}
         {sections.map((name, i) => (
           <section key={name} className="wire-section page-pad">
@@ -103,7 +129,9 @@ export function CasePage() {
               title={name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
-            {name === 'Context' && item.context ? (
+            {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
+              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} />
+            ) : name === 'Context' && item.context ? (
               <div className="context">
                 <h3 className="h2 context__heading">{item.context.heading}</h3>
                 <p className="body-m context__body">{item.context.body}</p>
