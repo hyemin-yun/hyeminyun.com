@@ -360,6 +360,13 @@
 .meta-table__row { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line-subtle); }
 .meta-table dd { margin: 0; max-width: 300px; text-align: right; }
 
+/* 권한별 비교 (Cocode IDE) */
+.compare { padding-bottom: var(--space-section); }
+.compare__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--line); }
+.compare__item { display: flex; flex-direction: column; gap: 8px; }
+.compare__item img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 12px 32px -16px rgba(20, 20, 22, 0.4); margin-bottom: 8px; }
+@media (max-width: 900px) { .compare__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
 .wire-section { padding-bottom: 120px; }
 .wire-section__body { display: grid; grid-template-columns: 1fr 456px; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
 .wire-section__visual { height: 360px; background: var(--surface); }

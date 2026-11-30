@@ -23,6 +23,8 @@ export type WorkCase = {
   overviewBody?: string
   meta: MetaRow[]
   note?: string // 가명 안내 등
+  /** 같은 일을 권한별로 비교하는 정지 화면 (Cocode IDE) */
+  compare?: { title: string; items: { label: string; src: string; caption: string }[] }
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
   heroVideo?: {
     src: string
@@ -76,7 +78,15 @@ export const WORK: WorkCase[] = [
       srcHevc: '/media/cocode-ide-hevc.mp4',
       poster: '/media/cocode-ide-poster.jpg',
       frame: 'app',
-      label: 'Cocode IDE에서 새 앱을 말로 만들고 고친 뒤, 작업 완료 카드에서 다른 에이전트로 이어받는 화면 (샘플 데이터)',
+      label: 'Cocode IDE에서 에이전트의 변경을 승인 카드로 확인하고 허용한 뒤, 한도에 닿자 넘길 내용을 확인하고 다른 에이전트로 이어받는 화면 (샘플 데이터)',
+    },
+    compare: {
+      title: '같은 일, 세 가지 권한',
+      items: [
+        { label: 'Free', src: '/media/ide-role-free.jpg', caption: '대화와 미리보기만. 말로 고치고 바로 확인해요.' },
+        { label: 'Pro', src: '/media/ide-role-pro.jpg', caption: '코드는 읽기만 해요. 고칠 줄을 골라 대화로 넘겨요.' },
+        { label: 'Admin', src: '/media/ide-role-admin.jpg', caption: '코드를 직접 편집하고, AI의 변경은 승인 카드로 확인해요.' },
+      ],
     },
     kind: 'main',
     number: '02',

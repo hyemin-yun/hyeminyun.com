@@ -81,6 +81,21 @@ export function CasePage() {
           </dl>
         </section>
 
+        {item.compare && (
+          <section className="compare page-pad" aria-labelledby="compare-title">
+            <SectionHead title={item.compare.title} aside={<p className="mono-l muted">(0{item.compare.items.length})</p>} />
+            <ul className="compare__grid">
+              {item.compare.items.map((c) => (
+                <li key={c.label} className="compare__item">
+                  <img src={c.src} alt={`${c.label} 권한 화면. ${c.caption}`} loading="lazy" width={1440} height={900} />
+                  <p className="mono-l caps">{c.label}</p>
+                  <p className="body-m">{c.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Figma 케이스 페이지와 같은 섹션 순서. 내용은 아직 자리표시 */}
         {sections.map((name, i) => (
           <section key={name} className="wire-section page-pad">
