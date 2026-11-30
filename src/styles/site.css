@@ -308,7 +308,44 @@
 .pill-lg { margin: 0; padding: 14px 28px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-lead); line-height: 1.5; word-break: keep-all; }
 
 .case-visual { height: min(56vw, 860px); margin-bottom: 80px; background: var(--surface); }
-.case-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #141416; }
+/* 브라우저 목업: 회색 무대 위 가운데, 위·좌우 여백을 두고 아래는 무대 끝에 붙어요 */
+.case-stage {
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: clamp(32px, 6vw, 96px) clamp(20px, 7vw, 120px) 0;
+  overflow: hidden;
+}
+.browser-mock {
+  width: 100%;
+  max-width: 1120px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px -20px rgba(20, 20, 22, 0.35), 0 2px 8px rgba(20, 20, 22, 0.08);
+}
+.browser-mock__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding-inline: 14px;
+  background: #f6f6f4;
+  border-bottom: var(--hairline) solid var(--line-subtle);
+}
+.browser-mock__dots { position: absolute; left: 14px; display: flex; gap: 6px; }
+.browser-mock__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--skeleton-strong); }
+.browser-mock__url {
+  padding: 4px 14px;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+}
+.case-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #fff; }
 
 .overview {
   display: grid;

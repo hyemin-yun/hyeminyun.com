@@ -7,11 +7,14 @@ export function CaseVideo({
   srcHevc,
   poster,
   label,
+  url,
 }: {
   src: string
   srcHevc?: string
   poster: string
   label: string
+  /** 브라우저 목업 주소창에 보일 주소 */
+  url?: string
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -23,9 +26,20 @@ export function CaseVideo({
   }, [reduce])
 
   return (
-    <video
+    // 회색 무대 위에 브라우저 창 목업을 띄우고 그 안에서 영상이 재생돼요 (위·좌우 여백, 그림자)
+    <div className="case-visual case-stage">
+      <div className="browser-mock">
+        <div className="browser-mock__bar" aria-hidden="true">
+          <span className="browser-mock__dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          {url && <span className="browser-mock__url">{url}</span>}
+        </div>
+        <video
       ref={ref}
-      className="case-visual case-video"
+      className="case-video"
       poster={poster}
       muted
       loop
@@ -39,6 +53,8 @@ export function CaseVideo({
           HEVC를 재생할 수 있는 브라우저(Safari, Mac Chrome)는 용량이 1/3인 HEVC를, 나머지는 H.264를 받아요 */}
       {srcHevc && <source src={srcHevc} type='video/mp4; codecs="hvc1"' />}
       <source src={src} type="video/mp4" />
-    </video>
+        </video>
+      </div>
+    </div>
   )
 }
