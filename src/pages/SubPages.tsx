@@ -30,18 +30,17 @@ export function WorkIndexPage() {
   )
 }
 
-/* 결정 하나: 제목 → 문제 · 선택지 · 결정 · 이유 4칸 → 그림 */
+/* 결정 하나: 제목 → 문제 · 결정 · 이유 (비어 있는 칸은 생략) → 그림 */
 function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] }) {
   const cells = [
     ['Problem', '문제', d.problem],
-    ['Options', '선택지', d.options],
     ['Decision', '결정', d.decision],
     ['Why', '이유', d.why],
-  ]
+  ].filter(([, , text]) => text)
   return (
     <div className="decision">
       <h3 className="h2 decision__title">{d.title}</h3>
-      <dl className="decision__cells">
+      <dl className="decision__cells" style={{ '--cols': cells.length } as React.CSSProperties}>
         {cells.map(([en, ko, text]) => (
           <div key={en} className={`decision__cell${en === 'Decision' ? ' is-key' : ''}`}>
             <dt className="mono-l">
