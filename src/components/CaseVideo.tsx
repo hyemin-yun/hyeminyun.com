@@ -1,8 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 
-/* 케이스 상단 화면 녹화. GIF 대신 mp4(소리 없음, 반복)를 써서 용량을 1/5 이하로 줄였어요.
+/* 케이스 상단 화면 녹화. GIF 대신 mp4(소리 없음, 반복)를 써서 같은 화질에 용량을 크게 줄였어요.
    "동작 줄이기"를 켠 사람에게는 자동 재생하지 않고 첫 장면 + 재생 버튼만 보여 줘요. */
-export function CaseVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+export function CaseVideo({
+  src,
+  srcHevc,
+  poster,
+  label,
+}: {
+  src: string
+  srcHevc?: string
+  poster: string
+  label: string
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
@@ -16,7 +26,6 @@ export function CaseVideo({ src, poster, label }: { src: string; poster: string;
     <video
       ref={ref}
       className="case-visual case-video"
-      src={src}
       poster={poster}
       muted
       loop
@@ -25,6 +34,11 @@ export function CaseVideo({ src, poster, label }: { src: string; poster: string;
       controls={reduce}
       preload="metadata"
       aria-label={label}
-    />
+    >
+      {/* 레티나에서도 선명하도록 2배 해상도(2560×1600)로 녹화.
+          HEVC를 재생할 수 있는 브라우저(Safari, Mac Chrome)는 용량이 1/3인 HEVC를, 나머지는 H.264를 받아요 */}
+      {srcHevc && <source src={srcHevc} type='video/mp4; codecs="hvc1"' />}
+      <source src={src} type="video/mp4" />
+    </video>
   )
 }

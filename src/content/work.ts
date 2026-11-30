@@ -24,7 +24,7 @@ export type WorkCase = {
   meta: MetaRow[]
   note?: string // 가명 안내 등
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
-  heroVideo?: { src: string; poster: string; label: string }
+  heroVideo?: { src: string; srcHevc?: string; poster: string; label: string }
 }
 
 export const WORK: WorkCase[] = [
@@ -32,6 +32,7 @@ export const WORK: WorkCase[] = [
     slug: 'coui',
     heroVideo: {
       src: '/media/coui-docs.mp4',
+      srcHevc: '/media/coui-docs-hevc.mp4',
       poster: '/media/coui-docs-poster.jpg',
       label: 'CoUI 문서 사이트에서 홈을 스크롤한 뒤 Button 컴포넌트를 눌러 문서 페이지를 살펴보는 화면',
     },
