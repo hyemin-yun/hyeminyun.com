@@ -99,14 +99,14 @@ export const WORK: WorkCase[] = [
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
     org: 'Cocode',
     highlight: 'Free · Pro · Admin',
-    overviewLead: '한 제품을 세 권한(Free, Pro, Admin)이 다르게 쓰도록 기획하고 디자인했습니다.',
+    overviewLead: 'AI 에이전트가 혼자 바꾸지 않고 먼저 묻는 데스크톱 IDE를 기획하고 디자인했습니다.',
     overviewBody:
-      '코드를 모르는 소규모 사업자가 말로 앱을 만들고 체험한 뒤 결제하는 SaaS이면서, 코코드 팀이 쓰는 사내 개발 도구입니다. macOS, Windows, Linux 데스크톱 앱입니다.',
+      '바뀔 파일을 보여 주고 허용을 받는 승인 카드, 한도에 닿아도 몰래 넘기지 않고 이어받을 에이전트와 넘길 내용을 고르게 하는 흐름을 만들었습니다. 같은 제품을 코드를 모르는 사업자와 개발팀이 함께 쓰기 때문에, 권한마다 보이는 것과 할 수 있는 일을 나눴습니다.',
     meta: [
       { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
       { label: 'Team', value: TBD, unconfirmed: true },
       { label: 'Role', value: '기획 · 디자인' },
-      { label: 'What I did', value: '요구사항 R1~R7 정리, 권한별 화면 설계, IDE 도메인 컴포넌트, CoUI 개선 제안' },
+      { label: 'What I did', value: '요구사항 R1~R7 정리, 승인·이어받기 흐름 설계, 권한별 화면 설계, IDE 도메인 컴포넌트' },
     ],
   },
   {
