@@ -308,6 +308,7 @@
 .pill-lg { margin: 0; padding: 14px 28px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-lead); line-height: 1.5; word-break: keep-all; }
 
 .case-visual { height: min(56vw, 860px); margin-bottom: 80px; background: var(--surface); }
+.case-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #141416; }
 
 .overview {
   display: grid;

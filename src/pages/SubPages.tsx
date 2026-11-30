@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
+import { CaseVideo } from '../components/CaseVideo'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase } from '../content/work'
@@ -55,7 +56,11 @@ export function CasePage() {
         </header>
 
         <div className="page-pad">
-          <Placeholder label="hero visual" className="case-visual" />
+          {item.heroVideo ? (
+            <CaseVideo {...item.heroVideo} />
+          ) : (
+            <Placeholder label="hero visual" className="case-visual" />
+          )}
         </div>
 
         <section className="overview page-pad" aria-labelledby="overview-label">
