@@ -8,6 +8,7 @@ export function CaseVideo({
   poster,
   label,
   url,
+  frame = 'browser',
 }: {
   src: string
   srcHevc?: string
@@ -15,6 +16,7 @@ export function CaseVideo({
   label: string
   /** 브라우저 목업 주소창에 보일 주소 */
   url?: string
+  frame?: 'browser' | 'app'
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -26,9 +28,11 @@ export function CaseVideo({
   }, [reduce])
 
   return (
-    // 회색 무대 위에 브라우저 창 목업을 띄우고 그 안에서 영상이 재생돼요 (위·좌우 여백, 그림자)
+    // 회색 무대 위에 창 목업을 띄우고 그 안에서 영상이 재생돼요 (위·좌우 여백, 그림자).
+    // 데스크톱 앱(app)은 녹화 화면에 이미 창 제목 막대가 있어서 주소창 막대를 그리지 않아요
     <div className="case-visual case-stage">
-      <div className="browser-mock">
+      <div className={`browser-mock browser-mock--${frame}`}>
+        {frame === 'browser' && (
         <div className="browser-mock__bar" aria-hidden="true">
           <span className="browser-mock__dots">
             <i />
@@ -37,6 +41,7 @@ export function CaseVideo({
           </span>
           {url && <span className="browser-mock__url">{url}</span>}
         </div>
+        )}
         <video
       ref={ref}
       className="case-video"

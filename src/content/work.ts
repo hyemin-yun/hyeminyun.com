@@ -24,7 +24,15 @@ export type WorkCase = {
   meta: MetaRow[]
   note?: string // 가명 안내 등
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
-  heroVideo?: { src: string; srcHevc?: string; poster: string; label: string; url?: string }
+  heroVideo?: {
+    src: string
+    srcHevc?: string
+    poster: string
+    label: string
+    /** browser = 주소창 있는 웹 목업, app = 데스크톱 앱 창 (화면에 이미 제목 막대가 있음) */
+    frame?: 'browser' | 'app'
+    url?: string
+  }
 }
 
 export const WORK: WorkCase[] = [
@@ -63,6 +71,13 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
+    heroVideo: {
+      src: '/media/cocode-ide.mp4',
+      srcHevc: '/media/cocode-ide-hevc.mp4',
+      poster: '/media/cocode-ide-poster.jpg',
+      frame: 'app',
+      label: 'Cocode IDE에서 새 앱을 말로 만들고 고친 뒤, 작업 완료 카드에서 다른 에이전트로 이어받는 화면 (샘플 데이터)',
+    },
     kind: 'main',
     number: '02',
     title: 'Cocode IDE',
