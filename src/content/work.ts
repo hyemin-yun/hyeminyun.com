@@ -23,6 +23,8 @@ export type WorkCase = {
   overviewBody?: string
   meta: MetaRow[]
   note?: string // 가명 안내 등
+  /** Results 섹션의 근거 숫자 (확인된 것만) */
+  results?: { value: string; label: string }[]
   /** 같은 일을 권한별로 비교하는 정지 화면 (Cocode IDE) */
   compare?: { title: string; items: { label: string; src: string; caption: string }[] }
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
@@ -80,6 +82,10 @@ export const WORK: WorkCase[] = [
       frame: 'app',
       label: 'Cocode IDE에서 에이전트의 변경을 승인 카드로 확인하고 허용한 뒤, 한도에 닿자 넘길 내용을 확인하고 다른 에이전트로 이어받는 화면 (샘플 데이터)',
     },
+    results: [
+      { value: '2026.10.21', label: '출시' },
+      { value: '26구역', label: '픽셀 비교로 라이브러리 사고 복구 (2026.11.06)' },
+    ],
     compare: {
       title: '같은 일, 세 가지 권한',
       items: [

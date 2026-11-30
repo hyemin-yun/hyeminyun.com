@@ -360,6 +360,10 @@
 .meta-table__row { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line-subtle); }
 .meta-table dd { margin: 0; max-width: 300px; text-align: right; }
 
+/* Results 숫자 */
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--line); }
+.results__item { display: flex; flex-direction: column; gap: 8px; }
+
 /* 권한별 비교 (Cocode IDE) */
 .compare { padding-bottom: var(--space-section); }
 .compare__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--line); }

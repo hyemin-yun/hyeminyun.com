@@ -103,6 +103,16 @@ export function CasePage() {
               title={name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
+            {name === 'Results' && item.results ? (
+              <ul className="results">
+                {item.results.map((r) => (
+                  <li key={r.label} className="results__item">
+                    <p className="h1">{r.value}</p>
+                    <p className="body-m muted">{r.label}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
             <div className="wire-section__body">
               <Placeholder label={`${name} · 준비 중`} className="wire-section__visual" />
               <div className="wire-lines" aria-hidden="true">
@@ -111,6 +121,7 @@ export function CasePage() {
                 <span />
               </div>
             </div>
+            )}
           </section>
         ))}
 
