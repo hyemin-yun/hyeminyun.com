@@ -53,11 +53,11 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
       </dl>
       <figure className="decision__figure">
         {d.figure.images.length ? (
-          // 화면 전체 대신 해당 기능만 잘라 밝은 무대 위에 띄워요 (어두운 UI가 또렷하게 보이도록)
-          <ul className="decision__stage">
+          // 같은 크기 프레임 3개를 나란히. 프레임마다 해당 기능 쪽으로 확대하고 나머지는 어둡게 처리한 이미지예요
+          <ul className="decision__images">
             {d.figure.images.map((img) => (
-              <li key={img.src} style={{ width: img.w ? `${Math.round(img.w * 0.7)}px` : undefined }}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={img.w} />
+              <li key={img.src}>
+                <img src={img.src} alt={img.alt} loading="lazy" width={1200} height={750} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}

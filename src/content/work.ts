@@ -34,7 +34,7 @@ export type WorkCase = {
     options: string
     decision: string
     why: string
-    figure: { caption: string; images: { src: string; alt: string; caption?: string; /** 원본 픽셀 폭 (화면에 크게 보이도록) */ w?: number }[] }
+    figure: { caption: string; images: { src: string; alt: string; caption?: string }[] }
   }[]
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
   heroVideo?: {
@@ -115,9 +115,9 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
           images: [
-            { src: '/media/ide-approval.jpg', w: 810, alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '승인 카드: 바뀔 파일을 보여 주고 허용을 받아요' },
-            { src: '/media/ide-handoff.jpg', w: 600, alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '넘길 내용 확인: 받을 에이전트와 넘길 내용을 골라요' },
-            { src: '/media/ide-resumed.jpg', w: 790, alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이어받은 세션: 이해한 내용을 먼저 확인받아요' },
+            { src: '/media/ide-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '승인 카드: 바뀔 파일을 보여 주고 허용을 받아요' },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '넘길 내용 확인: 받을 에이전트와 넘길 내용을 골라요' },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이어받은 세션: 이해한 내용을 먼저 확인받아요' },
           ],
         },
       },
@@ -130,9 +130,9 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 02  Free에서 잠긴 기능을 보여 주는 방법',
           images: [
-            { src: '/media/ide-lock-apps.jpg', w: 1156, alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '잠긴 자리는 숨기지 않고 잠금 표시와 함께 둬요' },
-            { src: '/media/ide-lock-share.jpg', w: 1156, alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: 'Pro에서 열리는 기능도 같은 화면에 보여 줘요' },
-            { src: '/media/ide-lock-limit.jpg', w: 520, alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '누르면 이유와 다음 행동을 함께 알려 줘요' },
+            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '잠긴 자리는 숨기지 않고 잠금 표시와 함께 둬요' },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: 'Pro에서 열리는 기능도 같은 화면에 보여 줘요' },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '누르면 이유와 다음 행동을 함께 알려 줘요' },
           ],
         },
       },
