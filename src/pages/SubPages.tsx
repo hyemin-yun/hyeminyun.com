@@ -43,7 +43,7 @@ export function CasePage() {
 
   return (
     <PageShell>
-      <article>
+      <article className="case-page">
         <header className="case-hero page-pad">
           <h1 className="display">{item.heroTitle}</h1>
           <div className="case-hero__strip">

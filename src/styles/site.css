@@ -360,8 +360,11 @@
 .meta-table__row { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line-subtle); }
 .meta-table dd { margin: 0; max-width: 300px; text-align: right; }
 
+/* 케이스 상세 페이지는 읽는 글이 많아서 글자 단계를 한 칸씩 키워요 (같은 세 단계 규칙 유지) */
+.case-page { --fs-label: 13px; --fs-body: 16px; --fs-lead: 20px; }
+
 /* Context: 질문 제목 → 본문 + 제약 표 (Figma v0.4 구성) */
-.context { display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 40px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.context { display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 40px 80px; padding-top: 16px; border-top: 1px solid var(--line); }
 .context__heading { grid-column: 1 / -1; max-width: 920px; word-break: keep-all; }
 .context .meta-table dd { text-align: left; max-width: none; flex: 1; }
 .context .meta-table__row { justify-content: flex-start; }

@@ -95,8 +95,8 @@ export const WORK: WorkCase[] = [
       ],
     },
     results: [
-      { value: '2026.10.21', label: '출시' },
-      { value: '26구역', label: '픽셀 비교로 라이브러리 사고 복구 (2026.11.06)' },
+      { value: '185', label: '권한별로 설계한 화면 (Free 24 · Pro 24 · Admin 137)' },
+      { value: '40+', label: '막히는 순간을 위한 예외 상태 화면' },
     ],
     compare: {
       title: '같은 일, 세 가지 권한',
