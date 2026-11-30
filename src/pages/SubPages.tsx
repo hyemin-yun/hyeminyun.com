@@ -53,12 +53,12 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
       </dl>
       <figure className="decision__figure">
         {d.figure.images.length ? (
-          <ul className={`decision__images decision__images--${d.figure.images.length}`}>
+          // 화면 전체 대신 해당 기능만 잘라 밝은 무대 위에 띄워요 (어두운 UI가 또렷하게 보이도록)
+          <ul className="decision__stage">
             {d.figure.images.map((img) => (
-              <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1440} height={900} />
-                {img.label && <p className="mono-l caps">{img.label}</p>}
-                {img.caption && <p className="body-m">{img.caption}</p>}
+              <li key={img.src} style={{ width: img.w ? `${Math.round(img.w * 0.7)}px` : undefined }}>
+                <img src={img.src} alt={img.alt} loading="lazy" width={img.w} />
+                {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}
           </ul>
