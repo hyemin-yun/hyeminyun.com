@@ -57,7 +57,7 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
           <ul className="decision__images">
             {d.figure.images.map((img) => (
               <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1200} height={750} />
+                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}
