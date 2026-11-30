@@ -23,6 +23,8 @@ export type WorkCase = {
   overviewBody?: string
   meta: MetaRow[]
   note?: string // 가명 안내 등
+  /** Context 섹션: 제목 질문, 본문, 제약 */
+  context?: { heading: string; body: string; constraints: { id: string; text: string }[] }
   /** Results 섹션의 근거 숫자 (확인된 것만) */
   results?: { value: string; label: string }[]
   /** 같은 일을 권한별로 비교하는 정지 화면 (Cocode IDE) */
@@ -81,6 +83,16 @@ export const WORK: WorkCase[] = [
       poster: '/media/cocode-ide-poster.jpg',
       frame: 'app',
       label: 'Cocode IDE에서 에이전트의 변경을 승인 카드로 확인하고 허용한 뒤, 한도에 닿자 넘길 내용을 확인하고 다른 에이전트로 이어받는 화면 (샘플 데이터)',
+    },
+    context: {
+      heading: '코드를 모르는 사람도 AI 에이전트에게 앱을 맡길 수 있을까',
+      body: '처음에는 코드로만 만든 사내 데스크톱 앱이었습니다. 체험해 보고 결제하는 SaaS로 방향을 정하면서, 코드를 모르는 사업자도 외부 에이전트에게 앱 수정을 맡기게 됐습니다. 에이전트가 무엇을 바꾸는지 보이지 않으면 믿고 맡기기 어렵다고 보고, 바꾸기 전에 보여 주고 묻는 것을 기준으로 삼았습니다. 사내 개발 도구로도 계속 써야 해서 다크 모드가 기본이고, 개발 도구에 가까운 톤을 목표로 했습니다.',
+      constraints: [
+        { id: 'C01', text: '기존 기능은 유지' },
+        { id: 'C02', text: '다크 기본, 개발 도구 톤' },
+        { id: 'C03', text: '외부 에이전트 4종과 모델 공급자 연결' },
+        { id: 'C04', text: '가격이 정해지기 전에 결제 흐름 설계' },
+      ],
     },
     results: [
       { value: '2026.10.21', label: '출시' },

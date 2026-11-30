@@ -360,6 +360,13 @@
 .meta-table__row { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line-subtle); }
 .meta-table dd { margin: 0; max-width: 300px; text-align: right; }
 
+/* Context: 질문 제목 → 본문 + 제약 표 (Figma v0.4 구성) */
+.context { display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 40px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.context__heading { grid-column: 1 / -1; max-width: 920px; word-break: keep-all; }
+.context .meta-table dd { text-align: left; max-width: none; flex: 1; }
+.context .meta-table__row { justify-content: flex-start; }
+@media (max-width: 900px) { .context { grid-template-columns: minmax(0, 1fr); } }
+
 /* Results 숫자 */
 .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--line); }
 .results__item { display: flex; flex-direction: column; gap: 8px; }

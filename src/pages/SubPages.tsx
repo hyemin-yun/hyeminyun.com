@@ -103,7 +103,20 @@ export function CasePage() {
               title={name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
-            {name === 'Results' && item.results ? (
+            {name === 'Context' && item.context ? (
+              <div className="context">
+                <h3 className="h2 context__heading">{item.context.heading}</h3>
+                <p className="body-m context__body">{item.context.body}</p>
+                <dl className="meta-table context__constraints">
+                  {item.context.constraints.map((c) => (
+                    <div key={c.id} className="meta-table__row">
+                      <dt className="mono-s muted">{c.id}</dt>
+                      <dd className="body-s">{c.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : name === 'Results' && item.results ? (
               <ul className="results">
                 {item.results.map((r) => (
                   <li key={r.label} className="results__item">
