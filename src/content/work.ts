@@ -109,9 +109,9 @@ export const WORK: WorkCase[] = [
     overviewBody:
       '바뀔 파일을 보여 주고 허용을 받는 승인 카드, 한도에 닿아도 몰래 넘기지 않고 이어받을 에이전트와 넘길 내용을 고르게 하는 흐름을 만들었습니다. 같은 제품을 코드를 모르는 사업자와 개발팀이 함께 쓰기 때문에, 권한마다 보이는 것과 할 수 있는 일을 나눴습니다.',
     meta: [
-      { label: 'Period', value: '2026.10 · 약 1주 (10.21 출시)' },
+      { label: 'Period', value: '2026.10' },
       { label: 'Team', value: '디자이너 1 (본인) · 개발자 1' },
-      { label: 'Role', value: '기획 · 디자인 전담 (개발은 개발자)' },
+      { label: 'Role', value: '기획 · 디자인' },
       { label: 'What I did', value: '요구사항 R1~R7 정리, 승인·이어받기 흐름 설계, 권한별 화면 설계, IDE 도메인 컴포넌트' },
     ],
   },
