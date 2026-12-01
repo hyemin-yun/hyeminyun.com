@@ -77,7 +77,23 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
         ))}
       </dl>
       <figure className="decision__figure">
-        {d.figure.images.length ? (
+        {d.figure.cards?.length ? (
+          <ul className="decision__images">
+            {d.figure.cards.map((c) => (
+              <li key={c.title}>
+                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}`}>
+                  <p className="mono-l muted">{c.title}</p>
+                  <ol>
+                    {c.items.map((it) => (
+                      <li key={it} className="body-m">{it}</li>
+                    ))}
+                  </ol>
+                </div>
+                <p className="body-s">{c.caption}</p>
+              </li>
+            ))}
+          </ul>
+        ) : d.figure.images.length ? (
           // 같은 크기 프레임 3개를 나란히. 프레임마다 해당 기능 쪽으로 확대하고 나머지는 어둡게 처리한 이미지예요
           <ul className="decision__images">
             {d.figure.images.map((img) => (

@@ -550,3 +550,11 @@
 .role-table td { width: 16%; }
 .role-table td.is-off { color: var(--muted); }
 .role-table td.is-on span[aria-hidden] { font-size: 10px; }
+
+/* Decision 그림을 HTML 카드로 그릴 때 (이미지와 같은 16:10 틀) */
+.figure-card { container-type: inline-size; aspect-ratio: 16 / 10; border-radius: 8px; background: var(--surface); padding: 6%; display: flex; flex-direction: column; justify-content: center; gap: 4%; box-shadow: 0 12px 32px -16px rgba(20, 20, 22, 0.4); overflow: hidden; }
+.figure-card > p { font-size: max(10px, 4.2cqw); }
+.figure-card ol { margin: 0; padding: 0; list-style: none; counter-reset: fc; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3cqw; }
+.figure-card ol li { counter-increment: fc; font-size: max(10px, 3.7cqw); line-height: 1.3; white-space: nowrap; padding: 3cqw 2.6cqw; border: var(--hairline) solid var(--line); border-radius: 6px; background: var(--bg); }
+.figure-card ol li::before { content: counter(fc, decimal-leading-zero); display: block; margin-bottom: 1.2cqw; font-family: var(--font-mono, monospace); font-size: max(9px, 3.4cqw); color: var(--muted); }
+.figure-card--flow ol li:last-child { border-color: var(--ink); }

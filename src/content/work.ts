@@ -34,7 +34,12 @@ export type WorkCase = {
     options?: string
     decision: string
     why?: string
-    figure: { caption: string; images: { src: string; alt: string; caption?: string }[] }
+    figure: {
+      caption: string
+      images: { src: string; alt: string; caption?: string }[]
+      /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
+      cards?: { title: string; items: string[]; caption: string; flow?: boolean }[]
+    }
     /** 그림 아래 표 (●/— 값). 피그마 표를 그대로 옮긴 것 */
     table?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
   }[]
@@ -82,19 +87,41 @@ export const WORK: WorkCase[] = [
         problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐습니다. 초록 글자만 읽기 어려운 문제가 반복됐습니다.',
         decision: '상태색 램프를 11단계로 두고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. 목표 대비에서 OKLCH 밝기를 거꾸로 계산합니다. primary는 뉴트럴 잉크색으로 두고, 브랜드 색 하나로 팔레트 전체를 만듭니다.',
         why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
-        figure: { caption: 'Fig. 01  대비를 기준으로 만든 색 단계', images: [] },
+        figure: {
+          caption: 'Fig. 01  대비를 기준으로 만든 색 단계',
+          images: [
+            { src: '/media/coui-color-contrast.jpg', alt: '색상 원칙 카드 중 대비 기준. 글자는 4.5:1, UI 요소는 3:1 이상을 지킵니다', caption: '원칙: 글자는 4.5:1, UI 요소는 3:1 이상을 지켜요' },
+            { src: '/media/coui-color-status.jpg', alt: 'Error, Success, Warning, Info 상태 색 램프. 100부터 1000까지 단계와 색 값', caption: '상태 색: 네 가지 색을 같은 단계 규칙으로 맞춰요' },
+            { src: '/media/coui-color-brand.jpg', alt: 'primary 하나만 바꾸는 theme.dart 코드와 기본, 고객사 B, 고객사 C 버튼 미리보기', caption: '브랜드 색: primary 하나만 바꾸면 모든 컴포넌트에 적용돼요' },
+          ],
+        },
       },
       {
         title: '모서리와 크기는 규칙으로 정한다',
         problem: '반경 값이 컴포넌트마다 제각각이었고, 크기가 다른 버튼은 둥글기가 달라 보였습니다.',
         decision: '반경 사다리 제안서로 쟁점 13개를 정했습니다. 역할별로 부품 4, 컨트롤 8, 패널 12, 표면 16, 모달 20을 씁니다. 컨트롤은 높이 × 0.25(6~16), 안쪽 반경은 바깥 반경에서 여백을 뺍니다. 규칙은 코드 상수로 두고 테스트로 고정했습니다.',
-        figure: { caption: 'Fig. 02  역할별 반경과 크기 규칙', images: [] },
+        figure: {
+          caption: 'Fig. 02  역할별 반경과 크기 규칙',
+          images: [
+            { src: '/media/coui-radius-roles.jpg', alt: 'part 4px, control 8px, panel 12px, surface 16px, modal 20px 반경 역할 도식', caption: '반경 역할: 부품 4부터 모달 20까지 다섯 단계예요' },
+            { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '크기별 반경: 컨트롤은 높이의 25%를 써요' },
+            { src: '/media/coui-radius-inner.jpg', alt: '바깥 모서리는 안쪽보다 커야 하며 패널 안의 행은 패널 반경에서 패딩을 뺀 값을 쓴다는 안내', caption: '안쪽 반경: 바깥 반경에서 여백을 빼요' },
+          ],
+        },
       },
       {
         title: '리디자인은 디자이너가 캔버스를 보고 닫는다',
         problem: '디자인 결정이 코드까지 가다가 사라졌습니다. 머지된 것, 캔버스에 그려진 것, 라이브러리에 게시된 것이 구분되지 않아 "반영됐다"의 뜻이 사람마다 달랐습니다.',
         decision: '리디자인 117건을 같은 순서로 진행했습니다. 6칸 명세, 질문 답변, 캔버스 확인, 라이브러리 게시 순서입니다. 코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 조건을 모두 채워야 반영으로 보고, 하나라도 빠지면 프리뷰로 둡니다.',
-        figure: { caption: 'Fig. 03  리디자인이 반영되기까지', images: [] },
+        figure: {
+          caption: 'Fig. 03  리디자인이 반영되기까지',
+          images: [],
+          cards: [
+            { title: '6칸 명세', items: ['무엇이', '왜', '구조 변경', 'Figma 사본', '검수 기준', '열린 질문'], caption: '리디자인마다 같은 6칸으로 명세를 써요' },
+            { title: '보드', items: ['미착수', '조사중', '결정완료', '구현중', '캔버스 확인', '완료'], caption: '열린 질문이 없어야 결정완료로 넘어가요', flow: true },
+            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '다섯 조건을 다 채워야 반영, 하나라도 빠지면 프리뷰예요' },
+          ],
+        },
       },
     ],
     results: [
