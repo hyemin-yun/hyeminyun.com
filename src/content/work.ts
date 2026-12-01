@@ -37,6 +37,12 @@ export type WorkCase = {
     figure: { caption: string; images: { src: string; alt: string; caption?: string }[] }
   }[]
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
+  /** Outputs 섹션: 결과물 타일 (16:10 이미지 + 한 줄) */
+  outputs?: { src: string; alt: string; caption: string }[]
+  /** Interactive demo 섹션: 버튼으로 같은 화면을 바꿔 보기 */
+  demo?: { label: string; note: string; options: { name: string; src: string; alt: string }[] }
+  /** Validation & limits 섹션 */
+  validation?: { checked: string; limits: string }
   heroVideo?: {
     src: string
     srcHevc?: string
@@ -147,6 +153,25 @@ export const WORK: WorkCase[] = [
         },
       },
     ],
+    outputs: [
+      { src: '/media/ide-out-roles.jpg', alt: 'Free, Pro, Admin 첫 화면을 겹쳐 놓은 모습. 권한마다 사이드바 메뉴와 카드가 다르다', caption: '홈 · Free / Pro / Admin: 같은 구조에서 권한마다 달라지는 첫 화면' },
+      { src: '/media/ide-out-errors.jpg', alt: 'Codex 에 넘기지 못했어요 안내와 다시 시도, 로컬 모델로 넘기기, 원래 세션으로 버튼', caption: '예외 상태: 넘기기에 실패해도 원래 세션은 그대로 두고 다음 행동을 골라요' },
+      { src: '/media/ide-out-preview.jpg', alt: '미리보기 패널 위쪽의 폰, 태블릿, 데스크톱 전환 버튼', caption: '미리보기 기기 전환: 폰, 태블릿, 데스크톱으로 바꿔 봐요' },
+      { src: '/media/ide-out-knowledge.jpg', alt: '단골 예약 앱을 가운데 두고 제품 개요, 정보구조, 기능, 워크플로, 데이터, 규칙, 결정 기록, 열린 질문 8개 문서를 잇는 지식 지도', caption: '지식 지도: 코드와 대화 기록을 문서 8편과 지도로 정리해요' },
+    ],
+    demo: {
+      label: '권한 바꿔 보기',
+      note: '같은 홈 화면이 권한에 따라 어떻게 달라지는지 눌러서 비교해 보세요.',
+      options: [
+        { name: 'Free', src: '/media/ide-role-free.jpg', alt: 'Free 홈. 무료 체험 남은 기간 안내, 앱 1개와 잠긴 새 앱 자리, 사이드바 아래 Pro 로 바꾸기 버튼' },
+        { name: 'Pro', src: '/media/ide-role-pro.jpg', alt: 'Pro 홈. 방문, 예약, 앱 상태, 스토어 출시 카드와 앱 2개, 사이드바에 공유 · 출시와 지식 메뉴' },
+        { name: 'Admin', src: '/media/ide-role-admin.jpg', alt: 'Admin 대시보드. 실행 중 세션, 승인 대기, 배포, AI 사용량 카드와 내가 확인할 것, 최근 배포 목록' },
+      ],
+    },
+    validation: {
+      checked: '요구사항 R1~R7을 화면 지도와 대조했습니다. Draft v2 점검에서 빠진 화면, 상태, 흐름을 찾아 채웠습니다.',
+      limits: '지금 배포된 앱(0.1.x)과 v2 시안의 차이가 큽니다. 가격 같은 질문이 아직 열려 있습니다.',
+    },
     kind: 'main',
     number: '02',
     title: 'Cocode IDE',

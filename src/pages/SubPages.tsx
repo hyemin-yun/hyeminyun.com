@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
@@ -27,6 +27,32 @@ export function WorkIndexPage() {
       <WorkGrid />
       <ContactSection />
     </PageShell>
+  )
+}
+
+/* 버튼으로 같은 화면의 권한별 모습을 바꿔 보는 작은 데모 */
+function RoleDemo({ demo }: { demo: NonNullable<WorkCase['demo']> }) {
+  const [active, setActive] = useState(0)
+  const cur = demo.options[active]
+  return (
+    <div className="role-demo">
+      <div className="role-demo__bar">
+        <p className="body-m muted">{demo.note}</p>
+        <div className="role-demo__switch" role="group" aria-label={demo.label}>
+          {demo.options.map((o, i) => (
+            <button key={o.name} type="button" className="mono-l" aria-pressed={i === active} onClick={() => setActive(i)}>
+              {o.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <figure className="role-demo__stage">
+        {demo.options.map((o, i) => (
+          <img key={o.src} src={o.src} alt={i === active ? o.alt : ''} aria-hidden={i !== active} className={i === active ? 'is-active' : ''} loading="lazy" width={1600} height={1000} />
+        ))}
+        <figcaption className="visually-hidden" aria-live="polite">{cur.name} 화면</figcaption>
+      </figure>
+    </div>
   )
 }
 
@@ -143,6 +169,28 @@ export function CasePage() {
                   ))}
                 </dl>
               </div>
+            ) : name === 'Outputs' && item.outputs ? (
+              <ul className="outputs">
+                {item.outputs.map((o) => (
+                  <li key={o.src}>
+                    <img src={o.src} alt={o.alt} loading="lazy" width={1600} height={1000} />
+                    <p className="body-m">{o.caption}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : name === 'Interactive demo' && item.demo ? (
+              <RoleDemo demo={item.demo} />
+            ) : name === 'Validation' && item.validation ? (
+              <dl className="validation">
+                <div className="decision__cell">
+                  <dt className="mono-l">How it was checked <span className="muted">검증</span></dt>
+                  <dd className="body-m">{item.validation.checked}</dd>
+                </div>
+                <div className="decision__cell">
+                  <dt className="mono-l">Limits <span className="muted">한계</span></dt>
+                  <dd className="body-m">{item.validation.limits}</dd>
+                </div>
+              </dl>
             ) : name === 'Results' && item.results ? (
               <ul className="results">
                 {item.results.map((r) => (
