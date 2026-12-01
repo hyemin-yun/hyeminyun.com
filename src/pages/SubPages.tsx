@@ -48,7 +48,7 @@ function RoleDemo({ demo }: { demo: NonNullable<WorkCase['demo']> }) {
       </div>
       <figure className="role-demo__stage">
         {demo.options.map((o, i) => (
-          <img key={o.src} src={o.src} alt={i === active ? o.alt : ''} aria-hidden={i !== active} className={i === active ? 'is-active' : ''} loading="lazy" width={1600} height={1000} />
+          <img key={o.src} src={o.src} alt={i === active ? o.alt : ''} aria-hidden={i !== active} className={i === active ? 'is-active' : ''} loading="lazy" width={2880} height={1800} />
         ))}
         <figcaption className="visually-hidden" aria-live="polite">{cur.name} 화면</figcaption>
       </figure>
