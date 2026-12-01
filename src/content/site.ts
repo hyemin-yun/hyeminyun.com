@@ -39,7 +39,7 @@ export const TOOLS: Tool[] = [
 export const PRINCIPLES = [
   { n: '01', label: 'Fewer steps', title: '단계를 줄인다', proof: '무인매장 ERP 6단계 → 3단계', case: 'store-operations-flow' },
   { n: '02', label: 'Edge cases', title: '예외까지 설계한다', proof: '화면 106, 연결 727, 끊김 0', case: 'meetswap' },
-  { n: '03', label: 'Every width', title: '작은 창까지 챙긴다', proof: '창 폭별 패널 규칙, 최소 창 1024×700', case: 'cocode-ide' },
+  { n: '03', label: 'Pixel check', title: '1px까지 확인한다', proof: '26구역 픽셀 비교로 라이브러리 복구', case: 'cocode-ide' },
   { n: '04', label: 'Constraints', title: '제약 안에서 푼다', proof: 'iOS AlarmKit 제약 속 알람 설계', case: 'miracle-alarm' },
 ]
 
