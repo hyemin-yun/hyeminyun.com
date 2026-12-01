@@ -92,6 +92,34 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
         )}
         <figcaption className="body-s muted">{d.figure.caption}</figcaption>
       </figure>
+      {d.table && (
+        <div className="role-table-wrap">
+          <table className="role-table">
+            <caption className="body-s muted">{d.table.caption}</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="mono-l">기능</th>
+                {d.table.columns.map((c) => (
+                  <th key={c} scope="col" className="mono-l">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {d.table.rows.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row" className="body-m">{r.label}</th>
+                  {r.values.map((v, vi) => (
+                    <td key={vi} className={v === '●' ? 'is-on' : 'is-off'}>
+                      <span aria-hidden="true">{v}</span>
+                      <span className="visually-hidden">{v === '●' ? '쓸 수 있음' : '안 보임'}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   )
 }

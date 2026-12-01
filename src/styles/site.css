@@ -539,3 +539,14 @@
 .validation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
 @media (max-width: 700px) { .outputs, .validation { grid-template-columns: minmax(0, 1fr); } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Decision 아래 권한별 기능 표 */
+.role-table-wrap { margin-top: 40px; overflow-x: auto; }
+.role-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.role-table caption { text-align: left; padding-bottom: 12px; caption-side: top; }
+.role-table th, .role-table td { padding: 12px 8px; border-bottom: var(--hairline) solid var(--line); text-align: center; font-weight: 400; }
+.role-table thead th { border-bottom-color: var(--ink); color: var(--muted); }
+.role-table th[scope='row'], .role-table thead th:first-child { text-align: left; padding-left: 0; }
+.role-table td { width: 16%; }
+.role-table td.is-off { color: var(--muted); }
+.role-table td.is-on span[aria-hidden] { font-size: 10px; }

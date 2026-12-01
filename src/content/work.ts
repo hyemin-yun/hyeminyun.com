@@ -35,6 +35,8 @@ export type WorkCase = {
     decision: string
     why?: string
     figure: { caption: string; images: { src: string; alt: string; caption?: string }[] }
+    /** 그림 아래 표 (●/— 값). 피그마 표를 그대로 옮긴 것 */
+    table?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
   }[]
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
   /** Outputs 섹션: 결과물 타일 (16:10 이미지 + 한 줄) */
@@ -126,16 +128,32 @@ export const WORK: WorkCase[] = [
         },
       },
       {
-        title: '잠긴 기능은 숨기지 않는다',
+        title: '업그레이드 자리는 흐름 안에 둔다',
         problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 모릅니다.',
-        decision: '잠긴 기능도 자리에 두고 잠금 표시, 이유, 다음 행동을 함께 보여 줍니다.',
-        why: '메뉴를 숨기지 않으니 세 권한이 같은 화면 구조를 씁니다.',
+        decision: '쓸 수 없는 기능은 메뉴에서 숨기고, 막히는 흐름 안에만 업그레이드 자리를 둡니다. 그 자리에는 잠금 표시와 이유, 다음 행동을 함께 보여 줍니다.',
+        why: '고객 두 권한은 같은 화면 구조에서 메뉴만 줄어들고, Admin은 IDE 전체를 씁니다.',
         figure: {
-          caption: 'Fig. 02  Free에서 잠긴 기능을 보여 주는 방법',
+          caption: 'Fig. 02  흐름 안의 업그레이드 자리',
           images: [
-            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '잠긴 자리는 숨기지 않고 잠금 표시와 함께 둬요' },
-            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: 'Pro에서 열리는 기능도 같은 화면에 보여 줘요' },
-            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '누르면 이유와 다음 행동을 함께 알려 줘요' },
+            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 잠금 표시와 이유를 둬요' },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: Pro에서 열리는 기능을 공유 흐름 안에 보여 줘요' },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 이유와 다음 행동을 함께 알려 줘요' },
+          ],
+        },
+        table: {
+          caption: '권한별로 보이는 기능 (● 쓸 수 있음, — 안 보임)',
+          columns: ['고객 · 무료 체험', '고객 · Pro', 'Admin'],
+          rows: [
+            { label: '말로 만들기 · 다듬기 · 미리보기 링크', values: ['●', '●', '●'] },
+            { label: '내 주소 공개 · 스토어 출시', values: ['—', '●', '●'] },
+            { label: '코드 보기', values: ['—', '●', '●'] },
+            { label: '코드 편집 · 터미널 · 실행 · 로그', values: ['—', '—', '●'] },
+            { label: '에이전트 고르기 · 이어받기 · 승인', values: ['—', '—', '●'] },
+            { label: '작업 보드 (여러 앱 · 세션)', values: ['—', '—', '●'] },
+            { label: '지식맵 · 문서 게시', values: ['—', '●', '●'] },
+            { label: '빌더 · 샌드박스 · 로컬 모델 설정', values: ['—', '—', '●'] },
+            { label: '팀 · 권한 관리', values: ['—', '—', '●'] },
+            { label: '요금제 · 결제', values: ['●', '●', '—'] },
           ],
         },
       },
