@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
+import { AppProto } from '../components/AppProto'
+import { BOTTARI_PROTO } from '../content/bottariProto'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
@@ -223,7 +225,9 @@ export function CasePage() {
         </header>
 
         <div className="page-pad">
-          {item.heroVideo ? (
+          {item.heroProto === 'bottari' ? (
+            <AppProto {...BOTTARI_PROTO} label="Bottari FX 앱 프로토타입. 화면 속 버튼을 누르면 다음 화면으로 넘어가요" />
+          ) : item.heroVideo ? (
             <CaseVideo {...item.heroVideo} />
           ) : (
             <Placeholder label="hero visual" className="case-visual" />

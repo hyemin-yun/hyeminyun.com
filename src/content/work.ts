@@ -54,6 +54,8 @@ export type WorkCase = {
   radiusDemo?: { note: string }
   /** Validation & limits 섹션 */
   validation?: { checked: string; limits: string }
+  /** 상단에 영상 대신 누를 수 있는 앱 프로토타입 */
+  heroProto?: 'bottari'
   heroVideo?: {
     src: string
     srcHevc?: string
@@ -295,6 +297,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'bottari',
+    heroProto: 'bottari',
     results: [
       { value: '106', label: '모바일 앱과 웹 운영 콘솔 화면' },
       { value: '0', label: '프로토타입 연결 727개 중 끊긴 연결 (최종 점검 2026.10.23)' },
