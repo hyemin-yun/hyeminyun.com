@@ -38,7 +38,7 @@ export const TOOLS: Tool[] = [
 // 일하는 원칙. 각 칸은 근거가 되는 케이스로 연결돼요. 수치는 케이스에서 확인된 것만 써요.
 export const PRINCIPLES = [
   { n: '01', label: 'Fewer steps', title: '단계를 줄인다', proof: '무인매장 ERP 6단계 → 3단계', case: 'store-operations-flow' },
-  { n: '02', label: 'Edge cases', title: '예외까지 설계한다', proof: '화면 106, 연결 727, 끊김 0', case: 'meetswap' },
+  { n: '02', label: 'Edge cases', title: '예외까지 설계한다', proof: '화면 106, 연결 727, 끊김 0', case: 'bottari' },
   { n: '03', label: 'Pixel check', title: '1px까지 확인한다', proof: 'Figma 프레임과 1px 이내로 맞춘 회사 사이트', case: 'cocode-im' },
   { n: '04', label: 'Constraints', title: '제약 안에서 푼다', proof: 'iOS AlarmKit 제약 속 알람 설계', case: 'miracle-alarm' },
 ]

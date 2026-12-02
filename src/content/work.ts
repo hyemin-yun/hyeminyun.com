@@ -294,11 +294,11 @@ export const WORK: WorkCase[] = [
     ],
   },
   {
-    slug: 'meetswap',
+    slug: 'bottari',
     kind: 'main',
     number: '03',
-    title: 'Meetswap (가명)',
-    heroTitle: 'Meetswap',
+    title: '보따리',
+    heroTitle: '보따리',
     heroLabel: 'Brand · Mobile · Console',
     heroPill: '개인 간 환전 앱과 운영 콘솔',
     dates: ['2026'],
@@ -315,7 +315,6 @@ export const WORK: WorkCase[] = [
       { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
       { label: 'What I did', value: '브랜드, 화면 106개, 프로토타입, CoUI 적용과 개선' },
     ],
-    note: '클라이언트 요청으로 일부 정보를 바꿨어요.',
   },
   {
     slug: 'cocode-im',

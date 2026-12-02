@@ -49,7 +49,7 @@ export const WORDS: CrosswordWord[] = [
     col: 4,
     clue: '이름도 로고도 없던 환전 앱에 처음부터 입힌 것',
     kind: 'work',
-    link: { label: 'Meetswap(가명)', to: '/work/meetswap' },
+    link: { label: '보따리', to: '/work/bottari' },
   },
   {
     number: 4,
