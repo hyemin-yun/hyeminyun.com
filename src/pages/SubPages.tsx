@@ -117,7 +117,7 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
           <ul className="decision__images">
             {d.figure.cards.map((c) => (
               <li key={c.title}>
-                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}`}>
+                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
                   <ol>
                     {c.items.map((it) => (

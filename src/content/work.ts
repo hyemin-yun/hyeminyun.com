@@ -38,7 +38,7 @@ export type WorkCase = {
       caption: string
       images: { src: string; alt: string; caption?: string }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
-      cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string }[]
+      cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
       after?: { src: string; alt: string; caption?: string }[]
     }
@@ -76,49 +76,22 @@ export const WORK: WorkCase[] = [
       label: 'CoUI 문서 사이트에서 홈을 스크롤하고 Button 문서로 들어가 크기·모양 옵션을 바꿔 본 뒤 어두운 테마로 전환하는 화면',
     },
     context: {
-      heading: '디자인과 코드가 같은 결과를 내려면 무엇을 먼저 정해야 할까',
-      body: 'CoUI는 같은 코드로 웹과 Flutter 앱이 똑같이 그려지는 것을 목표로 합니다. 디자인 값은 코드 한 곳에 두고, Figma 라이브러리는 코드에서 자동으로 만듭니다. 합류했을 때 색과 크기 체계는 그동안 쌓인 결정의 합이라, 같은 역할의 값이 컴포넌트마다 달랐고 다크와 고대비 모드에서 대비가 무너지는 곳이 있었습니다.',
+      heading: '혼자 두 플랫폼의 시스템을 이끌 때 무엇을 놓치지 말아야 할까',
+      body: 'CoUI는 같은 코드로 웹과 Flutter 앱이 똑같이 그려지는 것을 목표로 합니다. 디자인 값은 코드 한 곳에 두고, Figma 라이브러리는 코드에서 자동으로 만듭니다. 합류했을 때 같은 역할의 값이 컴포넌트마다 달랐고, 다크와 고대비 모드에서 대비가 무너지는 곳이 있었습니다.',
       constraints: [
-        { id: 'C01', text: '웹과 Flutter가 같은 부품 사용' },
-        { id: 'C02', text: '서비스마다 브랜드 색만 다름' },
-        { id: 'C03', text: '디자이너는 Figma에서 작업' },
-        { id: 'C04', text: '반영할 곳이 Figma, 문서 사이트, 앱 세 군데' },
+        { id: 'C01', text: '총괄은 혼자, 개발자는 보조' },
+        { id: 'C02', text: '웹과 Flutter 두 플랫폼' },
+        { id: 'C03', text: '구현은 AI 에이전트가 지시를 받아 작성' },
+        { id: 'C04', text: 'Figma 라이브러리는 코드에서 자동 생성' },
       ],
     },
     decisions: [
       {
-        title: '색은 대비 기준으로 단계를 만든다',
-        problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐습니다. 초록 글자만 읽기 어려운 문제가 반복됐습니다.',
-        decision: '상태색 램프를 10단계로 두고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. 목표 대비에서 OKLCH 밝기를 거꾸로 계산합니다. primary는 뉴트럴 잉크색으로 두고, 브랜드 색 하나로 팔레트 전체를 만듭니다.',
-        why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
-        figure: {
-          caption: 'Fig. 01  대비를 기준으로 만든 색 단계',
-          images: [
-            { src: '/media/coui-color-contrast.jpg', alt: '색상 원칙 카드 중 대비 기준. 글자는 4.5:1, UI 요소는 3:1 이상을 지킵니다', caption: '원칙: 글자는 4.5:1, UI 요소는 3:1 이상을 지켜요' },
-            { src: '/media/coui-color-status.jpg', alt: 'Error, Success, Warning, Info 상태 색 램프. 100부터 1000까지 단계와 색 값', caption: '상태 색: 네 가지 색을 같은 단계 규칙으로 맞춰요' },
-            { src: '/media/coui-color-brand.jpg', alt: 'primary 하나만 바꾸는 theme.dart 코드와 기본, 고객사 B, 고객사 C 버튼 미리보기', caption: '브랜드 색: primary 하나만 바꾸면 모든 컴포넌트에 적용돼요' },
-          ],
-        },
-      },
-      {
-        title: '모서리와 크기는 규칙으로 정한다',
-        problem: '반경 값이 컴포넌트마다 제각각이었고, 크기가 다른 버튼은 둥글기가 달라 보였습니다.',
-        decision: '반경 사다리 제안서로 쟁점 13개를 정했습니다. 역할별로 부품 4, 컨트롤 8, 패널 12, 표면 16, 모달 20을 씁니다. 컨트롤은 높이 × 0.25(6~16), 안쪽 반경은 바깥 반경에서 여백을 뺍니다. 규칙은 코드 상수로 두고 테스트로 고정했습니다.',
-        figure: {
-          caption: 'Fig. 02  역할별 반경과 크기 규칙',
-          images: [
-            { src: '/media/coui-radius-roles.jpg', alt: 'part 4px, control 8px, panel 12px, surface 16px, modal 20px 반경 역할 도식', caption: '반경 역할: 부품 4부터 모달 20까지 다섯 단계예요' },
-            { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '크기별 반경: 컨트롤은 높이의 25%를 써요' },
-            { src: '/media/coui-radius-inner.jpg', alt: '바깥 모서리는 안쪽보다 커야 하며 패널 안의 행은 패널 반경에서 패딩을 뺀 값을 쓴다는 안내', caption: '안쪽 반경: 바깥 반경에서 여백을 빼요' },
-          ],
-        },
-      },
-      {
-        title: '리디자인은 디자이너가 캔버스를 보고 닫는다',
+        title: '"반영됐다"의 뜻을 하나로 정한다',
         problem: '디자인 결정이 코드까지 가다가 사라졌습니다. 머지된 것, 캔버스에 그려진 것, 라이브러리에 게시된 것이 구분되지 않아 "반영됐다"의 뜻이 사람마다 달랐습니다.',
-        decision: '리디자인 117건을 같은 순서로 진행했습니다. 6칸 명세, 질문 답변, 캔버스 확인, 라이브러리 게시 순서입니다. 코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 조건을 모두 채워야 반영으로 보고, 하나라도 빠지면 프리뷰로 둡니다.',
+        decision: '코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 조건을 모두 채워야 반영으로 보고, 하나라도 빠지면 프리뷰로 둡니다. 리디자인 이슈는 머지로 닫히지 않고 제가 캔버스를 보고 닫습니다. 열린 질문이 없어야 결정완료로 넘어가고, 보드의 칸마다 카드를 옮기는 사람을 정했습니다.',
         figure: {
-          caption: 'Fig. 03  리디자인이 반영되기까지',
+          caption: 'Fig. 01  리디자인이 반영되기까지',
           images: [],
           cards: [
             { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영이에요', check: '하나라도 빠지면 프리뷰' },
@@ -129,6 +102,36 @@ export const WORK: WorkCase[] = [
           ],
         },
       },
+      {
+        title: '같은 규칙을 사람, 코드, 에이전트 세 곳에 둔다',
+        problem: 'Figma에서 정한 것이 다음 자동 생성 때 지워지곤 했고, 무엇이 반영됐는지 아무도 확신하지 못했습니다.',
+        decision: '같은 규칙을 문서 사이트의 기여 가이드, 저장소의 강제 규칙, AI 에이전트 스킬 세 곳에 두었습니다. Figma에서 바뀐 것은 직접 만든 cc-coui-sync 스킬로 감지해 이슈로 받고, 반영 상태를 표로 확인합니다. 반경 같은 규칙은 코드 상수로 두고 비율은 테스트로 고정했습니다.',
+        figure: {
+          caption: 'Fig. 02  규칙을 두는 세 곳',
+          images: [],
+          cards: [
+            { title: 'cc-coui-sync', items: ['absorb: 변경을 이슈로', 'status: 반영 상태 표', 'absorb-apply: 코드에 반영'], caption: 'Figma의 변경을 이슈로 받아 사람이 동의한 뒤 반영해요', stack: true },
+          ],
+          after: [
+            { src: '/media/coui-rules.jpg', alt: '기여 가이드의 규칙 섹션. 브랜치, 네이밍, 토큰, API 대칭, 검증, deprecation 규칙은 엔지니어링 규칙 인덱스 .claude/rules/README.md에 있습니다', caption: '강제 규칙: 사람과 에이전트가 같은 규칙 인덱스를 봐요' },
+            { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '코드 상수: 컨트롤 반경은 높이의 25%로 고정해요' },
+          ],
+        },
+      },
+      {
+        title: '색은 눈 대신 대비로 계산한다',
+        problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐습니다. 초록 글자만 읽기 어려운 문제가 반복됐습니다.',
+        decision: '목표 대비에서 OKLCH 밝기를 거꾸로 계산해 상태색 램프 10단계를 만들고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. primary는 뉴트럴 잉크색으로 두고, 직접 만든 브랜드 컬러 제너레이터로 브랜드 색 하나에서 팔레트 전체를 만듭니다. 그 결과 4가지 모드에서 새로 생긴 대비 위반은 0건입니다.',
+        why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
+        figure: {
+          caption: 'Fig. 03  대비를 기준으로 만든 색 단계',
+          images: [
+            { src: '/media/coui-color-contrast.jpg', alt: '색상 원칙 카드 중 대비 기준. 글자는 4.5:1, UI 요소는 3:1 이상을 지킵니다', caption: '원칙: 글자는 4.5:1, UI 요소는 3:1 이상을 지켜요' },
+            { src: '/media/coui-color-status.jpg', alt: 'Error, Success, Warning, Info 상태 색 램프. 100부터 1000까지 단계와 색 값', caption: '상태 색: 네 가지 색을 같은 단계 규칙으로 맞춰요' },
+            { src: '/media/coui-color-brand.jpg', alt: 'primary 하나만 바꾸는 theme.dart 코드와 기본, 고객사 B, 고객사 C 버튼 미리보기', caption: '브랜드 색: primary 하나만 바꾸면 모든 컴포넌트에 적용돼요' },
+          ],
+        },
+      },
     ],
     outputs: [
       { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
@@ -136,7 +139,7 @@ export const WORK: WorkCase[] = [
       { src: '/media/coui-out-components.jpg', alt: '컴포넌트 전체 보기의 Control 묶음. Button, Command, ThemeController, Filter, ToggleGroup 카드', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
       { src: '/media/coui-out-standards.jpg', alt: '설계 문서 기준 페이지의 문서 73종 카드. 명세 34, 결정 기록 36, 안내 3', caption: '설계 문서 기준: 문서 73종 중 값을 정하는 건 명세뿐이에요' },
     ],
-    radiusDemo: { note: '컨트롤 높이와 패널 여백을 바꿔 보세요. 반경이 규칙대로 따라 바뀌어요.' },
+    radiusDemo: { note: 'Decision 02의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
     validation: {
       checked: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 자동 대비 검사로 새 대비 위반 0건을 확인했습니다. 리디자인 이슈는 디자이너가 캔버스를 확인한 뒤에만 닫았습니다.',
       limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
@@ -156,16 +159,16 @@ export const WORK: WorkCase[] = [
     summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
     org: 'Cocode',
     highlight: '140+ components',
-    overviewLead: 'CoUI 디자인 시스템을 맡아 색, 모서리, 크기 기준을 정하고, 디자인과 코드가 같은 결과를 내도록 일하는 방식을 만들었습니다.',
+    overviewLead: 'CoUI를 총괄하며, 웹과 Flutter 두 플랫폼의 디자인 시스템을 끝까지 맞출 수 있도록 결정하고 명세하고 검수하는 방식을 만들었습니다.',
     overviewBody:
-      '컴포넌트 140여 개를 다시 정리하면서 리디자인 117건을 명세, 검수, 게시까지 같은 순서로 이끌었습니다. 결정, 명세, 검수는 제가 하고, 구현은 AI 에이전트에게 지시해 만들었습니다. Figma 라이브러리와 문서 사이트도 같은 기준으로 맞췄습니다.',
+      '개발자의 보조를 받으며 시스템 설계부터 문서 사이트의 기획, 디자인, 개발까지 맡았습니다. 구현은 AI 에이전트에게 지시해 만들고, 저는 무엇을 왜 바꿀지 정하고 캔버스에서 결과를 확인해 닫았습니다. 이 방식으로 컴포넌트 140여 개를 다시 정리하며 리디자인 117건을 명세부터 게시까지 이끌었고, 디자인 시스템을 오픈소스로 공개하려고 공개 저장소로 다시 만들었습니다.',
     meta: [
       { label: 'Period', value: '2026.08 ~ 2026.11' },
       { label: 'Team', value: 'Product Designer 1' },
-      { label: 'Role', value: '총괄 · 디자인' },
+      { label: 'Role', value: '총괄 · 기획 · 디자인 · 개발' },
       {
         label: 'What I did',
-        value: '파운데이션 규칙(색, 모서리, 크기), 리디자인 명세와 검수, 디자인과 코드 협업 체계, Figma 라이브러리 정리, 문서 사이트 재구성',
+        value: '디자인과 코드 협업 체계, 리디자인 명세와 검수, cc-coui-sync 스킬 제작, 파운데이션 규칙(색, 모서리, 크기), 브랜드 컬러 제너레이터 제작, 문서 사이트 기획 · 디자인 · 개발, 공개 저장소 전환',
       },
     ],
   },

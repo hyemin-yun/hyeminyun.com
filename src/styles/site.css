@@ -577,3 +577,6 @@
 .radius-demo__ctl input { width: 100%; accent-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .radius-demo__btn, .radius-demo__panel, .radius-demo__row { transition: none; } }
 @media (max-width: 700px) { .radius-demo__grid { grid-template-columns: minmax(0, 1fr); } }
+.figure-card--stack ol { grid-template-columns: minmax(0, 1fr); gap: 2cqw; }
+.figure-card--stack ol li { display: flex; flex-direction: row; align-items: baseline; gap: 3cqw; }
+.figure-card--stack ol li::before { display: inline; margin: 0; }
