@@ -54,15 +54,13 @@ export type WorkCase = {
   radiusDemo?: { note: string }
   /** Validation & limits 섹션 */
   validation?: { checked: string; limits: string }
-  /** 상단에 영상 대신 누를 수 있는 앱 프로토타입 */
-  heroProto?: 'bottari'
   heroVideo?: {
     src: string
     srcHevc?: string
     poster: string
     label: string
     /** browser = 주소창 있는 웹 목업, app = 데스크톱 앱 창 (화면에 이미 제목 막대가 있음) */
-    frame?: 'browser' | 'app'
+    frame?: 'browser' | 'app' | 'phone'
     url?: string
   }
 }
@@ -297,7 +295,13 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'bottari',
-    heroProto: 'bottari',
+    heroVideo: {
+      src: '/media/bottari-app.mp4',
+      srcHevc: '/media/bottari-app-hevc.mp4',
+      poster: '/media/bottari-app-poster.jpg',
+      frame: 'phone',
+      label: 'Bottari FX 앱에서 내 환전 관리로 들어가 새 환전을 등록하고, 기존 환전을 수정한 뒤 정렬과 알림을 확인하는 화면 (샘플 데이터)',
+    },
     results: [
       { value: '106', label: '모바일 앱과 웹 운영 콘솔 화면' },
       { value: '0', label: '프로토타입 연결 727개 중 끊긴 연결 (최종 점검 2026.10.23)' },
