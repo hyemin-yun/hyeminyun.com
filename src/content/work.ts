@@ -164,7 +164,7 @@ export const WORK: WorkCase[] = [
       '개발자의 보조를 받으며 시스템 설계부터 문서 사이트의 기획, 디자인, 개발까지 맡았습니다. 구현은 AI 에이전트에게 지시해 만들고, 저는 무엇을 왜 바꿀지 정하고 캔버스에서 결과를 확인해 닫았습니다. 이 방식으로 컴포넌트 140여 개를 다시 정리하며 리디자인 117건을 명세부터 게시까지 이끌었고, 디자인 시스템을 오픈소스로 공개하려고 공개 저장소로 다시 만들었습니다.',
     meta: [
       { label: 'Period', value: '2026.08 ~ 2026.11' },
-      { label: 'Team', value: 'Product Designer 1' },
+      { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '총괄 · 기획 · 디자인 · 개발' },
       {
         label: 'What I did',
