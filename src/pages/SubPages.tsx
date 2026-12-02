@@ -119,11 +119,25 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
               <li key={c.title}>
                 <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
-                  <ol>
-                    {c.items.map((it) => (
-                      <li key={it} className="body-m">{it}</li>
-                    ))}
-                  </ol>
+                  {c.stat ? (
+                    <dl className="figure-card__stats">
+                      {c.items.map((it) => {
+                        const [v, l] = it.split('|')
+                        return (
+                          <div key={it}>
+                            <dt className="body-s muted">{l}</dt>
+                            <dd>{v}</dd>
+                          </div>
+                        )
+                      })}
+                    </dl>
+                  ) : (
+                    <ol>
+                      {c.items.map((it) => (
+                        <li key={it} className="body-m">{it}</li>
+                      ))}
+                    </ol>
+                  )}
                   {c.check && <p className="figure-card__note">{c.check}</p>}
                 </div>
                 <p className="body-s">{c.caption}</p>

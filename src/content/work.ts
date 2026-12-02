@@ -38,7 +38,7 @@ export type WorkCase = {
       caption: string
       images: { src: string; alt: string; caption?: string }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
-      cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean }[]
+      cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean; stat?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
       after?: { src: string; alt: string; caption?: string }[]
     }
@@ -316,21 +316,48 @@ export const WORK: WorkCase[] = [
         problem: '전체 화면을 한 번에 바꾸면 차이가 어디서 생겼는지 찾기 어렵습니다.',
         decision: '대표 화면 14개로 먼저 옮겨 보고 차이를 정리했습니다. CoUI 옵션을 보완한 뒤 공통 컴포넌트 비교판에서 하나씩 맞췄습니다.',
         why: '차이가 CoUI의 빈자리인지 이 서비스만의 요구인지 먼저 가려야 했습니다. AppBar, Toggle, InputOtp 등 12개 컴포넌트 개선이 CoUI에 반영됐습니다.',
-        figure: { caption: 'Fig. 01  공통 컴포넌트 비교판: 자체 컴포넌트와 CoUI', images: [] },
+        figure: {
+          caption: 'Fig. 01  공통 컴포넌트 비교판: 보따리 원본과 CoUI 교체본',
+          images: [],
+          cards: [
+            { title: '옮기는 순서', items: ['대표 화면 14개로 시험', '차이 정리', 'CoUI 옵션 보완', '비교판에서 하나씩 맞춤'], caption: '한 번에 바꾸지 않고 대표 화면부터 옮겨요', stack: true },
+          ],
+          after: [
+            { src: '/media/bottari-board.jpg', alt: '공통 컴포넌트 비교판 윗부분. 컴포넌트, 보따리 원본, CoUI 교체본, 남은 차이 네 열에 Nav/TabBar와 Field가 나란히 놓여 있다', caption: '비교판: 원본, 교체본, 남은 차이를 한 줄에 둬요' },
+            { src: '/media/bottari-row-empty.jpg', alt: '비교판의 EmptyState 줄. 위치 권한이 꺼져 있어요 화면의 원본과 CoUI 교체본, 아이콘 자리를 맞췄고 CoUI 구조 변경은 없다는 메모', caption: '남은 차이: 아이콘 자리만 맞추고 CoUI 구조는 그대로 둬요' },
+          ],
+        },
       },
       {
         title: '예외는 없애지 않고 기록한다',
         problem: '화면을 자유롭게 디자인하다 보니 CoUI 단계에 없는 크기와 굵기가 섞였습니다.',
         decision: '텍스트 스타일을 4단계 규칙으로 정리했습니다. 1 맞추기(±1px 안), 2 굵기만 다름(크기 변수와 굵기 변수), 3 예외(변수로 풀고 기록), 4 올리기(두 프로젝트 이상 반복되면 CoUI 추가 검토).',
         why: '예외를 없애기보다 기록해 두고, 반복되는 예외만 시스템에 올리기 위해서입니다. 텍스트 2,817개 중 1,624개가 CoUI 스타일에 연결됐습니다(2026.10.27).',
-        figure: { caption: 'Fig. 02  4단계 규칙표와 적용 현황', images: [] },
+        figure: {
+          caption: 'Fig. 02  4단계 규칙과 적용 현황',
+          images: [],
+          cards: [
+            { title: '텍스트 스타일 4단계', items: ['맞추기: ±1px 안', '굵기만 다름: 크기와 굵기 변수', '예외: 변수로 풀고 기록', '올리기: 반복되면 CoUI 검토'], caption: '예외를 없애지 않고 단계별로 처리해요', stack: true },
+            { title: '연결 현황 · 2026.10.27', items: ['2,817|전체 텍스트', '1,624|CoUI 스타일에 연결'], caption: '텍스트 2,817개 중 1,624개를 CoUI 스타일에 연결했어요', stat: true },
+          ],
+          after: [
+            { src: '/media/bottari-row-field.jpg', alt: '비교판의 Field 줄. 남은 차이에 숫자 값 17 SemiBold는 화면에서 덮어쓴다는 메모', caption: '기록된 예외: 숫자 값 17 SemiBold는 화면에서 덮어써요' },
+          ],
+        },
       },
       {
         title: '브랜드 색은 같은 토큰 이름에 값만 바꿔 끼운다',
         problem: '화면의 모든 색을 CoUI 토큰에 연결하면서 브랜드 색을 지켜야 했습니다.',
         decision: '같은 토큰 이름으로 서비스 색 컬렉션(Light, Dark, HC Light, HC Dark)을 만들어 끼웠습니다. 테두리는 한 단계 옅게, 안내 색은 브랜드 색으로 조정했습니다.',
         why: '연결은 두고 값만 바꿨고, 테두리는 조작 요소 대비 3:1을 지켰습니다.',
-        figure: { caption: 'Fig. 03  토큰 표: CoUI 값, 서비스 값, 조정 이유', images: [] },
+        figure: {
+          caption: 'Fig. 03  같은 토큰 이름, 다른 값',
+          images: [
+            { src: '/media/bottari-brand-color.jpg', alt: 'Bottari FX 브랜드 가이드의 브랜드 컬러. Bottari Purple #564DEA 흰 배경 대비 5.8:1, Black, White와 허용 배경색', caption: '브랜드 컬러: 보라는 심볼과 강조에만 써요' },
+            { src: '/media/bottari-row-banner.jpg', alt: '비교판의 Banner 줄. Info는 Bottari FX 테마에서 브랜드 보라로 지정했다는 메모', caption: '안내 색: Info만 브랜드 보라로 바꿔 끼워요' },
+            { src: '/media/bottari-domain.jpg', alt: '환전 입력 카드, 환전 목록 카드, 운영 콘솔 사이드 내비게이션 등 CoUI 토큰으로 만든 보따리 도메인 컴포넌트', caption: '도메인 컴포넌트: 모양은 CoUI 토큰, 색만 보따리 값이에요' },
+          ],
+        },
       },
     ],
     kind: 'main',

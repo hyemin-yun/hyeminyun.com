@@ -580,3 +580,7 @@
 .figure-card--stack ol { grid-template-columns: minmax(0, 1fr); gap: 2cqw; }
 .figure-card--stack ol li { display: flex; flex-direction: row; align-items: baseline; gap: 3cqw; }
 .figure-card--stack ol li::before { display: inline; margin: 0; }
+.figure-card__stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4cqw; }
+.figure-card__stats div { display: flex; flex-direction: column-reverse; gap: 1.5cqw; }
+.figure-card__stats dt { font-size: max(10px, 3.6cqw); }
+.figure-card__stats dd { margin: 0; font-size: max(22px, 11cqw); line-height: 1; letter-spacing: -0.02em; }
