@@ -38,7 +38,9 @@ export type WorkCase = {
       caption: string
       images: { src: string; alt: string; caption?: string }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
-      cards?: { title: string; items: string[]; caption: string; flow?: boolean }[]
+      cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string }[]
+      /** 카드 뒤에 이어 붙이는 이미지 */
+      after?: { src: string; alt: string; caption?: string }[]
     }
     /** 그림 아래 표 (●/— 값). 피그마 표를 그대로 옮긴 것 */
     table?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
@@ -117,9 +119,11 @@ export const WORK: WorkCase[] = [
           caption: 'Fig. 03  리디자인이 반영되기까지',
           images: [],
           cards: [
-            { title: '6칸 명세', items: ['무엇이', '왜', '구조 변경', 'Figma 사본', '검수 기준', '열린 질문'], caption: '리디자인마다 같은 6칸으로 명세를 써요' },
-            { title: '보드', items: ['미착수', '조사중', '결정완료', '구현중', '캔버스 확인', '완료'], caption: '열린 질문이 없어야 결정완료로 넘어가요', flow: true },
-            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '다섯 조건을 다 채워야 반영, 하나라도 빠지면 프리뷰예요' },
+            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영이에요', check: '하나라도 빠지면 프리뷰' },
+          ],
+          after: [
+            { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계 중 4단계 Figma 확인. 디자인 표현이 바뀌면 export, build 후 Import, Generate 결과를 확인합니다', caption: '캔버스 확인: 디자인이 바뀌면 Figma 생성 결과까지 봐요' },
+            { src: '/media/coui-flow-changelog.jpg', alt: 'Changelog의 v1.3.0 FAB 리디자인 항목. variant 27개에서 42개로 확장, mini 크기 40에서 48로 조정, Extended 축 신설', caption: '게시: 리디자인은 버전으로 웹과 Flutter에 함께 배포해요' },
           ],
         },
       },

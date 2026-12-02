@@ -81,15 +81,22 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
           <ul className="decision__images">
             {d.figure.cards.map((c) => (
               <li key={c.title}>
-                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}`}>
+                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
                   <ol>
                     {c.items.map((it) => (
                       <li key={it} className="body-m">{it}</li>
                     ))}
                   </ol>
+                  {c.check && <p className="figure-card__note">{c.check}</p>}
                 </div>
                 <p className="body-s">{c.caption}</p>
+              </li>
+            ))}
+            {d.figure.after?.map((img) => (
+              <li key={img.src}>
+                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
+                {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}
           </ul>
