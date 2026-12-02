@@ -56,6 +56,42 @@ function RoleDemo({ demo }: { demo: NonNullable<WorkCase['demo']> }) {
   )
 }
 
+/* 반경 규칙을 직접 만져 보는 데모: 컨트롤 반경 = 높이 × 0.25 (6~16), 안쪽 반경 = 바깥 반경 − 여백 */
+function RadiusDemo({ note }: { note: string }) {
+  const [h, setH] = useState(40)
+  const [pad, setPad] = useState(6)
+  const r = Math.min(16, Math.max(6, Math.round(h * 0.25)))
+  const outer = 12
+  const inner = Math.max(0, outer - pad)
+  return (
+    <div className="radius-demo">
+      <p className="body-m muted">{note}</p>
+      <div className="radius-demo__grid">
+        <figure className="radius-demo__stage">
+          <div className="radius-demo__btn" style={{ height: h, borderRadius: r, paddingInline: h * 0.5 }}>저장하기</div>
+          <figcaption className="mono-l">높이 {h} × 0.25 → 반경 {r}</figcaption>
+          <label className="radius-demo__ctl body-s">
+            컨트롤 높이
+            <input type="range" min={24} max={64} step={4} value={h} onChange={(e) => setH(Number(e.target.value))} />
+          </label>
+        </figure>
+        <figure className="radius-demo__stage">
+          <div className="radius-demo__panel" style={{ borderRadius: outer, padding: pad }}>
+            {['캘린더', '이모지 검색', '계산기'].map((t, i) => (
+              <div key={t} className={`radius-demo__row${i === 0 ? ' is-on' : ''}`} style={{ borderRadius: inner }}>{t}</div>
+            ))}
+          </div>
+          <figcaption className="mono-l">패널 {outer} − 여백 {pad} → 안쪽 {inner}</figcaption>
+          <label className="radius-demo__ctl body-s">
+            패널 여백
+            <input type="range" min={2} max={10} step={1} value={pad} onChange={(e) => setPad(Number(e.target.value))} />
+          </label>
+        </figure>
+      </div>
+    </div>
+  )
+}
+
 /* 결정 하나: 제목 → 문제 · 결정 · 이유 (비어 있는 칸은 생략) → 그림 */
 function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] }) {
   const cells = [
@@ -231,6 +267,8 @@ export function CasePage() {
               </ul>
             ) : name === 'Interactive demo' && item.demo ? (
               <RoleDemo demo={item.demo} />
+            ) : name === 'Interactive demo' && item.radiusDemo ? (
+              <RadiusDemo note={item.radiusDemo.note} />
             ) : name === 'Validation' && item.validation ? (
               <dl className="validation">
                 <div className="decision__cell">

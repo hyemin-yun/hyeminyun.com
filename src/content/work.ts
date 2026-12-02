@@ -50,6 +50,8 @@ export type WorkCase = {
   outputs?: { src: string; alt: string; caption: string }[]
   /** Interactive demo 섹션: 버튼으로 같은 화면을 바꿔 보기 */
   demo?: { label: string; note: string; options: { name: string; src: string; alt: string }[] }
+  /** Interactive demo: 반경 규칙 슬라이더 */
+  radiusDemo?: { note: string }
   /** Validation & limits 섹션 */
   validation?: { checked: string; limits: string }
   heroVideo?: {
@@ -128,6 +130,17 @@ export const WORK: WorkCase[] = [
         },
       },
     ],
+    outputs: [
+      { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
+      { src: '/media/coui-out-foundations.jpg', alt: '색상, 타이포그래피, 모양 파운데이션 페이지를 겹쳐 놓은 모습', caption: '파운데이션: 색상, 타이포그래피, 모양 등 9개 페이지' },
+      { src: '/media/coui-out-components.jpg', alt: '컴포넌트 전체 보기의 Control 묶음. Button, Command, ThemeController, Filter, ToggleGroup 카드', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
+      { src: '/media/coui-out-standards.jpg', alt: '설계 문서 기준 페이지의 문서 73종 카드. 명세 34, 결정 기록 36, 안내 3', caption: '설계 문서 기준: 문서 73종 중 값을 정하는 건 명세뿐이에요' },
+    ],
+    radiusDemo: { note: '컨트롤 높이와 패널 여백을 바꿔 보세요. 반경이 규칙대로 따라 바뀌어요.' },
+    validation: {
+      checked: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 자동 대비 검사로 새 대비 위반 0건을 확인했습니다. 리디자인 이슈는 디자이너가 캔버스를 확인한 뒤에만 닫았습니다.',
+      limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
+    },
     results: [
       { value: '117', label: '명세부터 검수, 게시까지 이끈 리디자인 이슈' },
       { value: '0', label: 'Light, Dark, 고대비 Light, 고대비 Dark에서 새로 생긴 대비 위반' },

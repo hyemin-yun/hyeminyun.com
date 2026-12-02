@@ -564,3 +564,16 @@
 .figure-card--check ol li { display: flex; flex-direction: row; align-items: center; gap: 2.4cqw; border: 0; padding: 0; background: transparent; font-size: max(11px, 4.2cqw); }
 .figure-card--check ol li::before { content: '✓'; display: inline-grid; place-items: center; width: 5.4cqw; height: 5.4cqw; margin: 0; border-radius: 4px; background: var(--ink); color: var(--bg); font-size: max(9px, 3.4cqw); }
 .figure-card__note { margin: 0; padding-top: 2.4cqw; border-top: var(--hairline) solid var(--line); font-size: max(10px, 3.6cqw); color: var(--muted); }
+
+/* Interactive demo: 반경 규칙 */
+.radius-demo { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 960px; margin: 0 auto; }
+.radius-demo__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.radius-demo__stage { margin: 0; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 16px; min-height: 320px; padding: 32px 24px 24px; border-radius: 8px; background: var(--surface); }
+.radius-demo__btn { display: inline-flex; align-items: center; background: #1f2021; color: #fff; font-size: 14px; font-weight: 500; transition: height 0.2s ease, border-radius 0.2s ease; }
+.radius-demo__panel { width: min(240px, 100%); background: #fff; border: 1px solid #e4e4e2; display: grid; gap: 2px; transition: padding 0.2s ease; }
+.radius-demo__row { padding: 8px 10px; font-size: 13px; color: #1f2021; transition: border-radius 0.2s ease; }
+.radius-demo__row.is-on { background: #f0f0ee; }
+.radius-demo__ctl { display: grid; gap: 8px; width: min(280px, 100%); color: var(--muted); }
+.radius-demo__ctl input { width: 100%; accent-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .radius-demo__btn, .radius-demo__panel, .radius-demo__row { transition: none; } }
+@media (max-width: 700px) { .radius-demo__grid { grid-template-columns: minmax(0, 1fr); } }
