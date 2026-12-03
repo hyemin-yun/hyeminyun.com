@@ -200,13 +200,13 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
-    thumb: { src: '/media/cocode-ide-poster.jpg', frame: 'app' },
+    thumb: { src: '/media/cocode-ide-thumb.jpg', frame: 'app' },
     heroVideo: {
       src: '/media/cocode-ide.mp4',
       srcHevc: '/media/cocode-ide-hevc.mp4',
       poster: '/media/cocode-ide-poster.jpg',
       frame: 'app',
-      label: 'Cocode IDE에서 에이전트의 변경을 승인 카드로 확인하고 허용한 뒤, 한도에 닿자 넘길 내용을 확인하고 다른 에이전트로 이어받는 화면 (샘플 데이터)',
+      label: 'Cocode IDE에서 가게 정보를 한 줄로 말하면 오른쪽 휴대폰 미리보기가 그 가게의 예약 앱으로 바뀌고, 말로 버튼을 고치면 미리보기에 바로 반영되는 화면 (샘플 데이터)',
     },
     context: {
       heading: '코드를 모르는 사람도 AI 에이전트에게 앱을 맡길 수 있을까',
