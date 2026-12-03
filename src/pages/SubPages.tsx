@@ -234,7 +234,17 @@ export function CasePage() {
         </header>
 
         <div className="page-pad">
-          {item.heroVideo ? (
+          {item.heroImage ? (
+            <div className="case-visual case-stage">
+              <div className="browser-mock">
+                <div className="browser-mock__bar" aria-hidden="true">
+                  <span className="browser-mock__dots"><i /><i /><i /></span>
+                  {item.heroImage.url && <span className="browser-mock__url">{item.heroImage.url}</span>}
+                </div>
+                <img className="case-video" src={item.heroImage.src} alt={item.heroImage.alt} width={1600} height={1000} />
+              </div>
+            </div>
+          ) : item.heroVideo ? (
             <CaseVideo {...item.heroVideo} />
           ) : (
             <Placeholder label="hero visual" className="case-visual" />
@@ -305,7 +315,20 @@ export function CasePage() {
                   <dd className="body-m">{item.validation.limits}</dd>
                 </div>
               </dl>
-            ) : name === 'Results' && item.results ? (
+            ) : name === 'Points' && item.points ? (
+              <ol className="points">
+                {item.points.map((pt, pi) => (
+                  <li key={pt.title} className="points__item">
+                    <div className="points__text">
+                      <p className="mono-l muted">P{String(pi + 1).padStart(2, '0')}</p>
+                      <h3 className="h2">{pt.title}</h3>
+                      <p className="body-m">{pt.body}</p>
+                    </div>
+                    <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
+                  </li>
+                ))}
+              </ol>
+            ) : (name === 'Results' || name === 'Visual') && item.results ? (
               <ul className="results">
                 {item.results.map((r) => (
                   <li key={r.label} className="results__item">

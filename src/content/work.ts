@@ -52,6 +52,10 @@ export type WorkCase = {
   demo?: { label: string; note: string; options: { name: string; src: string; alt: string }[] }
   /** Interactive demo: 반경 규칙 슬라이더 */
   radiusDemo?: { note: string }
+  /** 짧은 케이스 포인트 (P01~P03) */
+  points?: { title: string; body: string; image: { src: string; alt: string } }[]
+  /** 상단에 영상 대신 쓰는 이미지 (브라우저 목업 안) */
+  heroImage?: { src: string; alt: string; url?: string }
   /** Validation & limits 섹션 */
   validation?: { checked: string; limits: string }
   heroVideo?: {
@@ -409,6 +413,25 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-im',
+    heroImage: { src: '/media/cocodeim-hero.jpg', alt: 'cocode.im 첫 화면. 한 줄이 서비스가 되는 과정 데모에서 구조, 컴포넌트, 검증, 배포 단계가 모두 완료되고 학원 수강 신청 화면이 완성된 모습', url: 'cocode.im' },
+    results: [{ value: '1px', label: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 맞춘 오차' }],
+    points: [
+      {
+        title: '히어로 프롬프트와 빌드 무대',
+        body: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 첫 화면 데모로 보여 줍니다. 대기, 재생 중, 완료 상태와 상태가 바뀌는 조건을 함께 정했습니다.',
+        image: { src: '/media/cocodeim-build.jpg', alt: '빌드 무대의 대기, 재생 중, 완료 세 상태를 겹쳐 놓은 화면' },
+      },
+      {
+        title: '없는 것은 쓰지 않는 카피 규칙',
+        body: '없는 고객사와 수치는 쓰지 않습니다. 사이트 문구 중 사실 확인이나 결정이 필요한 35개를 주제별로 묶어 검토를 받았고, 대시 금지, 마침표, 한국어 줄바꿈 기준을 문서로 정했습니다.',
+        image: { src: '/media/cocodeim-copy.jpg', alt: '확인이 필요한 항목 체크리스트의 회사와 채용 묶음. 공개할 수 있는 고객사나 익명 사례가 있는지 묻는 항목이 있다' },
+      },
+      {
+        title: '1px까지 맞춘 페이지',
+        body: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 비교해 1px 이내로 맞췄습니다. 대비가 3.3:1이던 라벨 색은 #7f878a로 바꿔 4.5:1로 올렸습니다.',
+        image: { src: '/media/cocodeim-lines.jpg', alt: 'About 페이지의 일하는 원칙 섹션. 어두운 바탕에 1px 선으로 세 항목을 나눴다' },
+      },
+    ],
     kind: 'short',
     number: '04',
     title: 'cocode.im',
@@ -421,9 +444,10 @@ export const WORK: WorkCase[] = [
     org: 'Cocode · 출시됨',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
+    overviewBody: 'About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다.',
     meta: [
       { label: 'Period', value: '2026.09 ~ 2026.11' },
-      { label: 'Role', value: '디자인 · 카피 (범위 확인 필요)', unconfirmed: true },
+      { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
       { label: 'Status', value: '출시됨' },
     ],
   },

@@ -590,3 +590,11 @@
 .browser-mock--phone { max-width: none; border-radius: 0; box-shadow: none; background: transparent; }
 .figure-card--dense ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6cqw 3cqw; }
 .figure-card--dense ol li { font-size: max(10px, 3.4cqw); padding: 2cqw 2.4cqw; }
+
+/* 짧은 케이스 포인트: 왼쪽 글, 오른쪽 화면 */
+.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 64px; }
+.points__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 48px; align-items: start; padding-top: 16px; border-top: var(--hairline) solid var(--line); }
+.points__text { display: flex; flex-direction: column; gap: 12px; }
+.points__text h3, .points__text p { margin: 0; }
+.points__item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 12px 32px -16px rgba(20, 20, 22, 0.4); }
+@media (max-width: 900px) { .points__item { grid-template-columns: minmax(0, 1fr); } }
