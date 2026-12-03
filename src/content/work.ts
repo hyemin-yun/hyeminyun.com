@@ -459,6 +459,13 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'miracle-alarm',
+    heroVideo: {
+      src: '/media/miracle-app.mp4',
+      srcHevc: '/media/miracle-app-hevc.mp4',
+      poster: '/media/miracle-app-poster.jpg',
+      frame: 'phone',
+      label: 'Miracle Alarm 앱에서 새 알람을 만들고 깨워 줄 영상을 골라 재생 구간을 정한 뒤, 일어난 뒤 루틴을 확인하고 저장하는 화면 (샘플 데이터)',
+    },
     kind: 'short',
     number: '05',
     title: 'Miracle Alarm',

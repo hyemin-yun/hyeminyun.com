@@ -314,12 +314,12 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding: clamp(32px, 6vw, 96px) clamp(20px, 7vw, 120px) 0;
+  padding: clamp(32px, 6vw, 96px) clamp(24px, 12vw, 200px) 0;
   overflow: hidden;
 }
 .browser-mock {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1000px;
   border-radius: 12px 12px 0 0;
   overflow: hidden;
   background: #fff;
