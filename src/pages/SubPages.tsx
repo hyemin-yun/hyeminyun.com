@@ -115,9 +115,15 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
       <figure className="decision__figure">
         {d.figure.cards?.length ? (
           <ul className="decision__images">
+            {d.figure.images.map((img) => (
+              <li key={img.src}>
+                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
+                {img.caption && <p className="body-s">{img.caption}</p>}
+              </li>
+            ))}
             {d.figure.cards.map((c) => (
               <li key={c.title}>
-                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}`}>
+                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}${c.items.length > 5 ? ' figure-card--dense' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
                   {c.stat ? (
                     <dl className="figure-card__stats">
@@ -206,7 +212,12 @@ export function CasePage() {
 
   const index = WORK.indexOf(item)
   const next = WORK[(index + 1) % WORK.length]
-  const sections = item.kind === 'main' ? MAIN_SECTIONS : SHORT_SECTIONS
+  // 결정 개수가 케이스마다 달라서 Decision 칸은 데이터 수만큼 만들어요
+  const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
+  const sections =
+    item.kind === 'main'
+      ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : [n]))
+      : SHORT_SECTIONS
 
   return (
     <PageShell>

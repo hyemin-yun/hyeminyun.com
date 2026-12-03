@@ -588,3 +588,5 @@
 /* 앱 영상: 무대와 폰 목업이 영상 안에 있어서 무대 여백과 창 틀을 없애요 */
 .case-stage--phone { padding: 0; background: #f2f2ef; }
 .browser-mock--phone { max-width: none; border-radius: 0; box-shadow: none; background: transparent; }
+.figure-card--dense ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6cqw 3cqw; }
+.figure-card--dense ol li { font-size: max(10px, 3.4cqw); padding: 2cqw 2.4cqw; }

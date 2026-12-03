@@ -92,13 +92,30 @@ export const WORK: WorkCase[] = [
         decision: '코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 조건을 모두 채워야 반영으로 보고, 하나라도 빠지면 프리뷰로 둡니다. 리디자인 이슈는 머지로 닫히지 않고 제가 캔버스를 보고 닫습니다. 열린 질문이 없어야 결정완료로 넘어가고, 보드의 칸마다 카드를 옮기는 사람을 정했습니다.',
         figure: {
           caption: 'Fig. 01  리디자인이 반영되기까지',
-          images: [],
+          images: [
+            { src: '/media/coui-copy.jpg', alt: 'Figma 캔버스에 FormattedInput 원본과 FormattedInput (리디자인) 사본이 나란히 있고, 아래에 코드 경로와 시맨틱 토큰을 적은 Properties 표가 있다', caption: '사본 규약: 원본 옆 (리디자인) 사본에서 코드 결과와 맞춰 봐요' },
+          ],
           cards: [
             { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영이에요', check: '하나라도 빠지면 프리뷰' },
           ],
           after: [
-            { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계 중 4단계 Figma 확인. 디자인 표현이 바뀌면 export, build 후 Import, Generate 결과를 확인합니다', caption: '캔버스 확인: 디자인이 바뀌면 Figma 생성 결과까지 봐요' },
             { src: '/media/coui-flow-changelog.jpg', alt: 'Changelog의 v1.3.0 FAB 리디자인 항목. variant 27개에서 42개로 확장, mini 크기 40에서 48로 조정, Extended 축 신설', caption: '게시: 리디자인은 버전으로 웹과 Flutter에 함께 배포해요' },
+          ],
+        },
+      },
+      {
+        title: '품기는 부품부터 바꾼다',
+        problem: '리디자인할 컴포넌트가 140여 개였고, 많은 컴포넌트가 다른 부품을 품고 있었습니다. 품는 쪽을 먼저 바꾸면 안에 든 부품이 바뀔 때 다시 손봐야 했습니다.',
+        decision: '먼저 EmptyState 하나로 협업 흐름이 실제로 도는지 시험했습니다. 그다음 다른 컴포넌트에 품기는 부품부터 바꾸고, 품는 쪽은 나중에 했습니다. 입력, 메뉴와 내비게이션, 오버레이, 표시와 컨테이너, 레이아웃과 창까지 7단계로 나눴습니다.',
+        why: 'Icon은 60개, Skeleton은 16개 컴포넌트가 품고 있어서, 먼저 끝내야 뒤가 흔들리지 않습니다.',
+        figure: {
+          caption: 'Fig. 02  의존 관계로 정한 리디자인 순서',
+          images: [
+            { src: '/media/coui-order.jpg', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유를 적어 뒀어요' },
+            { src: '/media/coui-inventory.jpg', alt: '노션 컴포넌트 전체 목록. 컴포넌트마다 상태, 순서, 계열, 분류, 변형 수, 축, 품는 부품, 메모 열이 있다', caption: '전체 목록: 컴포넌트마다 품는 부품과 변형 수를 기록해요' },
+          ],
+          cards: [
+            { title: '단계별 개수', items: ['시험 운영 · 1', '부품 · 21', '입력 · 23', '메뉴와 내비게이션 · 16', '오버레이 · 7', '표시와 컨테이너 · 27', '레이아웃과 창 · 14'], caption: '시험 1개로 흐름을 확인하고 나머지를 6단계로 나눴어요', stack: true },
           ],
         },
       },
@@ -107,7 +124,7 @@ export const WORK: WorkCase[] = [
         problem: 'Figma에서 정한 것이 다음 자동 생성 때 지워지곤 했고, 무엇이 반영됐는지 아무도 확신하지 못했습니다.',
         decision: '같은 규칙을 문서 사이트의 기여 가이드, 저장소의 강제 규칙, AI 에이전트 스킬 세 곳에 두었습니다. Figma에서 바뀐 것은 직접 만든 cc-coui-sync 스킬로 감지해 이슈로 받고, 반영 상태를 표로 확인합니다. 반경 같은 규칙은 코드 상수로 두고 비율은 테스트로 고정했습니다.',
         figure: {
-          caption: 'Fig. 02  규칙을 두는 세 곳',
+          caption: 'Fig. 03  규칙을 두는 세 곳',
           images: [],
           cards: [
             { title: 'cc-coui-sync', items: ['absorb: 변경을 이슈로', 'status: 반영 상태 표', 'absorb-apply: 코드에 반영'], caption: 'Figma의 변경을 이슈로 받아 사람이 동의한 뒤 반영해요', stack: true },
@@ -124,11 +141,11 @@ export const WORK: WorkCase[] = [
         decision: '목표 대비에서 OKLCH 밝기를 거꾸로 계산해 상태색 램프 10단계를 만들고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. primary는 뉴트럴 잉크색으로 두고, 직접 만든 브랜드 컬러 제너레이터로 브랜드 색 하나에서 팔레트 전체를 만듭니다. 그 결과 4가지 모드에서 새로 생긴 대비 위반은 0건입니다.',
         why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
         figure: {
-          caption: 'Fig. 03  대비를 기준으로 만든 색 단계',
+          caption: 'Fig. 04  브랜드 컬러 제너레이터',
           images: [
-            { src: '/media/coui-color-contrast.jpg', alt: '색상 원칙 카드 중 대비 기준. 글자는 4.5:1, UI 요소는 3:1 이상을 지킵니다', caption: '원칙: 글자는 4.5:1, UI 요소는 3:1 이상을 지켜요' },
-            { src: '/media/coui-color-status.jpg', alt: 'Error, Success, Warning, Info 상태 색 램프. 100부터 1000까지 단계와 색 값', caption: '상태 색: 네 가지 색을 같은 단계 규칙으로 맞춰요' },
-            { src: '/media/coui-color-brand.jpg', alt: 'primary 하나만 바꾸는 theme.dart 코드와 기본, 고객사 B, 고객사 C 버튼 미리보기', caption: '브랜드 색: primary 하나만 바꾸면 모든 컴포넌트에 적용돼요' },
+            { src: '/media/coui-gen-palette.jpg', alt: '브랜드 컬러 제너레이터 팔레트 탭. primary는 브랜드 색이 700 단계, info는 브랜드와 겹쳐 색상각을 20도 보정했다는 설명', caption: '팔레트: 브랜드 색 하나로 10단계를 만들고, 겹치는 info는 색상각을 보정해요' },
+            { src: '/media/coui-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 Light, Dark, HC Light, HC Dark 대비 값', caption: '대비: 4모드 대비 값을 쌍마다 바로 확인해요' },
+            { src: '/media/coui-gen-export.jpg', alt: '내보내기 탭. 브랜드 색의 정본은 코드이며 CoreBrand.fromColor 한 줄을 brands.dart에 넣는다는 안내', caption: '내보내기: 정본은 코드라서 코드 한 줄만 내보내요' },
           ],
         },
       },
@@ -137,9 +154,11 @@ export const WORK: WorkCase[] = [
       { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
       { src: '/media/coui-out-foundations.jpg', alt: '색상, 타이포그래피, 모양 파운데이션 페이지를 겹쳐 놓은 모습', caption: '파운데이션: 색상, 타이포그래피, 모양 등 9개 페이지' },
       { src: '/media/coui-out-components.jpg', alt: '컴포넌트 전체 보기의 Control 묶음. Button, Command, ThemeController, Filter, ToggleGroup 카드', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
+      { src: '/media/coui-gen-suggest.jpg', alt: '브랜드 컬러 제너레이터. 업종을 고르면 브랜드 색 후보와 대비 결과를 보여 주고 4모드 미리보기가 이어진다', caption: '브랜드 컬러 제너레이터: 업종별 후보부터 4모드 미리보기, 내보내기까지 직접 만든 Figma 플러그인' },
+      { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리했어요' },
       { src: '/media/coui-out-standards.jpg', alt: '설계 문서 기준 페이지의 문서 73종 카드. 명세 34, 결정 기록 36, 안내 3', caption: '설계 문서 기준: 문서 73종 중 값을 정하는 건 명세뿐이에요' },
     ],
-    radiusDemo: { note: 'Decision 02의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
+    radiusDemo: { note: 'Decision 03의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
     validation: {
       checked: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 자동 대비 검사로 새 대비 위반 0건을 확인했습니다. 리디자인 이슈는 디자이너가 캔버스를 확인한 뒤에만 닫았습니다.',
       limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
