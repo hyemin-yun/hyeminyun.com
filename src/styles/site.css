@@ -130,7 +130,7 @@
 
 .work-row__date { display: flex; justify-content: space-between; align-items: flex-start; padding-right: 24px; }
 .work-row__date--end { justify-content: flex-end; }
-.work-row__thumb { width: 144px; height: 112px; }
+.work-row__thumb { width: 176px; height: 128px; }
 .work-row__years { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 
 .work-row__title {
@@ -598,3 +598,14 @@
 .points__text h3, .points__text p { margin: 0; }
 .points__item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 12px 32px -16px rgba(20, 20, 22, 0.4); }
 @media (max-width: 900px) { .points__item { grid-template-columns: minmax(0, 1fr); } }
+
+/* 홈 메인 작업물 썸네일: 배경 없이 목업만 떠 있게 */
+.work-thumb { display: flex; align-items: center; justify-content: center; }
+.work-thumb__frame { overflow: hidden; background: #fff; box-shadow: 0 10px 24px -10px rgba(20, 20, 22, 0.35), 0 1px 3px rgba(20, 20, 22, 0.1); }
+.work-thumb__frame img { display: block; width: 100%; height: auto; }
+.work-thumb--browser .work-thumb__frame, .work-thumb--app .work-thumb__frame { width: 100%; border-radius: 5px; }
+.work-thumb--app .work-thumb__frame { background: #111214; }
+.work-thumb__bar { display: flex; gap: 3px; align-items: center; height: 10px; padding: 0 5px; background: #f2f2ef; border-bottom: 0.5px solid rgba(0, 0, 0, 0.08); }
+.work-thumb__bar i { width: 4px; height: 4px; border-radius: 50%; background: #c9c9c4; }
+.work-thumb--phone .work-thumb__frame { height: 100%; aspect-ratio: 402 / 874; padding: 3px; border-radius: 12px; background: #111214; }
+.work-thumb--phone .work-thumb__frame img { height: 100%; width: 100%; object-fit: cover; border-radius: 9px; }

@@ -68,12 +68,32 @@ export function Statement() {
   )
 }
 
+// 메인 작업물 썸네일: 케이스 상단 목업(브라우저 · 앱 창 · 폰)의 첫 화면을 작게. 배경 없이 그림자만
+function WorkThumb({ item }: { item: WorkCase }) {
+  const t = item.thumb
+  if (!t) return <Placeholder label="thumb" className="work-row__thumb" />
+  return (
+    <div className={`work-row__thumb work-thumb work-thumb--${t.frame}`} aria-hidden="true">
+      <div className="work-thumb__frame">
+        {t.frame === 'browser' && (
+          <span className="work-thumb__bar">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+        <img src={t.src} alt="" loading="lazy" />
+      </div>
+    </div>
+  )
+}
+
 function WorkRow({ item }: { item: WorkCase }) {
   return (
     <li className={`work-row work-row--${item.kind}`}>
       {/* 줄 전체가 링크: ::after가 줄을 덮어요 */}
       <div className="work-row__date">
-        {item.kind === 'main' ? <Placeholder label="thumb" className="work-row__thumb" /> : (
+        {item.kind === 'main' ? <WorkThumb item={item} /> : (
           <span className="mono-l muted">({item.number})</span>
         )}
         <p className="h2 work-row__years">

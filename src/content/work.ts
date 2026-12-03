@@ -52,6 +52,8 @@ export type WorkCase = {
   demo?: { label: string; note: string; options: { name: string; src: string; alt: string }[] }
   /** Interactive demo: 반경 규칙 슬라이더 */
   radiusDemo?: { note: string }
+  /** 홈 목록 썸네일: 케이스 상단 목업의 첫 화면 */
+  thumb?: { src: string; frame: 'browser' | 'app' | 'phone' }
   /** 짧은 케이스 포인트 (P01~P03) */
   points?: { title: string; body: string; image: { src: string; alt: string } }[]
   /** 상단에 영상 대신 쓰는 이미지 (브라우저 목업 안) */
@@ -72,6 +74,7 @@ export type WorkCase = {
 export const WORK: WorkCase[] = [
   {
     slug: 'coui',
+    thumb: { src: '/media/coui-docs-poster.jpg', frame: 'browser' },
     heroVideo: {
       src: '/media/coui-docs.mp4',
       srcHevc: '/media/coui-docs-hevc.mp4',
@@ -197,6 +200,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
+    thumb: { src: '/media/cocode-ide-poster.jpg', frame: 'app' },
     heroVideo: {
       src: '/media/cocode-ide.mp4',
       srcHevc: '/media/cocode-ide-hevc.mp4',
@@ -318,6 +322,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'bottari',
+    thumb: { src: '/media/bottari-thumb.jpg', frame: 'phone' },
     heroVideo: {
       src: '/media/bottari-app.mp4',
       srcHevc: '/media/bottari-app-hevc.mp4',
