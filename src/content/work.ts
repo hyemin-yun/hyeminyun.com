@@ -413,7 +413,13 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-im',
-    heroImage: { src: '/media/cocodeim-hero.jpg', alt: 'cocode.im 첫 화면. 한 줄이 서비스가 되는 과정 데모에서 구조, 컴포넌트, 검증, 배포 단계가 모두 완료되고 학원 수강 신청 화면이 완성된 모습', url: 'cocode.im' },
+    heroVideo: {
+      src: '/media/cocodeim-home.mp4',
+      srcHevc: '/media/cocodeim-home-hevc.mp4',
+      poster: '/media/cocodeim-home-poster.jpg',
+      url: 'cocode.im',
+      label: 'cocode.im 첫 화면에서 아래로 스크롤해 서비스가 만들어지는 과정 데모가 구조, 컴포넌트, 검증, 배포 순서로 완성되는 화면 (다크 모드)',
+    },
     results: [{ value: '1px', label: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 맞춘 오차' }],
     points: [
       {
@@ -446,7 +452,7 @@ export const WORK: WorkCase[] = [
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 숫자 대신 만드는 과정을 보여 주기로 했습니다.',
     overviewBody: 'About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다.',
     meta: [
-      { label: 'Period', value: '2026.09 ~ 2026.11' },
+      { label: 'Period', value: '2026.09' },
       { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
       { label: 'Status', value: '출시됨' },
     ],
