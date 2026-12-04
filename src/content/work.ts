@@ -702,7 +702,7 @@ export const WORK: WorkCase[] = [
       '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 협업 알림 규칙을 설계했습니다.',
     overviewBody: '알림을 화면이 아니라 규칙으로 보고, 어떤 이벤트를 누구에게 어떤 우선순위로 보낼지, 알림 하나로 어디까지 갈 수 있게 할지를 정했습니다.',
     meta: [
-      { label: 'Period', value: '2026.02 ~ 2026.05' },
+      { label: 'Period', value: '2026.02 ~ 2026.04' },
       { label: 'Team', value: 'Product Designer 2 · Frontend 2' },
       { label: 'Role', value: 'Product Designer · 알림 규칙, 정보 구조, UI' },
       { label: 'Status', value: '출시 전' },

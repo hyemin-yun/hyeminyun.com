@@ -228,7 +228,7 @@ export function CasePage() {
 
   return (
     <PageShell>
-      <article className="case-page">
+      <article className="case-page" key={item.slug}>
         <header className="case-hero page-pad">
           <h1 className="display">{item.heroTitle}</h1>
           <div className="case-hero__strip">
