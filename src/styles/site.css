@@ -598,6 +598,10 @@
 .points__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 48px; align-items: start; padding-top: 16px; border-top: var(--hairline) solid var(--line); }
 .points__text { display: flex; flex-direction: column; gap: 12px; }
 .points__text h3, .points__text p { margin: 0; }
+.points__cells { display: flex; flex-direction: column; gap: 20px; margin: 8px 0 0; }
+.points__cells .decision__cell { gap: 8px; }
+.retro__next { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+.retro__list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .points__item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 12px 32px -16px rgba(20, 20, 22, 0.4); }
 @media (max-width: 900px) { .points__item { grid-template-columns: minmax(0, 1fr); } }
 

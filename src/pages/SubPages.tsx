@@ -218,7 +218,13 @@ export function CasePage() {
   const sections =
     item.kind === 'main'
       ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : [n]))
-      : SHORT_SECTIONS
+      : SHORT_SECTIONS.filter(
+          (n) =>
+            (n === 'Visual' && item.results) ||
+            (n === 'Context' && item.context) ||
+            (n === 'Points' && item.points) ||
+            (n === 'Retrospective' && item.retro),
+        )
 
   return (
     <PageShell>
@@ -323,12 +329,46 @@ export function CasePage() {
                     <div className="points__text">
                       <p className="mono-l muted">P{String(pi + 1).padStart(2, '0')}</p>
                       <h3 className="h2">{pt.title}</h3>
-                      <p className="body-m">{pt.body}</p>
+                      {pt.body && <p className="body-m">{pt.body}</p>}
+                      {(pt.problem || pt.decision || pt.why) && (
+                        <dl className="points__cells">
+                          {(
+                            [
+                              ['Problem', '문제', pt.problem],
+                              ['Decision', '결정', pt.decision],
+                              ['Why', '이유', pt.why],
+                            ] as const
+                          ).map(([en, ko, v]) =>
+                            v ? (
+                              <div key={en} className="decision__cell">
+                                <dt className="mono-l">
+                                  {en} <span className="muted">{ko}</span>
+                                </dt>
+                                <dd className="body-m">{v}</dd>
+                              </div>
+                            ) : null,
+                          )}
+                        </dl>
+                      )}
                     </div>
                     <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
                   </li>
                 ))}
               </ol>
+            ) : name === 'Retrospective' && item.retro ? (
+              <div className="context">
+                <p className="body-l context__heading">{item.retro.body}</p>
+                {item.retro.next && (
+                  <div className="retro__next">
+                    <p className="mono-l muted">출시 뒤 확인하고 싶은 것</p>
+                    <ul className="retro__list body-m">
+                      {item.retro.next.map((n) => (
+                        <li key={n}>{n}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             ) : (name === 'Results' || name === 'Visual') && item.results ? (
               <ul className="results">
                 {item.results.map((r) => (
