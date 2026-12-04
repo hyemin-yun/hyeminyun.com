@@ -9,6 +9,8 @@ export type WorkCase = {
   slug: string
   /** 케이스 상세 페이지 강조색 (프로젝트 대표 색). 연하게 섞어서 배경과 강조에 써요 */
   brand?: string
+  /** 실제 사이트로 가는 버튼 */
+  site?: { href: string; label: string }
   kind: 'main' | 'short'
   number: string // 목록 번호 (04) 등
   title: string
@@ -86,6 +88,7 @@ export type WorkCase = {
 export const WORK: WorkCase[] = [
   {
     slug: 'coui',
+    site: { href: 'https://coui.cocode.im/', label: 'coui.cocode.im' },
     brand: '#2f6bff',
     thumb: { src: '/media/coui-docs-poster.jpg', frame: 'browser' },
     heroVideo: {

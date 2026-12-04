@@ -752,3 +752,8 @@
   .points__item--wide .points__cells { grid-template-columns: minmax(0, 1fr); }
   .points__item--wide .points__media { padding: 0; }
 }
+
+/* 실제 사이트로 가는 버튼 (Overview 아래) */
+.site-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: #fff; font-size: var(--fs-body); text-decoration: none; transition: background 0.15s; }
+.site-btn:hover { background: var(--brand-ink, #333); }
+.site-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

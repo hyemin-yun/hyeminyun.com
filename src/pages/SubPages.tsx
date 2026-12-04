@@ -275,6 +275,12 @@ export function CasePage() {
           <div className="overview__text">
             <p className="body-l"><Hl text={item.overviewLead} /></p>
             {item.overviewBody && <p className="body-m muted">{item.overviewBody}</p>}
+            {item.site && (
+              <a className="site-btn" href={item.site.href} target="_blank" rel="noreferrer">
+                {item.site.label} 사이트 보기 <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (새 창)</span>
+              </a>
+            )}
           </div>
           <dl className="meta-table">
             {item.meta.map((m) => (
