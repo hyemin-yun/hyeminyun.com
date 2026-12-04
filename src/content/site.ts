@@ -18,6 +18,8 @@ export type Tool = {
   /** 상세 페이지: 상단 그림, 소개, 포인트 */
   hero?: { src: string; alt: string }
   overview?: string
+  /** 상단에 그림 대신 들어가는 데모 */
+  demo?: 'brand'
   points?: { title: string; body: string; image: { src: string; alt: string } }[]
 }
 
@@ -72,8 +74,11 @@ export const TOOLS: Tool[] = [
   {
     slug: 'playground',
     name: 'Playground',
-    type: 'Demo',
-    description: '브랜드 색을 넣으면 팔레트와 대비가 바뀌는 데모 자리. 제너레이터 규칙만 가져와 새로 구현 예정',
+    type: 'Web demo',
+    description: '브랜드 색 하나를 넣으면 10단계 팔레트와 4모드 대비가 바로 바뀌는 웹 데모. Brand Color Generator의 규칙을 줄여 이 사이트 안에 새로 만듦',
+    demo: 'brand',
+    hero: { src: '/media/tool-playground.jpg', alt: '브랜드 색 데모. 10단계 팔레트와 4모드 미리보기' },
+    overview: '브랜드 색 하나를 넣으면 흰 바탕 대비를 기준으로 10단계 팔레트를 계산하고, Light, Dark, 고대비 Light, 고대비 Dark에서 버튼과 링크의 대비를 바로 보여 줍니다. Brand Color Generator의 규칙을 줄여 이 사이트 안에 새로 만들었습니다.',
   },
 ]
 

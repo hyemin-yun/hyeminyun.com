@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
+import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
@@ -392,7 +393,9 @@ export function ToolPage() {
           </div>
         </header>
         <div className="page-pad">
-          {tool.hero ? (
+          {tool.demo === 'brand' ? (
+            <BrandPlayground />
+          ) : tool.hero ? (
             <div className="case-visual tool-hero">
               <img src={tool.hero.src} alt={tool.hero.alt} width={1600} height={1000} />
             </div>
