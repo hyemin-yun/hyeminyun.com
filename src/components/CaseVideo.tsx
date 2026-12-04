@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
+const PLAYBACK_RATE = 1.25
+
 /* 케이스 상단 화면 녹화. GIF 대신 mp4(소리 없음, 반복)를 써서 같은 화질에 용량을 크게 줄였어요.
    "동작 줄이기"를 켠 사람에게는 자동 재생하지 않고 첫 장면 + 재생 버튼만 보여 줘요. */
 export function CaseVideo({
@@ -23,7 +25,11 @@ export function CaseVideo({
 
   useEffect(() => {
     const v = ref.current
-    if (!v || reduce) return
+    if (!v) return
+    // 녹화 원본보다 조금 빠르게 보여 줘요
+    v.defaultPlaybackRate = PLAYBACK_RATE
+    v.playbackRate = PLAYBACK_RATE
+    if (reduce) return
     v.play().catch(() => {})
   }, [reduce])
 
@@ -53,6 +59,7 @@ export function CaseVideo({
       autoPlay={!reduce}
       controls={reduce}
       preload="metadata"
+      onLoadedMetadata={(e) => { e.currentTarget.playbackRate = PLAYBACK_RATE }}
       aria-label={label}
     >
       {/* 레티나에서도 선명하도록 2배 해상도(2560×1600)로 녹화.
