@@ -471,6 +471,24 @@ export const WORK: WorkCase[] = [
       frame: 'phone',
       label: 'Miracle Alarm 앱 홈에서 다음 알람과 이번 주 기상 기록을 본 뒤, 알람 탭에서 새 알람을 만들고 깨워 줄 영상을 골라 재생 구간을 정한 뒤, 일어난 뒤 루틴을 확인하고 저장하는 화면 (샘플 데이터)',
     },
+    results: [{ value: '600+', label: '앱, 태블릿, 운영 콘솔, 제품 사이트 화면 (상태 변형 포함)' }],
+    points: [
+      {
+        title: 'iOS AlarmKit 제약 안에서 설계',
+        body: '시스템 알람 화면의 레이아웃과 정지 버튼은 OS가 정하고, 앱은 제목, 보조 동작 1개, 색만 정할 수 있습니다. 보조 동작은 앱에서 계속과 다시 울리기 중 하나만 고를 수 있어서 앱에서 계속으로 정했습니다.',
+        image: { src: '/media/miracle-os.jpg', alt: 'iOS 시스템 알람 화면과 Live Activity 다시 울리기 화면. 시스템 화면에는 앱에서 계속과 정지 버튼만 있다' },
+      },
+      {
+        title: '권한 허용과 예약 성공은 다르다',
+        body: '일반 알림 권한과 AlarmKit 권한을 나누고, 권한 미허용, 예약 실패, 영상 실패, 다시 울리기 소진을 각각 다른 상태로 그렸습니다. 설정에서 돌아오면 권한을 다시 확인합니다.',
+        image: { src: '/media/miracle-permission.jpg', alt: 'iOS 26 이상 알람 권한의 요청 전, 거부, 허용 세 상태 카드' },
+      },
+      {
+        title: '검증 보드',
+        body: '긴 알람 제목, 큰 글자 130%, 다크 모드를 한 보드에서 확인했습니다. 알람 이름이 길어도 시각과 끄기, 다시 울리기, 미션 시작 버튼이 가려지지 않게 했습니다.',
+        image: { src: '/media/miracle-verify.jpg', alt: '긴 알람 제목을 iOS 시스템 알람, Live Activity, Android 전체 화면, 헤드업, 앱 울림 화면에 넣어 확인한 보드' },
+      },
+    ],
     kind: 'short',
     number: '05',
     title: 'Miracle Alarm',
@@ -484,7 +502,8 @@ export const WORK: WorkCase[] = [
     overviewLead:
       '앱(iOS, Android, 태블릿), 운영 콘솔, 제품 사이트를 함께 디자인했습니다. 가장 오래 붙잡은 것은 OS 알람 규격이었습니다.',
     meta: [
-      { label: 'Period', value: `2026 ${TBD}`, unconfirmed: true },
+      { label: 'Period', value: '2026.11' },
+      { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '브랜드 · 앱 · 콘솔 · 사이트' },
       { label: 'Status', value: '출시됨' },
     ],
