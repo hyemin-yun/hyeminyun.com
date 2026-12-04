@@ -7,6 +7,8 @@ export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 
 export type WorkCase = {
   slug: string
+  /** 케이스 상세 페이지 강조색 (프로젝트 대표 색). 연하게 섞어서 배경과 강조에 써요 */
+  brand?: string
   kind: 'main' | 'short'
   number: string // 목록 번호 (04) 등
   title: string
@@ -84,6 +86,7 @@ export type WorkCase = {
 export const WORK: WorkCase[] = [
   {
     slug: 'coui',
+    brand: '#2f6bff',
     thumb: { src: '/media/coui-docs-poster.jpg', frame: 'browser' },
     heroVideo: {
       src: '/media/coui-docs.mp4',
@@ -210,6 +213,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
+    brand: '#1fa971',
     thumb: { src: '/media/cocode-ide-thumb.jpg', frame: 'app' },
     heroVideo: {
       src: '/media/cocode-ide.mp4',
@@ -332,6 +336,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'bottari',
+    brand: '#564dea',
     thumb: { src: '/media/bottari-thumb.jpg', frame: 'phone' },
     heroVideo: {
       src: '/media/bottari-app.mp4',
@@ -428,6 +433,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-im',
+    brand: '#2fc9a6',
     heroVideo: {
       src: '/media/cocodeim-home.mp4',
       srcHevc: '/media/cocodeim-home-hevc.mp4',
@@ -489,6 +495,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'miracle-alarm',
+    brand: '#e8304f',
     heroVideo: {
       src: '/media/miracle-app.mp4',
       srcHevc: '/media/miracle-app-hevc.mp4',
@@ -551,6 +558,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'store-operations-flow',
+    brand: '#3dbf3d',
     heroVideo: {
       src: '/media/erp-app.mp4',
       srcHevc: '/media/erp-app-hevc.mp4',
@@ -631,6 +639,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'notification-rules',
+    brand: '#3a5bd9',
     heroImage: {
       src: '/media/norric-hero.jpg',
       alt: 'DDQ 저장소 화면 오른쪽에 알림 패널이 열려 있고, 알림을 누르면 해당 질문 미리보기와 Go to Question 버튼이 뜨는 화면 (회사와 문서 이름은 가림)',

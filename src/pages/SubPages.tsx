@@ -234,7 +234,11 @@ export function CasePage() {
 
   return (
     <PageShell>
-      <article className="case-page" key={item.slug}>
+      <article
+        className="case-page"
+        key={item.slug}
+        style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}
+      >
         <header className="case-hero page-pad">
           <h1 className="display">{item.heroTitle}</h1>
           <div className="case-hero__strip">
@@ -246,7 +250,7 @@ export function CasePage() {
           {item.note && <p className="case-hero__note body-s muted">{item.note}</p>}
         </header>
 
-        <div className="page-pad case-hero-media" data-mark={item.heroTitle}>
+        <div className="page-pad case-hero-media">
           {item.heroImage ? (
             <div className="case-visual case-stage">
               <div className="browser-mock">

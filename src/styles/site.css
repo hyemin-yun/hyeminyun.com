@@ -646,55 +646,41 @@
 .card-grid--2 .card__img { width: min(400px, 100%); justify-self: center; align-self: center; margin: 24px 0; }
 
 /* ── 케이스 상세: 강약 있는 배치 (2026-12-04) ──
-   흑백 + 라임(--work) 포인트. 색 패널, 큰 숫자, 큰 배경 글자, 카드 묶음으로 리듬을 만들어요. */
-
-/* 형광펜 강조: 문장에서 가장 중요한 한 부분만 */
-.hl { background: linear-gradient(transparent 55%, var(--work) 55%); color: inherit; padding: 0 2px; }
-
-/* 상단 화면 뒤 큰 배경 글자 (브라우저 목업 무대에서 위·좌우 여백으로 보여요) */
-.case-hero-media { position: relative; }
-.case-hero-media::before {
-  content: attr(data-mark);
-  position: absolute;
-  inset: 0 var(--page-margin) auto;
-  z-index: 0;
-  padding-top: clamp(8px, 1.5vw, 24px);
-  font-size: clamp(64px, 14vw, 220px);
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  color: #e6e6e1;
-  pointer-events: none;
+   형광색 대신 케이스마다 대표 색(--brand)을 아주 연하게 섞어 써요. 큰 흑백 대비는 피하고 은은한 그라데이션으로 */
+.case-page {
+  --brand-08: color-mix(in srgb, var(--brand) 8%, #fff);
+  --brand-14: color-mix(in srgb, var(--brand) 14%, #fff);
+  --brand-24: color-mix(in srgb, var(--brand) 24%, #fff);
+  --brand-ink: color-mix(in srgb, var(--brand) 70%, #141416);
 }
-.case-hero-media .case-visual { background: transparent; position: relative; }
-.case-hero-media .case-stage:not(.case-stage--phone) { background: linear-gradient(var(--surface), var(--surface)) bottom / 100% 70% no-repeat; }
-.case-hero-media > * { position: relative; z-index: 1; }
+
+/* 강조: 문장에서 가장 중요한 한 부분만, 대표 색으로 옅게 밑줄 칠 */
+.hl { background: linear-gradient(transparent 58%, var(--brand-24) 58%); color: inherit; padding: 0 2px; }
+
+/* 상단 화면 무대: 회색에서 대표 색으로 아주 옅게 */
+.case-hero-media .case-stage:not(.case-stage--phone) { background: linear-gradient(170deg, var(--surface) 30%, var(--brand-14) 100%); }
 
 /* 큰 숫자 */
 .results { gap: 16px; border-top: 0; padding-top: 0; }
 .results__item { padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: var(--surface); gap: 12px; }
 .results__value { margin: 0; font-size: clamp(56px, 8vw, 128px); line-height: 0.9; letter-spacing: -0.05em; }
-.results__item:first-child { background: var(--ink); color: #fff; }
-.results__item:first-child .muted { color: #a3a39e; }
+.results__item:first-child { background: linear-gradient(150deg, var(--brand-08), var(--brand-24)); }
+.results__item:first-child .results__value { color: var(--brand-ink); }
 
-/* Context: 검정 패널 + 카드 */
+/* Context: 연한 그라데이션 패널 + 흰 카드 */
 .context--band {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 80px);
   padding: clamp(32px, 5vw, 72px);
   border-top: 0;
   border-radius: 28px;
-  background: var(--ink);
-  color: #fff;
+  background: linear-gradient(160deg, var(--brand-08) 0%, var(--surface) 70%);
 }
 .context--band .context__heading { grid-column: 1 / -1; max-width: 1000px; }
-.context--band .hl { background: none; color: var(--work); padding: 0; }
-.context--band .context__body { color: #d9d9d4; }
+.context--band .context__body { color: #3a3a3e; }
 .context__cards { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-content: start; }
-.context__card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: rgb(255 255 255 / 0.07); border: var(--hairline) solid rgb(255 255 255 / 0.16); }
-.context__card dt { color: var(--work); }
+.context__card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: rgb(255 255 255 / 0.75); }
+.context__card dt { color: var(--brand-ink); }
 .context__card dd { margin: 0; }
 
 /* Points: band · wide · flip 세 배치 */
@@ -702,23 +688,23 @@
 .points__item { display: grid; gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
 .points__head { display: flex; flex-direction: column; gap: 14px; }
 .points__head > * { margin: 0; }
-.points__no { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--work); color: var(--ink); }
+.points__no { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--brand-14); color: var(--brand-ink); }
 .points__title { max-width: 18ch; }
-.points__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; box-shadow: 0 24px 60px -28px rgba(20, 20, 22, 0.45); }
+.points__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; box-shadow: 0 24px 60px -28px rgba(20, 20, 22, 0.35); }
 .points__cells { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .points__cell { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: #fff; border: var(--hairline) solid var(--line-subtle); }
 .points__cell dd { margin: 0; }
 .points__ko { color: var(--text-muted); }
-.points__cell.is-key { background: var(--work); border-color: transparent; }
-.points__cell.is-key .points__ko { color: rgb(20 20 22 / 0.55); }
+.points__cell.is-key { background: var(--brand-08); border-color: var(--brand-14); }
+.points__cell.is-key dt { color: var(--brand-ink); }
 
-/* band: 회색 패널 안에 왼쪽 글 + 카드, 오른쪽 큰 그림 */
+/* band: 연한 패널 안에 왼쪽 글 + 카드, 오른쪽 큰 그림 */
 .points__item--band {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
   grid-template-areas: 'head media' 'cells media';
   padding: clamp(24px, 4vw, 56px);
   border-radius: 28px;
-  background: var(--surface);
+  background: linear-gradient(200deg, var(--brand-08) 0%, var(--surface) 60%);
 }
 .points__item--band .points__head { grid-area: head; }
 .points__item--band .points__media { grid-area: media; align-self: center; }
@@ -728,10 +714,10 @@
 .points__item--wide { grid-template-columns: minmax(0, 1fr); }
 .points__item--wide .points__head { flex-direction: row; align-items: baseline; gap: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .points__item--wide .points__title { max-width: none; }
-.points__item--wide .points__media { padding: clamp(20px, 4vw, 64px) clamp(20px, 8vw, 140px); border-radius: 28px; background: linear-gradient(160deg, #f2f2ef 0%, #e9f9fb 100%); }
+.points__item--wide .points__media { padding: clamp(20px, 4vw, 64px) clamp(20px, 8vw, 140px); border-radius: 28px; background: linear-gradient(160deg, var(--surface) 0%, var(--brand-14) 100%); }
 .points__item--wide .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .points__item--wide .points__cell { background: var(--surface); border-color: transparent; }
-.points__item--wide .points__cell.is-key { background: var(--work); }
+.points__item--wide .points__cell.is-key { background: var(--brand-08); border-color: var(--brand-14); }
 
 /* flip: 왼쪽 그림, 오른쪽 글 */
 .points__item--flip {
@@ -744,16 +730,17 @@
 .points__item--flip .points__media { grid-area: media; }
 .points__item--flip .points__cells { grid-area: cells; }
 
-/* 큰 결정(메인 케이스): 짝수 번째는 회색 패널 위에 */
-.wire-section--panel .decision { padding: clamp(24px, 4vw, 56px); border-top: 0; border-radius: 28px; background: var(--surface); }
-.decision__cell.is-key { padding: 12px 14px 14px; border-top: 0; border-radius: 12px; background: var(--work); }
+/* 큰 결정(메인 케이스): 짝수 번째는 연한 패널 위에 */
+.wire-section--panel .decision { padding: clamp(24px, 4vw, 56px); border-top: 0; border-radius: 28px; background: linear-gradient(200deg, var(--brand-08) 0%, var(--surface) 60%); }
+.case-page .decision__cell.is-key { padding: 12px 14px 14px; border-top: 0; border-radius: 12px; background: var(--brand-08); }
+.case-page .decision__cell.is-key dt { color: var(--brand-ink); }
 
 /* 회고: 큰 문장 + 카드 */
 .retro { display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); padding-top: 16px; border-top: 1px solid var(--line); }
 .retro__quote { max-width: 1000px; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.3; }
 .retro__next { display: flex; flex-direction: column; gap: 14px; }
 .retro__cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.retro__card { display: flex; flex-direction: column; gap: 28px; padding: 18px 20px 22px; border-radius: 16px; background: var(--surface); }
+.retro__card { display: flex; flex-direction: column; gap: 28px; padding: 18px 20px 22px; border-radius: 16px; background: linear-gradient(170deg, var(--brand-08), var(--surface)); }
 
 @media (max-width: 900px) {
   .context--band { grid-template-columns: minmax(0, 1fr); }
