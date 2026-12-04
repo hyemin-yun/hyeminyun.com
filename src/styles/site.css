@@ -602,7 +602,7 @@
 @media (max-width: 900px) { .points__item { grid-template-columns: minmax(0, 1fr); } }
 
 /* 홈 메인 작업물 썸네일: 배경 없이 목업만 떠 있게 */
-.work-thumb { display: flex; align-items: center; justify-content: center; }
+.work-thumb { display: flex; align-items: center; justify-content: center; margin-left: 16px; } /* 왼쪽 선에 붙지 않게 */
 .work-thumb__frame { overflow: hidden; background: #fff; box-shadow: 0 10px 24px -10px rgba(20, 20, 22, 0.35), 0 1px 3px rgba(20, 20, 22, 0.1); }
 .work-thumb__frame img { display: block; width: 100%; height: auto; }
 .work-thumb--browser .work-thumb__frame, .work-thumb--app .work-thumb__frame { width: 100%; border-radius: 5px; }
