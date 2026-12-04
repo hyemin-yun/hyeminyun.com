@@ -77,6 +77,8 @@ export type WorkCase = {
   heroVideo?: {
     src: string
     srcHevc?: string
+    /** 재생 속도 (기본 1.25) */
+    rate?: number
     poster: string
     label: string
     /** browser = 주소창 있는 웹 목업, app = 데스크톱 앱 창 (화면에 이미 제목 막대가 있음) */
@@ -442,6 +444,7 @@ export const WORK: WorkCase[] = [
       srcHevc: '/media/cocodeim-home-hevc.mp4',
       poster: '/media/cocodeim-home-poster.jpg',
       url: 'cocode.im',
+      rate: 1,
       label: 'cocode.im 첫 화면에서 아래로 스크롤해 서비스가 만들어지는 과정 데모가 구조, 컴포넌트, 검증, 배포 순서로 완성되는 화면 (다크 모드)',
     },
     results: [{ value: '1px', label: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 맞춘 오차' }],

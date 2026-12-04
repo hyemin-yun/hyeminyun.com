@@ -11,6 +11,7 @@ export function CaseVideo({
   label,
   url,
   frame = 'browser',
+  rate = PLAYBACK_RATE,
 }: {
   src: string
   srcHevc?: string
@@ -19,6 +20,8 @@ export function CaseVideo({
   /** 브라우저 목업 주소창에 보일 주소 */
   url?: string
   frame?: 'browser' | 'app' | 'phone'
+  /** 재생 속도 */
+  rate?: number
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -27,11 +30,11 @@ export function CaseVideo({
     const v = ref.current
     if (!v) return
     // 녹화 원본보다 조금 빠르게 보여 줘요
-    v.defaultPlaybackRate = PLAYBACK_RATE
-    v.playbackRate = PLAYBACK_RATE
+    v.defaultPlaybackRate = rate
+    v.playbackRate = rate
     if (reduce) return
     v.play().catch(() => {})
-  }, [reduce])
+  }, [reduce, rate])
 
   return (
     // 회색 무대 위에 창 목업을 띄우고 그 안에서 영상이 재생돼요 (위·좌우 여백, 그림자).
@@ -59,7 +62,7 @@ export function CaseVideo({
       autoPlay={!reduce}
       controls={reduce}
       preload="metadata"
-      onLoadedMetadata={(e) => { e.currentTarget.playbackRate = PLAYBACK_RATE }}
+      onLoadedMetadata={(e) => { e.currentTarget.playbackRate = rate }}
       aria-label={label}
     >
       {/* 레티나에서도 선명하도록 2배 해상도(2560×1600)로 녹화.
