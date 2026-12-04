@@ -9,6 +9,17 @@ import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
+/* 포인트 안의 짧은 인터랙션 영상. 동작 줄이기를 켠 사람에게는 자동 재생하지 않고 재생 버튼을 보여 줘요 */
+function PointVideo({ src, srcHevc, poster, label }: { src: string; srcHevc?: string; poster: string; label: string }) {
+  const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  return (
+    <video poster={poster} muted loop playsInline autoPlay={!reduce} controls={reduce} preload="metadata" aria-label={label} width={1600} height={1000}>
+      {srcHevc && <source src={srcHevc} type='video/mp4; codecs="hvc1"' />}
+      <source src={src} type="video/mp4" />
+    </video>
+  )
+}
+
 /* Home 말고 나머지 페이지들. 지금은 와이어프레임 수준이에요. */
 
 /** ==문구== 를 라임 형광펜으로 강조해요. 문장에서 가장 중요한 부분 하나만 칠해요 */
@@ -368,7 +379,11 @@ export function CasePage() {
                         {pt.body && <p className="body-m">{pt.body}</p>}
                       </div>
                       <div className="points__media">
-                        <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
+                        {pt.image.video ? (
+                          <PointVideo src={pt.image.video} srcHevc={pt.image.videoHevc} poster={pt.image.src} label={pt.image.alt} />
+                        ) : (
+                          <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
+                        )}
                       </div>
                       {cells.length > 0 && (
                         <dl className="points__cells">

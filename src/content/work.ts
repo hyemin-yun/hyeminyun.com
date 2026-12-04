@@ -66,7 +66,8 @@ export type WorkCase = {
     problem?: string
     decision?: string
     why?: string
-    image: { src: string; alt: string }
+    /** video가 있으면 src는 첫 장면(poster)으로 쓰고 영상을 반복 재생해요 */
+    image: { src: string; alt: string; video?: string; videoHevc?: string }
   }[]
   /** Retrospective 섹션: 돌아보며 + 출시 뒤 확인하고 싶은 것 */
   retro?: { body: string; next?: string[] }
@@ -469,8 +470,12 @@ export const WORK: WorkCase[] = [
         title: '코드로 그린 아스키 히어로',
         problem: '처음 구상한 히어로는 3D 형태라서 메인 스레드 부하가 초당 약 215ms로 무거웠습니다.',
         decision: '3D 형태를 문자와 점으로 그리는 도트 매트릭스 반응 시스템으로 바꿨습니다. 움직임과 반응 규칙을 설계하고 Claude Code와 함께 코드로 구현해 부하를 초당 약 125~175ms로 줄였습니다. 모션 줄이기를 켠 사람에게는 정지 화면을 보여 줍니다.',
-        why: '첫 화면의 움직임이 무거우면 데모보다 먼저 사이트가 느리다는 인상을 줄 수 있다고 봤습니다.',
-        image: { src: '/media/cocodeim-ascii.jpg', alt: 'cocode.im 첫 화면. 제목과 입력창 양옆으로 문자와 점으로 된 도트 매트릭스가 깔려 있고, 초록 점 몇 개가 한 줄을 따라 지나간다' },
+        image: {
+          src: '/media/cocodeim-ascii.jpg',
+          video: '/media/cocodeim-ascii-hover.mp4',
+          videoHevc: '/media/cocodeim-ascii-hover-hevc.mp4',
+          alt: 'cocode.im 첫 화면 왼쪽의 도트 매트릭스 위로 마우스를 움직이면 커서 주변의 점들이 밝게 반응하는 모습',
+        },
       },
       {
         title: '없는 것은 쓰지 않는 카피 규칙',

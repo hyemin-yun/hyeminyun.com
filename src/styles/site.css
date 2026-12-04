@@ -694,7 +694,7 @@
 .points__no { color: var(--brand-ink); }
 .points__no::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--brand); vertical-align: middle; }
 .points__title { max-width: 18ch; }
-.points__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; box-shadow: 0 1px 2px rgb(20 20 22 / 0.06), 0 20px 50px -24px rgb(20 20 22 / 0.35); }
+.points__media img, .points__media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; box-shadow: 0 1px 2px rgb(20 20 22 / 0.06), 0 20px 50px -24px rgb(20 20 22 / 0.35); }
 .points__cells { margin: 0; display: flex; flex-direction: column; gap: 0; }
 .points__cell { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: var(--hair); }
 .points__cell dd { margin: 0; }
