@@ -609,3 +609,8 @@
 .work-thumb__bar i { width: 4px; height: 4px; border-radius: 50%; background: #c9c9c4; }
 .work-thumb--phone .work-thumb__frame { height: 100%; aspect-ratio: 402 / 874; padding: 3px; border-radius: 12px; background: #111214; }
 .work-thumb--phone .work-thumb__frame img { height: 100%; width: 100%; object-fit: cover; border-radius: 9px; }
+
+/* 도구 상세 상단 그림 */
+.tool-hero { height: auto; background: none; }
+.tool-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; }

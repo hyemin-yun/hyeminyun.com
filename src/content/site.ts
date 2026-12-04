@@ -10,7 +10,16 @@ export const NAV = [
 export const STATEMENT =
   '구현까지 하는 프로덕트 디자이너. 흐름과 규칙을 설계하고, 시스템으로 정리한 뒤, AI와 함께 코드로 완성합니다.'
 
-export type Tool = { slug: string; name: string; type: string; description: string }
+export type Tool = {
+  slug: string
+  name: string
+  type: string
+  description: string
+  /** 상세 페이지: 상단 그림, 소개, 포인트 */
+  hero?: { src: string; alt: string }
+  overview?: string
+  points?: { title: string; body: string; image: { src: string; alt: string } }[]
+}
 
 export const TOOLS: Tool[] = [
   {
@@ -19,6 +28,20 @@ export const TOOLS: Tool[] = [
     type: 'Figma kit · Plugin',
     description:
       '앱 화면만 넣으면 App Store, Google Play, Microsoft Store 규격 스크린샷을 만드는 키트. 브랜드 색 하나로 배경 끝 색을 계산하고, 상태바 없는 화면은 알아서 내려 맞춤',
+    hero: { src: '/media/tool-kit-hero.jpg', alt: 'Store Screenshot Kit으로 만든 보따리 iPhone 스크린샷 4장. 첫 장은 브랜드 배경, 나머지는 밝은 배경에 제목 두 줄과 설명 한 줄' },
+    overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
+    points: [
+      {
+        title: '스토어 규격을 한 키트에',
+        body: 'iPhone 6.9", iPad 13", iPhone Duo, 크리에이티브 자산, Google Play 휴대전화와 그래픽 이미지, Microsoft Store 데스크톱과 로고까지 규격별 템플릿을 두었습니다. 규격은 2026년 10월 21일에 확인했습니다.',
+        image: { src: '/media/tool-kit-template.jpg', alt: 'Google Play 템플릿. 브랜드 배경 Hero 한 장, 밝은 배경 Feature 두 장, 그래픽 이미지 한 장' },
+      },
+      {
+        title: '브랜드 색 하나로 배경까지',
+        body: '템플릿은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지이고, 제목 두 줄과 설명 한 줄을 가운데 맞춥니다. 그라디언트 끝 색은 브랜드 색에서 자동으로 계산합니다.',
+        image: { src: '/media/tool-kit-ipad.jpg', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' },
+      },
+    ],
   },
   {
     slug: 'brand-color-generator',
@@ -26,6 +49,25 @@ export const TOOLS: Tool[] = [
     type: 'Figma plugin',
     description:
       '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
+    hero: { src: '/media/tool-gen-hero.jpg', alt: 'CoUI Brand Color Generator. 브랜드 색을 고르면 Light, Dark, 고대비 모드 미리보기가 바로 바뀐다' },
+    overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
+    points: [
+      {
+        title: '업종에서 시작하는 색 후보',
+        body: '업종을 고르면 브랜드 색 후보를 보여 줍니다. 후보마다 흰 글자 대비, 쓰는 단계, 4모드 대비 통과 여부가 함께 보이고, 오류나 성공 색과 겹치면 자동으로 보정합니다.',
+        image: { src: '/media/tool-gen-industry.jpg', alt: '업종 추천 목록. 교육, 의료, 금융, 커머스, 식음료 등 13개 업종' },
+      },
+      {
+        title: '두 색을 나란히 비교',
+        body: '후보를 비교에 담으면 같은 화면을 Light와 Dark로 나란히 보여 줍니다. 마음에 드는 후보로 캔버스에 제안 보드를 바로 만들 수 있습니다.',
+        image: { src: '/media/tool-gen-compare.jpg', alt: '비교 탭. 두 브랜드 색의 흰 글자 대비와 단계, 같은 예약 화면 미리보기가 나란히 있다' },
+      },
+      {
+        title: '4모드 대비를 표로',
+        body: '전경과 배경 쌍마다 Light, Dark, 고대비 Light, 고대비 Dark의 대비 값을 보여 줍니다. 기준은 글자 4.5, 큰 글자와 UI 3.0, 고대비는 7.0과 4.5입니다.',
+        image: { src: '/media/tool-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 네 모드의 대비 값이 있는 표' },
+      },
+    ],
   },
   {
     slug: 'playground',

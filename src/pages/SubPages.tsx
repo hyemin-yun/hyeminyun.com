@@ -392,17 +392,40 @@ export function ToolPage() {
           </div>
         </header>
         <div className="page-pad">
-          <Placeholder label="tool demo · 준비 중" className="case-visual" />
+          {tool.hero ? (
+            <div className="case-visual tool-hero">
+              <img src={tool.hero.src} alt={tool.hero.alt} width={1600} height={1000} />
+            </div>
+          ) : (
+            <Placeholder label="tool demo · 준비 중" className="case-visual" />
+          )}
         </div>
         <section className="overview page-pad">
           <p className="mono-l muted caps">(Overview)</p>
           <div className="overview__text">
-            <p className="body-l">{tool.description}</p>
+            <p className="body-l">{tool.overview ?? tool.description}</p>
           </div>
           <div className="link-row mono-l">
             <Link to="/tools">← All tools</Link>
           </div>
         </section>
+        {tool.points && (
+          <section className="wire-section page-pad">
+            <SectionHead title="Points" aside={<p className="mono-l muted">(0{tool.points.length})</p>} />
+            <ol className="points">
+              {tool.points.map((pt, pi) => (
+                <li key={pt.title} className="points__item">
+                  <div className="points__text">
+                    <p className="mono-l muted">P{String(pi + 1).padStart(2, '0')}</p>
+                    <h3 className="h2">{pt.title}</h3>
+                    <p className="body-m">{pt.body}</p>
+                  </div>
+                  <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </article>
       <ContactSection />
     </PageShell>
