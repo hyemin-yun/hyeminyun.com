@@ -648,3 +648,5 @@
 /* 도구 상세: 직접 써 보기 */
 .tool-try { display: grid; gap: 16px; }
 .tool-try .h2 { margin-bottom: 8px; }
+/* 도구가 두 개라 칸이 넓어져도 썸네일은 3칸일 때 크기쯤으로 */
+.card-grid--2 .card__img { width: min(400px, 100%); justify-self: center; align-self: center; margin: 24px 0; }
