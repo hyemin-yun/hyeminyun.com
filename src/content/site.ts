@@ -30,7 +30,7 @@ export const TOOLS: Tool[] = [
     type: 'Figma kit · Plugin',
     description:
       '앱 화면만 넣으면 App Store, Google Play, Microsoft Store 규격 스크린샷을 만드는 키트. 브랜드 색 하나로 배경 끝 색을 계산하고, 상태바 없는 화면은 알아서 내려 맞춤',
-    hero: { src: '/media/tool-kit-hero.jpg', alt: 'Store Screenshot Kit으로 만든 보따리 iPhone 스크린샷 4장. 첫 장은 브랜드 배경, 나머지는 밝은 배경에 제목 두 줄과 설명 한 줄' },
+    hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
     overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
     points: [
       {
@@ -52,7 +52,7 @@ export const TOOLS: Tool[] = [
     description:
       '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
     demo: 'brand',
-    hero: { src: '/media/tool-gen-hero.jpg', alt: 'CoUI Brand Color Generator. 브랜드 색을 고르면 Light, Dark, 고대비 모드 미리보기가 바로 바뀐다' },
+    hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
     overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
     points: [
       {
