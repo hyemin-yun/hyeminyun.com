@@ -658,7 +658,7 @@
 .hl { background: linear-gradient(transparent 58%, var(--brand-24) 58%); color: inherit; padding: 0 2px; }
 
 /* 상단 화면 무대: 회색에서 대표 색으로 아주 옅게 */
-.case-hero-media .case-stage:not(.case-stage--phone) { background: linear-gradient(170deg, var(--brand-08) 0%, var(--brand-14) 100%); }
+.case-hero-media .case-stage { background: #f2f2ef; } /* 상단 화면 무대는 폰 영상 배경과 같은 회색으로 통일 */
 
 /* 큰 숫자 */
 .results { gap: 16px; border-top: 0; padding-top: 0; }
