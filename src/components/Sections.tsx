@@ -153,7 +153,7 @@ export function ToolsGrid() {
   return (
     <section className="tools page-pad" id="tools">
       <SectionHead title="Tools I made" aside={<p className="mono-l muted">(0{TOOLS.length})</p>} />
-      <ul className="card-grid card-grid--3">
+      <ul className={`card-grid card-grid--${Math.min(TOOLS.length, 3)}`}>
         {TOOLS.map((t) => (
           <li key={t.slug} className="card">
             <div className="card__top mono-s">

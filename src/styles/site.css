@@ -231,6 +231,7 @@
   list-style: none;
   border-block: 1px solid var(--line);
 }
+.card-grid--2 { grid-template-columns: repeat(2, 1fr); }
 .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
 
@@ -482,6 +483,7 @@
   .work-row__years { flex-direction: row; gap: 8px; font-size: var(--fs-lead); }
   .work-row__title { gap: 12px; }
 
+  .card-grid--2,
   .card-grid--3,
   .card-grid--4 { grid-template-columns: 1fr; }
   .card { min-height: 0; border-right: 0; border-top: 1px solid var(--line-subtle); }
