@@ -51,6 +51,7 @@ export const TOOLS: Tool[] = [
     type: 'Figma plugin',
     description:
       '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
+    demo: 'brand',
     hero: { src: '/media/tool-gen-hero.jpg', alt: 'CoUI Brand Color Generator. 브랜드 색을 고르면 Light, Dark, 고대비 모드 미리보기가 바로 바뀐다' },
     overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
     points: [
@@ -70,15 +71,6 @@ export const TOOLS: Tool[] = [
         image: { src: '/media/tool-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 네 모드의 대비 값이 있는 표' },
       },
     ],
-  },
-  {
-    slug: 'playground',
-    name: 'Playground',
-    type: 'Web demo',
-    description: '브랜드 색 하나를 넣으면 10단계 팔레트와 4모드 대비가 바로 바뀌는 웹 데모. Brand Color Generator의 규칙을 줄여 이 사이트 안에 새로 만듦',
-    demo: 'brand',
-    hero: { src: '/media/tool-playground.jpg', alt: '브랜드 색 데모. 10단계 팔레트와 4모드 미리보기' },
-    overview: '브랜드 색 하나를 넣으면 흰 바탕 대비를 기준으로 10단계 팔레트를 계산하고, Light, Dark, 고대비 Light, 고대비 Dark에서 버튼과 링크의 대비를 바로 보여 줍니다. Brand Color Generator의 규칙을 줄여 이 사이트 안에 새로 만들었습니다.',
   },
 ]
 

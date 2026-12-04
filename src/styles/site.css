@@ -642,3 +642,7 @@
 .playground__checks .is-fail { color: #ff3b30; }
 .playground__checks .is-fail::before { content: '✕ '; }
 @media (max-width: 900px) { .playground__modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .playground__ramp { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* 도구 상세: 직접 써 보기 */
+.tool-try { display: grid; gap: 16px; }
+.tool-try .h2 { margin-bottom: 8px; }

@@ -394,7 +394,11 @@ export function ToolPage() {
         </header>
         <div className="page-pad">
           {tool.demo === 'brand' ? (
-            <BrandPlayground />
+            <section className="tool-try" aria-labelledby="tool-try-title">
+              <p className="mono-l muted caps">(Try it)</p>
+              <h2 id="tool-try-title" className="h2">직접 써 보기</h2>
+              <BrandPlayground />
+            </section>
           ) : tool.hero ? (
             <div className="case-visual tool-hero">
               <img src={tool.hero.src} alt={tool.hero.alt} width={1600} height={1000} />
@@ -412,6 +416,13 @@ export function ToolPage() {
             <Link to="/tools">← All tools</Link>
           </div>
         </section>
+        {tool.demo && tool.hero && (
+          <div className="page-pad">
+            <div className="case-visual tool-hero">
+              <img src={tool.hero.src} alt={tool.hero.alt} loading="lazy" width={1600} height={1000} />
+            </div>
+          </div>
+        )}
         {tool.points && (
           <section className="wire-section page-pad">
             <SectionHead title="Points" aside={<p className="mono-l muted">(0{tool.points.length})</p>} />

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { HomePage } from './pages/HomePage'
 import {
   AboutPage,
@@ -32,6 +32,8 @@ function App() {
         <Route path="/work" element={<WorkIndexPage />} />
         <Route path="/work/:slug" element={<CasePage />} />
         <Route path="/tools" element={<ToolsPage />} />
+        {/* Playground는 Brand Color Generator 페이지로 합쳤어요 */}
+        <Route path="/tools/playground" element={<Navigate to="/tools/brand-color-generator" replace />} />
         <Route path="/tools/:slug" element={<ToolPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/colophon" element={<ColophonPage />} />
