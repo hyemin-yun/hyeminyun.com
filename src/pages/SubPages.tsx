@@ -10,10 +10,10 @@ import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '..
 import { usePageTitle } from './usePageTitle'
 
 /* 포인트 안의 짧은 인터랙션 영상. 동작 줄이기를 켠 사람에게는 자동 재생하지 않고 재생 버튼을 보여 줘요 */
-function PointVideo({ src, srcHevc, poster, label }: { src: string; srcHevc?: string; poster: string; label: string }) {
+function PointVideo({ src, srcHevc, poster, label, width = 1600, height = 1000 }: { src: string; srcHevc?: string; poster: string; label: string; width?: number; height?: number }) {
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   return (
-    <video poster={poster} muted loop playsInline autoPlay={!reduce} controls={reduce} preload="metadata" aria-label={label} width={1600} height={1000}>
+    <video poster={poster} muted loop playsInline autoPlay={!reduce} controls={reduce} preload="metadata" aria-label={label} width={width} height={height}>
       {srcHevc && <source src={srcHevc} type='video/mp4; codecs="hvc1"' />}
       <source src={src} type="video/mp4" />
     </video>
@@ -505,6 +505,15 @@ export function ToolPage() {
             <Link to="/tools">← All tools</Link>
           </div>
         </section>
+        {tool.video && (
+          <section className="page-pad tool-video" aria-labelledby="tool-video-title">
+            <p className="mono-l muted caps">(In Figma)</p>
+            <h2 id="tool-video-title" className="h2">Figma에서 쓰는 모습</h2>
+            <div className="case-stage tool-video__stage">
+              <PointVideo src={tool.video.src} poster={tool.video.poster} label={tool.video.label} width={tool.video.width} height={tool.video.height} />
+            </div>
+          </section>
+        )}
         {tool.demo && tool.hero && (
           <div className="page-pad">
             <div className="case-visual tool-hero">

@@ -20,6 +20,8 @@ export type Tool = {
   overview?: string
   /** 상단에 그림 대신 들어가는 데모 */
   demo?: 'brand'
+  /** 실제 사용 과정을 녹화한 영상 (소리 없음, 반복) */
+  video?: { src: string; poster: string; label: string; width: number; height: number }
   points?: { title: string; body: string; image: { src: string; alt: string } }[]
 }
 
@@ -52,6 +54,13 @@ export const TOOLS: Tool[] = [
     description:
       '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
     demo: 'brand',
+    video: {
+      src: '/media/tool-gen-demo.mp4',
+      poster: '/media/tool-gen-demo-poster.jpg',
+      label: 'Figma에서 CoUI Brand Color Generator를 쓰는 화면. 파랑 팔레트에서 브랜드 색을 보라로 바꾸고, 대비, 시맨틱, 내보내기 탭을 본 뒤 업종 추천 후보를 비교 탭에서 나란히 본다',
+      width: 1424,
+      height: 1248,
+    },
     hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
     overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
     points: [
