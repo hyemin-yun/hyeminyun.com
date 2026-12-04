@@ -218,6 +218,11 @@ export function CasePage() {
   if (!item) return <NotFoundPage />
 
   const index = WORK.indexOf(item)
+  // 케이스마다 배치 조합이 달라지도록 순서를 밀어요 (같은 모양이 페이지마다 반복되지 않게)
+  const POINT_LAYOUTS = ['split', 'bento', 'wide', 'number', 'flip', 'center']
+  const ctxLayout = ['card', 'split', 'quote', 'card', 'quote', 'split', 'card'][index % 7]
+  const resLayout = index % 2 ? 'line' : 'tiles'
+  const retroLayout = index % 2 ? 'cols' : 'quote'
   const next = WORK[(index + 1) % WORK.length]
   // 결정 개수가 케이스마다 달라서 Decision 칸은 데이터 수만큼 만들어요
   const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
@@ -307,7 +312,7 @@ export function CasePage() {
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
               <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} />
             ) : name === 'Context' && item.context ? (
-              <div className="context context--band">
+              <div className={`context context--band context--${ctxLayout}`}>
                 <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
                 <p className="body-l context__body"><Hl text={item.context.body} /></p>
                 <dl className="context__cards">
@@ -347,7 +352,7 @@ export function CasePage() {
               <ol className="points">
                 {item.points.map((pt, pi) => {
                   // 강약을 주려고 세 가지 배치를 돌아가며 써요: 색 패널 · 넓은 그림 + 카드 · 좌우 반전
-                  const variant = ['band', 'wide', 'flip'][pi % 3]
+                  const variant = POINT_LAYOUTS[(pi + index) % POINT_LAYOUTS.length]
                   const cells = (
                     [
                       ['Problem', '문제', pt.problem],
@@ -356,7 +361,7 @@ export function CasePage() {
                     ] as const
                   ).filter(([, , v]) => v)
                   return (
-                    <li key={pt.title} className={`points__item points__item--${variant}`}>
+                    <li key={pt.title} className={`points__item points__item--${variant}`} data-n={String(pi + 1).padStart(2, '0')}>
                       <div className="points__head">
                         <p className="mono-l points__no">P{String(pi + 1).padStart(2, '0')}</p>
                         <h3 className="h1 points__title">{pt.title}</h3>
@@ -382,7 +387,7 @@ export function CasePage() {
                 })}
               </ol>
             ) : name === 'Retrospective' && item.retro ? (
-              <div className="retro">
+              <div className={`retro retro--${retroLayout}`}>
                 <p className="h2 retro__quote"><Hl text={item.retro.body} /></p>
                 {item.retro.next && (
                   <div className="retro__next">
@@ -399,7 +404,7 @@ export function CasePage() {
                 )}
               </div>
             ) : (name === 'Results' || name === 'Visual') && item.results ? (
-              <ul className="results">
+              <ul className={`results results--${resLayout}`}>
                 {item.results.map((r) => (
                   <li key={r.label} className="results__item">
                     <p className="results__value">{r.value}</p>
