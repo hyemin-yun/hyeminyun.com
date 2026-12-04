@@ -11,6 +11,12 @@ import { usePageTitle } from './usePageTitle'
 
 /* Home 말고 나머지 페이지들. 지금은 와이어프레임 수준이에요. */
 
+/** ==문구== 를 라임 형광펜으로 강조해요. 문장에서 가장 중요한 부분 하나만 칠해요 */
+function Hl({ text }: { text: string }) {
+  const parts = text.split(/==(.+?)==/)
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{p}</mark> : p))}</>
+}
+
 function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="page">
@@ -240,7 +246,7 @@ export function CasePage() {
           {item.note && <p className="case-hero__note body-s muted">{item.note}</p>}
         </header>
 
-        <div className="page-pad">
+        <div className="page-pad case-hero-media" data-mark={item.heroTitle}>
           {item.heroImage ? (
             <div className="case-visual case-stage">
               <div className="browser-mock">
@@ -263,7 +269,7 @@ export function CasePage() {
             (Overview)
           </p>
           <div className="overview__text">
-            <p className="body-l">{item.overviewLead}</p>
+            <p className="body-l"><Hl text={item.overviewLead} /></p>
             {item.overviewBody && <p className="body-m muted">{item.overviewBody}</p>}
           </div>
           <dl className="meta-table">
@@ -278,7 +284,12 @@ export function CasePage() {
 
         {/* Figma 케이스 페이지와 같은 섹션 순서. 내용은 아직 자리표시 */}
         {sections.map((name, i) => (
-          <section key={name} className="wire-section page-pad">
+          <section
+            key={name}
+            className={`wire-section page-pad wire-section--${name.toLowerCase().replace(/\s+/g, '-')}${
+              name.startsWith('Decision') && Number(name.slice(-2)) % 2 === 0 ? ' wire-section--panel' : ''
+            }`}
+          >
             <SectionHead
               title={name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
@@ -286,14 +297,14 @@ export function CasePage() {
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
               <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} />
             ) : name === 'Context' && item.context ? (
-              <div className="context">
-                <h3 className="h2 context__heading">{item.context.heading}</h3>
-                <p className="body-m context__body">{item.context.body}</p>
-                <dl className="meta-table context__constraints">
+              <div className="context context--band">
+                <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
+                <p className="body-l context__body"><Hl text={item.context.body} /></p>
+                <dl className="context__cards">
                   {item.context.constraints.map((c) => (
-                    <div key={c.id} className="meta-table__row">
-                      <dt className="mono-s muted">{c.id}</dt>
-                      <dd className="body-s">{c.text}</dd>
+                    <div key={c.id} className="context__card">
+                      <dt className="mono-s">{c.id}</dt>
+                      <dd className="body-m">{c.text}</dd>
                     </div>
                   ))}
                 </dl>
@@ -324,48 +335,56 @@ export function CasePage() {
               </dl>
             ) : name === 'Points' && item.points ? (
               <ol className="points">
-                {item.points.map((pt, pi) => (
-                  <li key={pt.title} className="points__item">
-                    <div className="points__text">
-                      <p className="mono-l muted">P{String(pi + 1).padStart(2, '0')}</p>
-                      <h3 className="h2">{pt.title}</h3>
-                      {pt.body && <p className="body-m">{pt.body}</p>}
-                      {(pt.problem || pt.decision || pt.why) && (
+                {item.points.map((pt, pi) => {
+                  // 강약을 주려고 세 가지 배치를 돌아가며 써요: 색 패널 · 넓은 그림 + 카드 · 좌우 반전
+                  const variant = ['band', 'wide', 'flip'][pi % 3]
+                  const cells = (
+                    [
+                      ['Problem', '문제', pt.problem],
+                      ['Decision', '결정', pt.decision],
+                      ['Why', '이유', pt.why],
+                    ] as const
+                  ).filter(([, , v]) => v)
+                  return (
+                    <li key={pt.title} className={`points__item points__item--${variant}`}>
+                      <div className="points__head">
+                        <p className="mono-l points__no">P{String(pi + 1).padStart(2, '0')}</p>
+                        <h3 className="h1 points__title">{pt.title}</h3>
+                        {pt.body && <p className="body-m">{pt.body}</p>}
+                      </div>
+                      <div className="points__media">
+                        <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
+                      </div>
+                      {cells.length > 0 && (
                         <dl className="points__cells">
-                          {(
-                            [
-                              ['Problem', '문제', pt.problem],
-                              ['Decision', '결정', pt.decision],
-                              ['Why', '이유', pt.why],
-                            ] as const
-                          ).map(([en, ko, v]) =>
-                            v ? (
-                              <div key={en} className="decision__cell">
-                                <dt className="mono-l">
-                                  {en} <span className="muted">{ko}</span>
-                                </dt>
-                                <dd className="body-m">{v}</dd>
-                              </div>
-                            ) : null,
-                          )}
+                          {cells.map(([en, ko, v]) => (
+                            <div key={en} className={`points__cell${en === 'Decision' ? ' is-key' : ''}`}>
+                              <dt className="mono-l">
+                                {en} <span className="points__ko">{ko}</span>
+                              </dt>
+                              <dd className="body-m">{v}</dd>
+                            </div>
+                          ))}
                         </dl>
                       )}
-                    </div>
-                    <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
-                  </li>
-                ))}
+                    </li>
+                  )
+                })}
               </ol>
             ) : name === 'Retrospective' && item.retro ? (
-              <div className="context">
-                <p className="body-l context__heading">{item.retro.body}</p>
+              <div className="retro">
+                <p className="h2 retro__quote"><Hl text={item.retro.body} /></p>
                 {item.retro.next && (
                   <div className="retro__next">
                     <p className="mono-l muted">출시 뒤 확인하고 싶은 것</p>
-                    <ul className="retro__list body-m">
-                      {item.retro.next.map((n) => (
-                        <li key={n}>{n}</li>
+                    <ol className="retro__cards">
+                      {item.retro.next.map((n, ni) => (
+                        <li key={n} className="retro__card">
+                          <span className="mono-l muted">{String(ni + 1).padStart(2, '0')}</span>
+                          <span className="body-m">{n}</span>
+                        </li>
                       ))}
-                    </ul>
+                    </ol>
                   </div>
                 )}
               </div>
@@ -373,7 +392,7 @@ export function CasePage() {
               <ul className="results">
                 {item.results.map((r) => (
                   <li key={r.label} className="results__item">
-                    <p className="h1">{r.value}</p>
+                    <p className="results__value">{r.value}</p>
                     <p className="body-m muted">{r.label}</p>
                   </li>
                 ))}
