@@ -193,7 +193,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
         {d.figure.cards?.length ? (
           <ul className="decision__images">
             {d.figure.images.map((img) => (
-              <li key={img.src} style={img.maxWidth ? { width: '100%', maxWidth: img.maxWidth, justifySelf: 'center' } : undefined}>
+              <li key={img.src}>
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
@@ -237,7 +237,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           // 같은 크기 프레임 3개를 나란히. 프레임마다 해당 기능 쪽으로 확대하고 나머지는 어둡게 처리한 이미지예요
           <ul className="decision__images">
             {d.figure.images.map((img) => (
-              <li key={img.src} style={img.maxWidth ? { width: '100%', maxWidth: img.maxWidth, justifySelf: 'center' } : undefined}>
+              <li key={img.src}>
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
