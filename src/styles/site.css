@@ -944,3 +944,9 @@
 /* 권한 표는 판 폭 전체로, 머리글은 한 줄로 */
 .decision--story > .role-table-wrap { align-self: stretch; grid-column: 1 / -1; margin-top: 0; }
 .role-table thead th { white-space: nowrap; }
+
+/* 애매한 줄바꿈 공통 규칙: 짧은 괄호 묶음과 숫자+단위는 끊지 않고, 마지막 줄에 짧은 꼬리 하나만 넘어가지 않게 */
+.nobr { white-space: nowrap; }
+.case-page p, .case-page li, .case-page dd, .case-page figcaption, .case-page caption { text-wrap: pretty; }
+/* 두세 줄짜리 짧은 글(제약 카드, 캡션, 결과 설명)은 줄 길이를 고르게 */
+.case-page .context__cards dd, .case-page .body-s, .case-page .results__item p, .case-page .meta-table dd { text-wrap: balance; }

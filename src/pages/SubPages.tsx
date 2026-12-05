@@ -33,7 +33,15 @@ function PointVideo({ src, srcHevc, poster, label, width = 1600, height = 1000 }
 /** ==문구== 를 라임 형광펜으로 강조해요. 문장에서 가장 중요한 부분 하나만 칠해요 */
 function Hl({ text }: { text: string }) {
   const parts = text.split(/==(.+?)==/)
-  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{p}</mark> : p))}</>
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{nb(p)}</mark> : <Fragment key={i}>{nb(p)}</Fragment>))}</>
+}
+
+/** 애매한 줄바꿈 막기: 짧은 괄호 묶음 "(2026년 10월 출시)"와 "40여 개" 같은 숫자+단위는 한 덩어리로 둔다 */
+const NOBR = /(\([^()]{1,26}\)|\d[\d.,]*여? (?:개|건|가지|명|곳|단계|모드))/
+function nb(text: string): ReactNode {
+  const parts = text.split(NOBR)
+  if (parts.length === 1) return text
+  return parts.map((p, i) => (i % 2 ? <span key={i} className="nobr">{p}</span> : p))
 }
 
 function PageShell({ children }: { children: ReactNode }) {
@@ -82,7 +90,7 @@ function RoleDemo({ demo }: { demo: NonNullable<WorkCase['demo']> }) {
   return (
     <div className="role-demo">
       <div className="role-demo__bar">
-        <p className="body-m muted">{demo.note}</p>
+        <p className="body-m muted">{nb(demo.note)}</p>
         <div className="role-demo__switch" role="group" aria-label={demo.label}>
           {demo.options.map((o, i) => (
             <button key={o.name} type="button" className="mono-l" aria-pressed={i === active} onClick={() => setActive(i)}>
@@ -160,16 +168,16 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           <div className="story__step story__step--before">
             <p className="mono-l story__eyebrow">돌아보기</p>
             <h3 className="h2 story__title">{d.issue}</h3>
-            <p className="body-m">{d.problem}</p>
+            <p className="body-m">{nb(d.problem)}</p>
           </div>
           <div className="story__step story__step--after">
             <p className="mono-l story__eyebrow">개선 방안</p>
             <h3 className="h2 story__title">{d.title}</h3>
-            <p className="body-m">{d.decision}</p>
+            <p className="body-m">{nb(d.decision)}</p>
             {d.why && (
               <p className="body-s story__why">
                 <span className="mono-l">이유</span>
-                {d.why}
+                {nb(d.why)}
               </p>
             )}
           </div>
@@ -195,7 +203,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
             {d.figure.images.map((img) => (
               <li key={img.src}>
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
-                {img.caption && <p className="body-s">{img.caption}</p>}
+                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
               </li>
             ))}
             {d.figure.cards.map((c) => (
@@ -223,13 +231,13 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
                   )}
                   {c.check && <p className="figure-card__note">{c.check}</p>}
                 </div>
-                <p className="body-s">{c.caption}</p>
+                <p className="body-s">{nb(c.caption)}</p>
               </li>
             ))}
             {d.figure.after?.map((img) => (
               <li key={img.src}>
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
-                {img.caption && <p className="body-s">{img.caption}</p>}
+                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
               </li>
             ))}
           </ul>
@@ -239,20 +247,20 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
             {d.figure.images.map((img) => (
               <li key={img.src}>
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
-                {img.caption && <p className="body-s">{img.caption}</p>}
+                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
               </li>
             ))}
           </ul>
         ) : (
           <Placeholder label="이미지 준비 중" className="decision__placeholder" />
         )}
-        <figcaption className="body-s muted">{d.figure.caption}</figcaption>
+        <figcaption className="body-s muted">{nb(d.figure.caption)}</figcaption>
       </figure>
       </Wrap>
       {d.table && (
         <div className="role-table-wrap">
           <table className="role-table">
-            <caption className="body-s muted">{d.table.caption}</caption>
+            <caption className="body-s muted">{nb(d.table.caption)}</caption>
             <thead>
               <tr>
                 <th scope="col" className="mono-l">기능</th>
@@ -264,7 +272,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
             <tbody>
               {d.table.rows.map((r) => (
                 <tr key={r.label}>
-                  <th scope="row" className="body-m">{r.label}</th>
+                  <th scope="row" className="body-m">{nb(r.label)}</th>
                   {r.values.map((v, vi) => (
                     <td key={vi} className={v === '●' ? 'is-on' : 'is-off'}>
                       <span aria-hidden="true">{v}</span>
@@ -323,7 +331,7 @@ export function CasePage() {
             <p className="pill-lg">{item.dates[0]}</p>
             <p className="mono-l">By Hyemin Yun</p>
           </div>
-          {item.note && <p className="case-hero__note body-s muted">{item.note}</p>}
+          {item.note && <p className="case-hero__note body-s muted">{nb(item.note)}</p>}
         </header>
 
         <div className="page-pad case-hero-media">
@@ -350,7 +358,7 @@ export function CasePage() {
           </p>
           <div className="overview__text">
             <p className="body-l"><Hl text={item.overviewLead} /></p>
-            {item.overviewBody && <p className="body-m muted">{item.overviewBody}</p>}
+            {item.overviewBody && <p className="body-m muted">{nb(item.overviewBody)}</p>}
             {item.site && (
               <a className="site-btn" href={item.site.href} target="_blank" rel="noreferrer">
                 {item.site.label} 사이트 보기 <span aria-hidden="true">↗</span>
@@ -389,15 +397,15 @@ export function CasePage() {
                 {item.context.pain && (
                   <div className="pain">
                     <p className="mono-l pain__label">Pain point</p>
-                    <p className="body-m pain__cause">{item.context.pain.cause}</p>
+                    <p className="body-m pain__cause">{nb(item.context.pain.cause)}</p>
                     <span className="pain__arrow" aria-label="그래서">→</span>
-                    <p className="body-m pain__effect">{item.context.pain.effect}</p>
+                    <p className="body-m pain__effect">{nb(item.context.pain.effect)}</p>
                   </div>
                 )}
                 {item.context.hypothesis && (
                   <div className="hypo">
                     <p className="mono-l hypo__label">Project goal · 목표</p>
-                    <p className="h3 hypo__text">{item.context.hypothesis}</p>
+                    <p className="h3 hypo__text">{nb(item.context.hypothesis)}</p>
                   </div>
                 )}
                 <p className="mono-l context__cards-label">Constraints · 이 일을 어렵게 만든 조건</p>
@@ -405,7 +413,7 @@ export function CasePage() {
                   {item.context.constraints.map((c) => (
                     <div key={c.id} className="context__card">
                       <dt className="mono-s">{c.id}</dt>
-                      <dd className="body-m">{c.text}</dd>
+                      <dd className="body-m">{nb(c.text)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -419,7 +427,7 @@ export function CasePage() {
                     ) : (
                       <img src={o.src} alt={o.alt} loading="lazy" width={1600} height={1000} />
                     )}
-                    <p className="body-m">{o.caption}</p>
+                    <p className="body-m">{nb(o.caption)}</p>
                   </li>
                 ))}
               </ul>
@@ -431,11 +439,11 @@ export function CasePage() {
               <dl className="validation">
                 <div className="decision__cell">
                   <dt className="mono-l">How it was checked <span className="muted">검증</span></dt>
-                  <dd className="body-m">{item.validation.checked}</dd>
+                  <dd className="body-m">{nb(item.validation.checked)}</dd>
                 </div>
                 <div className="decision__cell">
                   <dt className="mono-l">Limits <span className="muted">한계</span></dt>
-                  <dd className="body-m">{item.validation.limits}</dd>
+                  <dd className="body-m">{nb(item.validation.limits)}</dd>
                 </div>
               </dl>
             ) : name === 'Points' && item.points ? (
@@ -455,7 +463,7 @@ export function CasePage() {
                       <div className="points__head">
                         <p className="mono-l points__no">P{String(pi + 1).padStart(2, '0')}</p>
                         <h3 className="h1 points__title">{pt.title}</h3>
-                        {pt.body && <p className="body-m">{pt.body}</p>}
+                        {pt.body && <p className="body-m">{nb(pt.body)}</p>}
                       </div>
                       <div className="points__media">
                         {pt.image.video ? (
@@ -487,7 +495,7 @@ export function CasePage() {
                 {item.retro.points.map((pt) => (
                   <li key={pt.label} className="retro-points__item">
                     <p className="mono-l muted">{pt.label}</p>
-                    <p className="body-l">{pt.text}</p>
+                    <p className="body-l">{nb(pt.text)}</p>
                   </li>
                 ))}
               </ol>
@@ -514,7 +522,7 @@ export function CasePage() {
                 {item.results.map((r) => (
                   <li key={r.label} className="results__item">
                     <p className="results__value">{r.value}</p>
-                    <p className="body-m muted">{r.label}</p>
+                    <p className="body-m muted">{nb(r.label)}</p>
                   </li>
                 ))}
               </ul>
@@ -621,7 +629,7 @@ export function ToolPage() {
                   <div className="points__text">
                     <p className="mono-l muted">P{String(pi + 1).padStart(2, '0')}</p>
                     <h3 className="h2">{pt.title}</h3>
-                    <p className="body-m">{pt.body}</p>
+                    <p className="body-m">{nb(pt.body)}</p>
                   </div>
                   <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
                 </li>
