@@ -828,3 +828,5 @@
 @media (max-width: 900px) {
   .context--band:not(.context--split) .context__cards:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
 }
+.context__cards-label { grid-column: 1 / -1; margin: 0 0 -24px; color: #6b6b70; }
+.context--split .context__cards-label { margin-bottom: -32px; }

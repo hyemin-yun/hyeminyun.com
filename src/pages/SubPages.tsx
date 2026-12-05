@@ -391,6 +391,7 @@ export function CasePage() {
                     <p className="h3 hypo__text">{item.context.hypothesis}</p>
                   </div>
                 )}
+                <p className="mono-l context__cards-label">Constraints · 이 일을 어렵게 만든 조건</p>
                 <dl className="context__cards">
                   {item.context.constraints.map((c) => (
                     <div key={c.id} className="context__card">
