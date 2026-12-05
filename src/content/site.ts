@@ -31,7 +31,7 @@ export const TOOLS: Tool[] = [
     name: 'Store Screenshot Kit',
     type: 'Figma kit · Plugin',
     description:
-      '앱 화면만 넣으면 App Store, Google Play, Microsoft Store 규격 스크린샷을 만드는 키트. 브랜드 색 하나로 배경 끝 색을 계산하고, 상태바 없는 화면은 알아서 내려 맞춤',
+      '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 스토어 규격을 한 번에 만듭니다.',
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
     overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
     points: [
@@ -52,7 +52,7 @@ export const TOOLS: Tool[] = [
     name: 'Brand Color Generator',
     type: 'Figma plugin',
     description:
-      '브랜드 색 하나로 팔레트, 시맨틱 4모드, 대비 검사(23쌍 × 4모드)를 보여 주고 코드에 넣을 한 줄을 만드는 도구. 업종별 추천 색 13 × 5',
+      '업종을 고르면 브랜드 색 후보를 보여 주고, 그 색이 라이트, 다크, 고대비 모드에서도 읽히는지 바로 확인합니다.',
     demo: 'brand',
     video: {
       src: '/media/tool-gen-demo.mp4',
