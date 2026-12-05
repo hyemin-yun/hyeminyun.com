@@ -2,8 +2,8 @@
    값은 Figma "Wireframe v0.4 · 실제 화면" 토큰 기준 (좌우 여백 24px, 3열 456 / 464 / 나머지). */
 
 /* ── 글자 스타일 (Figma 텍스트 스타일 이름과 맞춤) ── */
-.h1 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
-.h2 { margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 500; }
+.h1 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 400; word-break: keep-all; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 400; }
 .display { margin: 0; text-wrap: balance; font-size: clamp(44px, 10.8vw, 156px); line-height: 0.88; letter-spacing: -0.035em; font-weight: 400; text-align: center; word-break: keep-all; }
 .display-sm { font-size: clamp(40px, 6vw, 96px); line-height: 1; letter-spacing: -0.035em; }
 .body-l { margin: 0; font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.015em; word-break: keep-all; }
@@ -990,3 +990,6 @@
 
 /* 긴 본문 문단만 한 단계 낮춘 색. 제목, 리드, 숫자는 --text 그대로. 0 특이도라 따로 색을 지정한 곳(캡션 등)은 그대로 둬요 */
 :where(p, dd, li):where(.body-m, .body-s) { color: var(--text-body); }
+
+/* 타이틀 Medium은 케이스 상세 페이지에만. 홈은 Regular */
+.case-page .h1, .case-page .h2 { font-weight: 500; }
