@@ -356,14 +356,14 @@ export const WORK: WorkCase[] = [
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
     org: 'Cocode',
     highlight: 'Free · Pro · Admin',
-    overviewLead: 'AI 에이전트가 ==혼자 바꾸지 않고 먼저 묻는== 데스크톱 IDE를 기획하고 디자인했습니다.',
+    overviewLead: '코드를 모르는 사업자도 AI 에이전트에게 앱 수정을 ==믿고 맡길 수 있도록== Cocode IDE를 기획하고 디자인했습니다.',
     overviewBody:
-      '코드로만 쓰던 사내 데스크톱 앱을, 코드를 모르는 사업자도 체험하고 결제하는 서비스로 바꾸는 기획과 디자인을 맡았습니다. 바뀔 파일을 보여 주고 허용을 받는 승인 카드와, 한도에 닿으면 이어받을 에이전트를 직접 고르게 하는 흐름을 만들었습니다. 권한별 화면 185개를 설계하고, 창 폭에 따라 패널이 접히는 작업 공간 규칙도 정했습니다.',
+      '에이전트가 파일을 쓰거나 명령을 실행하기 전에 승인 카드로 묻고, 한도에 닿으면 이어받을 에이전트와 넘길 내용을 사용자가 고르게 했습니다. Free, Pro, Admin 권한별 화면 185개와 막히는 순간을 위한 예외 상태 40여 개를 설계했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '기획 · 디자인' },
-      { label: 'What I did', value: '승인·이어받기 흐름 설계, 권한별 화면 설계, 예외 상태 설계, 창 크기별 작업 공간 규칙' },
+      { label: 'What I did', value: '서비스 기획, 승인과 이어받기 흐름, 권한별 화면 185개, 예외 상태 40여 개, 창 폭별 패널 규칙' },
     ],
   },
   {
