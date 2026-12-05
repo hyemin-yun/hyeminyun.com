@@ -257,9 +257,8 @@ export const WORK: WorkCase[] = [
       body: '처음에는 코드로만 만든 사내 데스크톱 앱이었습니다. 체험해 보고 결제하는 SaaS로 방향을 정하면서, 코드를 모르는 사업자도 외부 에이전트에게 앱 수정을 맡기게 됐습니다. 에이전트가 무엇을 바꾸는지 보이지 않으면 믿고 맡기기 어렵다고 보고, 바꾸기 전에 보여 주고 묻는 것을 기준으로 삼았습니다.',
       constraints: [
         { id: 'C01', text: '기존 기능은 유지' },
-        { id: 'C02', text: '다크 기본, 개발 도구 톤' },
-        { id: 'C03', text: '외부 에이전트 4종과 모델 공급자 연결' },
-        { id: 'C04', text: '가격이 정해지기 전에 결제 흐름 설계' },
+        { id: 'C02', text: '외부 에이전트 4종과 모델 공급자 연결' },
+        { id: 'C03', text: '가격이 정해지기 전에 결제 흐름 설계' },
       ],
     },
     results: [
@@ -343,8 +342,8 @@ export const WORK: WorkCase[] = [
       ],
     },
     validation: {
-      checked: '요구사항 R1~R7을 화면 지도와 대조했습니다. Draft v2 점검에서 빠진 화면, 상태, 흐름을 찾아 채웠습니다.',
-      limits: '지금 배포된 앱(0.1.x)과 v2 시안의 차이가 큽니다. 가격 같은 질문이 아직 열려 있습니다.',
+      checked: '요구사항 7개를 화면 지도와 하나씩 대조했습니다. 두 번째 시안을 점검하며 빠진 화면, 상태, 흐름을 찾아 채웠습니다.',
+      limits: '지금 배포된 초기 버전과 두 번째 시안의 차이가 큽니다. 가격 같은 질문은 아직 정해지지 않았습니다.',
     },
     kind: 'main',
     number: '02',
@@ -352,14 +351,14 @@ export const WORK: WorkCase[] = [
     heroTitle: 'Cocode IDE',
     heroLabel: 'Product · Permissions · Agent UX',
     heroPill: '코드를 몰라도 AI에게 맡길 수 있게',
-    dates: ['2026', 'Now'],
+    dates: ['2026'],
     tags: ['Product', 'Permissions', 'Agent UX'],
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
     org: 'Cocode',
     highlight: 'Free · Pro · Admin',
     overviewLead: 'AI 에이전트가 ==혼자 바꾸지 않고 먼저 묻는== 데스크톱 IDE를 기획하고 디자인했습니다.',
     overviewBody:
-      '바뀔 파일을 보여 주고 허용을 받는 승인 카드와, 한도에 닿으면 이어받을 에이전트를 직접 고르게 하는 흐름을 만들었습니다.',
+      '코드로만 쓰던 사내 데스크톱 앱을, 코드를 모르는 사업자도 체험하고 결제하는 서비스로 바꾸는 기획과 디자인을 맡았습니다. 바뀔 파일을 보여 주고 허용을 받는 승인 카드와, 한도에 닿으면 이어받을 에이전트를 직접 고르게 하는 흐름을 만들었습니다. 권한별 화면 185개를 설계하고, 창 폭에 따라 패널이 접히는 작업 공간 규칙도 정했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },

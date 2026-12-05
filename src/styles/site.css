@@ -931,3 +931,6 @@
   .decision--side > .story__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "fig"; }
   .decision--side .story__row > .story__col { position: static; }
 }
+
+/* split 제약 카드가 3개면 2+1로 비지 않게 한 줄에 세 칸 */
+@media (min-width: 901px) { .context--split .context__cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
