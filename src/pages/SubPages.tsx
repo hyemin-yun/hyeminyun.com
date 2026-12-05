@@ -152,6 +152,13 @@ function Wrap({ when, className, children }: { when: boolean; className: string;
 
 /** 결정마다 배치를 바꿔 같은 틀이 반복되지 않게 (흐름은 항상 돌아보기 → 개선 방안) */
 const DECISION_LAYOUTS = ['split', 'around', 'side', 'contrast'] as const
+// 케이스마다 결정 배치 순서, 회색 판 위치, 회고와 검증 배치를 다르게 잡아요.
+// 이어 읽어도 같은 순서가 반복되지 않게, 시작 배치와 이웃한 배치 쌍이 케이스끼리 겹치지 않아요
+const CASE_LAYOUTS: Record<string, { decisions: (typeof DECISION_LAYOUTS)[number][]; panels: number[]; retro: 'rows' | 'cols' | 'lead'; validation: 'cols' | 'rows' }> = {
+  coui: { decisions: ['split', 'side', 'contrast', 'around'], panels: [2, 4], retro: 'rows', validation: 'cols' },
+  'cocode-ide': { decisions: ['side', 'split', 'contrast'], panels: [1, 3], retro: 'cols', validation: 'rows' },
+  bottari: { decisions: ['around', 'contrast', 'side', 'split'], panels: [3], retro: 'lead', validation: 'cols' },
+}
 
 function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number] }) {
   const cells = [
@@ -302,6 +309,7 @@ export function CasePage() {
   const ctxLayout = ['card', 'split', 'quote', 'card', 'quote', 'split', 'card'][index % 7]
   const resLayout = index % 2 ? 'line' : 'tiles'
   const retroLayout = index % 2 ? 'cols' : 'quote'
+  const caseLayout = CASE_LAYOUTS[item.slug]
   const next = WORK[(index + 1) % WORK.length]
   // 결정 개수가 케이스마다 달라서 Decision 칸은 데이터 수만큼 만들어요
   const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
@@ -381,7 +389,7 @@ export function CasePage() {
           <section
             key={name}
             className={`wire-section page-pad wire-section--${name.toLowerCase().replace(/\s+/g, '-')}${
-              name.startsWith('Decision') && Number(name.slice(-2)) % 2 === 0 ? ' wire-section--panel' : ''
+              name.startsWith('Decision') && (caseLayout ? caseLayout.panels.includes(Number(name.slice(-2))) : Number(name.slice(-2)) % 2 === 0) ? ' wire-section--panel' : ''
             }`}
           >
             <SectionHead
@@ -389,7 +397,7 @@ export function CasePage() {
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
-              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} />
+              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={caseLayout?.decisions[Number(name.slice(-2)) - 1] ?? DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} />
             ) : name === 'Context' && item.context ? (
               <div className={`context context--band context--${ctxLayout}`}>
                 <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
@@ -436,7 +444,7 @@ export function CasePage() {
             ) : name === 'Interactive demo' && item.radiusDemo ? (
               <RadiusDemo note={item.radiusDemo.note} />
             ) : name === 'Validation' && item.validation ? (
-              <dl className="validation">
+              <dl className={`validation validation--${caseLayout?.validation ?? 'cols'}`}>
                 <div className="decision__cell">
                   <dt className="mono-l">How it was checked <span className="muted">검증</span></dt>
                   <dd className="body-m">{nb(item.validation.checked)}</dd>
@@ -491,7 +499,7 @@ export function CasePage() {
               </ol>
             ) : name === 'Retrospective' && item.retro ? (
               item.retro.points ? (
-              <ol className="retro-points">
+              <ol className={`retro-points retro-points--${caseLayout?.retro ?? 'cols'}`}>
                 {item.retro.points.map((pt) => (
                   <li key={pt.label} className="retro-points__item">
                     <p className="mono-l muted">{pt.label}</p>
