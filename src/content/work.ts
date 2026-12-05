@@ -262,7 +262,7 @@ export const WORK: WorkCase[] = [
       ],
     },
     results: [
-      { value: '185', label: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계 (2026.10.21 출시)' },
+      { value: '185', label: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계 (2026년 10월 출시)' },
     ],
     decisions: [
       {
@@ -351,7 +351,7 @@ export const WORK: WorkCase[] = [
     },
     validation: {
       checked: '화면마다 Free, Pro, Admin 중 어디에서 보이는지 표시한 화면 × 권한 지도를 만들고, 권한마다 빠진 화면이 없는지 확인했습니다.',
-      limits: '2026.10.21에 출시했지만, 실제 사용자가 승인 카드와 이어받기를 어떻게 쓰는지는 아직 확인하지 못했습니다.',
+      limits: '출시 후 실제 사용자가 승인 카드와 이어받기를 어떻게 쓰는지는 아직 확인하지 못했습니다.',
     },
     kind: 'main',
     number: '02',
