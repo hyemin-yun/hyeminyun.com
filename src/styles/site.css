@@ -915,3 +915,9 @@
 .decision--contrast .story__step--after { padding: clamp(32px, 4vw, 56px) 0 clamp(28px, 3.5vw, 48px); }
 .decision--contrast .story__step--after > .story__title { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; letter-spacing: -0.025em; }
 .outputs video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.08); }
+
+/* 회고 세 칸 (배운 점 / 아쉬운 점 / 다음에) */
+.retro-points { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.retro-points__item { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); word-break: keep-all; }
+.retro-points__item .body-l { margin: 0; line-height: 1.6; }
+@media (max-width: 900px) { .retro-points { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

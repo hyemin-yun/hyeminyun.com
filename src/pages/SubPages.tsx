@@ -480,8 +480,18 @@ export function CasePage() {
                 })}
               </ol>
             ) : name === 'Retrospective' && item.retro ? (
+              item.retro.points ? (
+              <ol className="retro-points">
+                {item.retro.points.map((pt) => (
+                  <li key={pt.label} className="retro-points__item">
+                    <p className="mono-l muted">{pt.label}</p>
+                    <p className="body-l">{pt.text}</p>
+                  </li>
+                ))}
+              </ol>
+              ) : (
               <div className={`retro retro--${retroLayout}`}>
-                <p className="h2 retro__quote"><Hl text={item.retro.body} /></p>
+                {item.retro.body && <p className="h2 retro__quote"><Hl text={item.retro.body} /></p>}
                 {item.retro.next && (
                   <div className="retro__next">
                     <p className="mono-l muted">출시 뒤 확인하고 싶은 것</p>
@@ -496,6 +506,7 @@ export function CasePage() {
                   </div>
                 )}
               </div>
+              )
             ) : (name === 'Results' || name === 'Visual') && item.results ? (
               <ul className={`results results--${resLayout}`}>
                 {item.results.map((r) => (

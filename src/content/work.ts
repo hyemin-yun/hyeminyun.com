@@ -82,7 +82,7 @@ export type WorkCase = {
     image: { src: string; alt: string; video?: string; videoHevc?: string }
   }[]
   /** Retrospective 섹션: 돌아보며 + 출시 뒤 확인하고 싶은 것 */
-  retro?: { body: string; next?: string[] }
+  retro?: { body?: string; next?: string[]; points?: { label: string; text: string }[] }
   /** 상단에 영상 대신 쓰는 이미지 (브라우저 목업 안) */
   heroImage?: { src: string; alt: string; url?: string }
   /** Validation & limits 섹션 */
@@ -203,6 +203,13 @@ export const WORK: WorkCase[] = [
     validation: {
       checked: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 자동 대비 검사로 새 대비 위반 0건을 확인했습니다. 리디자인 GitHub 이슈는 디자이너가 캔버스에서 결과를 확인한 뒤에만 닫았습니다.',
       limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
+    },
+    retro: {
+      points: [
+        { label: '배운 점', text: '디자인과 코드 사이에서 일하며 무엇보다 기준이 정확하고 명확해야 한다는 걸 배웠습니다. 코어를 단단하게 만들고 거기서 뻗어 나가야 코드도 디자인도 흔들리지 않았습니다. 반영의 뜻을 다섯 조건으로 정하고 코드를 정본으로 둔 것도 그래서였습니다.' },
+        { label: '아쉬운 점', text: 'CoUI는 코코드의 여러 서비스가 함께 쓰는 시스템인데, 하다 보니 한 서비스에는 맞고 다른 서비스에는 맞지 않는 컴포넌트가 생겼습니다. 다시 한다면 여러 서비스에서 쓰일 상황을 처음부터 더 넓게 보고 범용성을 챙기겠습니다.' },
+        { label: '다음에 하고 싶은 일', text: '혼자 맡다 보니 놓친 부분이 있었습니다. 다음에는 팀과 서로 빈 곳을 채워 주며 더 체계적으로 일해 보고 싶습니다.' },
+      ],
     },
     results: [
       { value: '0', label: 'Light, Dark, 고대비 Light, 고대비 Dark 4모드에서 새로 생긴, 접근성 기준에 못 미치는 색 대비' },
