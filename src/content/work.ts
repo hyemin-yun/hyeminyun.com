@@ -455,6 +455,12 @@ export const WORK: WorkCase[] = [
         },
       },
     ],
+    outputs: [
+      { src: '/media/bottari-out-app.jpg', alt: 'Bottari FX 앱 화면 세 장. 내 환전과 주변 환전 상대가 보이는 홈, 줄 돈과 받을 돈을 입력하는 환전 등록, 인터넷 연결이 끊겼을 때 안내가 뜬 홈 (샘플 데이터)', caption: '앱: 홈, 환전 등록, 연결이 끊겼을 때의 안내까지 설계했어요' },
+      { src: '/media/bottari-out-dash.jpg', alt: '운영 콘솔 대시보드. 오늘 등록된 환전, 진행 중인 대화, 완료된 거래, 처리 대기 신고 카드와 최근 7일 환전 등록 막대그래프, 통화별 등록 비율 (샘플 데이터)', caption: '운영 콘솔 대시보드: 오늘 처리할 일을 한눈에 보여 줘요' },
+      { src: '/media/bottari-out-post.jpg', alt: '운영 콘솔 환전글 관리. 한도 초과 의심 글 안내 띠와 환전글 목록, 오른쪽에 선택한 글의 상세 패널 (샘플 데이터)', caption: '환전글 관리: 한도 초과 의심 글을 목록 위에 먼저 띄워요' },
+      { src: '/media/bottari-out-brand.jpg', alt: 'Bottari FX 브랜드 가이드의 시각 보정 페이지. tt 합자, o와 t 간격, FX 크기와 기울기, 세로형 중심 맞춤을 보정 전 v1.1과 현재 v1.3으로 비교', caption: '브랜드 가이드: 로고의 tt 합자, 간격, FX 기울기를 눈에 맞게 보정했어요' },
+    ],
     kind: 'main',
     number: '03',
     title: 'Bottari FX',
