@@ -825,3 +825,6 @@
   .pain { grid-template-columns: minmax(0, 1fr); }
   .context--band:not(.context--split) .context__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 900px) {
+  .context--band:not(.context--split) .context__cards:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
+}
