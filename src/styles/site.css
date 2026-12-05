@@ -993,3 +993,9 @@
 
 /* 타이틀 Medium은 케이스 상세 페이지에만. 홈은 Regular */
 .case-page .h1, .case-page .h2 { font-weight: 500; }
+
+/* Tools 상세: 결과 한 문단 (숫자 대신 문장) */
+.tool-result { max-width: 32ch; text-wrap: pretty; word-break: keep-all; }
+.retro-points__item:only-child { grid-column: 1 / -1; max-width: 60ch; }
+/* Tools 결정 그림은 메인 케이스보다 한 단계 작게 (화면이 너무 크게 보이지 않도록) */
+@media (min-width: 901px) { .tool-page .decision__images > li:only-child { width: 80%; justify-self: center; } }

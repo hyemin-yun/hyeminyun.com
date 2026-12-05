@@ -14,6 +14,7 @@ const SECTION_LABELS: Record<string, string> = {
   Context: 'Problem · 문제 정의',
   Points: 'Solutions · 개선 방안',
   Results: 'Results · 결과',
+  Result: 'Result · 결과',
   Retrospective: 'Retrospective · 회고',
 }
 
@@ -153,6 +154,38 @@ function Wrap({ when, className, children }: { when: boolean; className: string;
 /** 결정마다 배치를 바꿔 같은 틀이 반복되지 않게 (흐름은 항상 돌아보기 → 개선 방안) */
 const DECISION_LAYOUTS = ['split', 'around', 'side', 'contrast'] as const
 
+function ContextBlock({ ctx, layout }: { ctx: NonNullable<WorkCase['context']>; layout: string }) {
+  return (
+      <div className={`context context--band context--${layout}`}>
+        <h3 className="h1 context__heading"><Hl text={ctx.heading} /></h3>
+        <p className="body-l context__body"><Hl text={ctx.body} /></p>
+        {ctx.pain && (
+          <div className="pain">
+            <p className="mono-l pain__label">Pain point</p>
+            <p className="body-m pain__cause">{nb(ctx.pain.cause)}</p>
+            <span className="pain__arrow" aria-label="그래서">→</span>
+            <p className="body-m pain__effect">{nb(ctx.pain.effect)}</p>
+          </div>
+        )}
+        {ctx.hypothesis && (
+          <div className="hypo">
+            <p className="mono-l hypo__label">Project goal · 목표</p>
+            <p className="h3 hypo__text">{nb(ctx.hypothesis)}</p>
+          </div>
+        )}
+        <p className="mono-l context__cards-label">Constraints · 이 일을 어렵게 만든 조건</p>
+        <dl className="context__cards">
+          {ctx.constraints.map((c) => (
+            <div key={c.id} className="context__card">
+              <dt className="mono-s">{c.id}</dt>
+              <dd className="body-m">{nb(c.text)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+  )
+}
+
 function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number] }) {
   const cells = [
     ['Problem', '문제', d.problem],
@@ -254,7 +287,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
         ) : (
           <Placeholder label="이미지 준비 중" className="decision__placeholder" />
         )}
-        <figcaption className="body-s muted">{nb(d.figure.caption)}</figcaption>
+        {d.figure.caption && <figcaption className="body-s muted">{nb(d.figure.caption)}</figcaption>}
       </figure>
       </Wrap>
       {d.table && (
@@ -391,33 +424,7 @@ export function CasePage() {
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
               <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} />
             ) : name === 'Context' && item.context ? (
-              <div className={`context context--band context--${ctxLayout}`}>
-                <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
-                <p className="body-l context__body"><Hl text={item.context.body} /></p>
-                {item.context.pain && (
-                  <div className="pain">
-                    <p className="mono-l pain__label">Pain point</p>
-                    <p className="body-m pain__cause">{nb(item.context.pain.cause)}</p>
-                    <span className="pain__arrow" aria-label="그래서">→</span>
-                    <p className="body-m pain__effect">{nb(item.context.pain.effect)}</p>
-                  </div>
-                )}
-                {item.context.hypothesis && (
-                  <div className="hypo">
-                    <p className="mono-l hypo__label">Project goal · 목표</p>
-                    <p className="h3 hypo__text">{nb(item.context.hypothesis)}</p>
-                  </div>
-                )}
-                <p className="mono-l context__cards-label">Constraints · 이 일을 어렵게 만든 조건</p>
-                <dl className="context__cards">
-                  {item.context.constraints.map((c) => (
-                    <div key={c.id} className="context__card">
-                      <dt className="mono-s">{c.id}</dt>
-                      <dd className="body-m">{nb(c.text)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              <ContextBlock ctx={item.context} layout={ctxLayout} />
             ) : name === 'Outputs' && item.outputs ? (
               <ul className="outputs">
                 {item.outputs.map((o) => (
@@ -589,9 +596,17 @@ export function ToolPage() {
   const tool = TOOLS.find((t) => t.slug === slug)
   usePageTitle(tool?.name ?? 'Not found')
   if (!tool) return <NotFoundPage />
+  const toolIndex = TOOLS.indexOf(tool)
+  // 메인 케이스와 같은 흐름. 번호는 실제로 보이는 섹션 순서대로
+  const flow = [
+    tool.context && 'Context',
+    ...(tool.decisions ?? []).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`),
+    tool.result && 'Result',
+    tool.retro && 'Retrospective',
+  ].filter(Boolean) as string[]
   return (
     <PageShell>
-      <article>
+      <article className="case-page tool-page">
         <header className="case-hero page-pad">
           <h1 className="display">{tool.name}</h1>
           <div className="case-hero__strip">
@@ -639,6 +654,33 @@ export function ToolPage() {
             </div>
           </div>
         )}
+        {flow.map((name, i) => {
+          const di = name.startsWith('Decision') ? Number(name.slice(-2)) - 1 : -1
+          return (
+            <section
+              key={name}
+              className={`wire-section page-pad wire-section--${name.toLowerCase().replace(/\s+/g, '-')}${di >= 0 && di % 2 === 1 ? ' wire-section--panel' : ''}`}
+            >
+              <SectionHead title={SECTION_LABELS[name] ?? name} aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>} />
+              {name === 'Context' && tool.context ? (
+                <ContextBlock ctx={tool.context} layout={['card', 'quote'][toolIndex % 2]} />
+              ) : di >= 0 && tool.decisions ? (
+                <DecisionBlock d={tool.decisions[di]} layout={DECISION_LAYOUTS[(toolIndex + 1 + di) % DECISION_LAYOUTS.length]} />
+              ) : name === 'Result' && tool.result ? (
+                <p className="h2 tool-result">{nb(tool.result)}</p>
+              ) : name === 'Retrospective' && tool.retro ? (
+                <ol className="retro-points">
+                  {tool.retro.map((pt) => (
+                    <li key={pt.label} className="retro-points__item">
+                      <p className="mono-l muted">{pt.label}</p>
+                      <p className="body-l">{nb(pt.text)}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </section>
+          )
+        })}
         {tool.points && (
           <section className="wire-section page-pad">
             <SectionHead title="Points" aside={<p className="mono-l muted">(0{tool.points.length})</p>} />

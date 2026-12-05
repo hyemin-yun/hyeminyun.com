@@ -1,6 +1,8 @@
 // 사이트 공통 데이터: 메뉴, 도구, 일하는 방식, 소개, 연락처.
 // 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 옮겼어요.
 
+import type { WorkCase } from './work'
+
 export const NAV = [
   { label: 'Work', to: '/work' },
   { label: 'About', to: '/about' },
@@ -25,6 +27,11 @@ export type Tool = {
   /** 실제 사용 과정을 녹화한 영상 (소리 없음, 반복) */
   video?: { src: string; poster: string; label: string; width: number; height: number }
   points?: { title: string; body: string; image: { src: string; alt: string } }[]
+  /** 메인 케이스와 같은 흐름: 문제 정의 → 결정 → 결과 → 배운 점 */
+  context?: WorkCase['context']
+  decisions?: WorkCase['decisions']
+  result?: string
+  retro?: { label: string; text: string }[]
 }
 
 export const TOOLS: Tool[] = [
@@ -36,17 +43,47 @@ export const TOOLS: Tool[] = [
       '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 스토어 규격을 한 번에 만듭니다.',
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
     overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
-    points: [
+    context: {
+      heading: '앱을 낼 때마다 ==스토어 스크린샷을 처음부터== 다시 만들었다',
+      body: '회사에서 출시하는 앱이 많았는데, 앱마다 스토어 규격을 다시 찾고 화면을 넣고 카피를 쓰는 일이 반복됐습니다. 반복을 줄이고 모든 앱이 같은 규격을 지키도록 키트를 만들었습니다.',
+      pain: { cause: '출시하는 앱마다 같은 작업을 반복', effect: '규격을 다시 찾고, 화면을 넣고, 카피를 새로 씀' },
+      hypothesis: '앱 화면과 브랜드 색만 있으면, 디자이너가 아니어도 같은 규격의 스토어 이미지를 만들 수 있게 한다.',
+      constraints: [
+        { id: 'C01', text: 'App\u00a0Store, Google\u00a0Play, Microsoft\u00a0Store의 규격이 기기마다 다름' },
+        { id: 'C02', text: '앱마다 브랜드 색이 다름' },
+        { id: 'C03', text: '상태바가 있는 화면과 없는 화면이 섞여 있음' },
+        { id: 'C04', text: '사내 개발자도 직접 써야 함' },
+      ],
+    },
+    decisions: [
       {
-        title: '스토어 규격을 한 키트에',
-        body: 'iPhone 6.9", iPad 13", iPhone Duo, 크리에이티브 자산, Google Play 휴대전화와 그래픽 이미지, Microsoft Store 데스크톱과 로고까지 규격별 템플릿을 두었습니다. 규격은 2026년 10월 21일에 확인했습니다.',
-        image: { src: '/media/tool-kit-template.jpg', alt: 'Google Play 템플릿. 브랜드 배경 Hero 한 장, 밝은 배경 Feature 두 장, 그래픽 이미지 한 장' },
+        issue: '규격은 스토어와 기기마다 다른데, 매번 새로 찾았다',
+        title: '규격은 한 키트에, 모양은 두 가지로 줄였다',
+        problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
+        decision: 'iPhone, iPad, Google Play, Microsoft Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄습니다.',
+        why: '규격은 2026년 10월 21일 기준으로 한 번에 확인해 두고, 구조를 고정하면 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: 'Google Play 템플릿. 브랜드 배경 Hero 한 장, 밝은 배경 Feature 두 장, 그래픽 이미지 한 장' }] },
       },
       {
-        title: '브랜드 색 하나로 배경까지',
-        body: '템플릿은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지이고, 제목 두 줄과 설명 한 줄을 가운데 맞춥니다. 그라디언트 끝 색은 브랜드 색에서 자동으로 계산합니다.',
-        image: { src: '/media/tool-kit-ipad.jpg', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' },
+        issue: '앱마다 색과 화면 상태가 달라, 손으로 맞춰야 했다',
+        title: '브랜드 색 하나와 화면만 넣으면 나머지는 키트가 맞춘다',
+        problem: '앱마다 브랜드 색이 다르고, 상태바가 없는 화면은 프레임 안에서 위치가 어긋났습니다.',
+        decision: '그라디언트 끝 색은 브랜드 색에서 자동으로 계산하고, 상태바가 없는 화면은 알아서 내려 맞추게 했습니다.',
+        why: '색을 고르거나 위치를 조정하는 판단을 키트가 대신해야, 디자이너가 아닌 개발자도 같은 결과를 얻을 수 있기 때문입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-kit-ipad.jpg', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' }] },
       },
+      {
+        issue: '카피를 쓰는 일도 매번 반복됐다',
+        title: '빠진 정보는 먼저 묻고, 결과는 Figma로 만든다',
+        problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했습니다.',
+        decision: 'Claude Code 스킬을 함께 만들어, 앱 이름이나 장별 문구처럼 빠진 정보는 먼저 묻고 결과를 Figma 페이지로 만들게 했습니다.',
+        why: '무엇을 채워야 하는지 몰라도 질문에 답하다 보면 스크린샷이 완성되도록, 처음 쓰는 사람의 부담을 줄이기 위해서입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-kit-cover.jpg', alt: '키트의 iPhone, iPad 템플릿 위에 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' }] },
+      },
+    ],
+    result: '보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 이 키트로 만들었고, 사내 개발자도 직접 썼습니다.',
+    retro: [
+      { label: '배운 점', text: '반복을 줄이는 도구는 기능을 늘리는 것보다, 처음 쓰는 사람이 무엇을 넣어야 하는지 알게 만드는 것이 먼저라는 것을 배웠습니다.' },
     ],
   },
   {
@@ -66,22 +103,50 @@ export const TOOLS: Tool[] = [
     thumb: '/media/tool-gen-thumb.jpg',
     hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
     overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
-    points: [
+    context: {
+      heading: '개발자는 ==디자이너 없이 서비스를 시작할 수== 없었다',
+      body: '사내에서는 여러 업종의 서비스를 만들었는데, 브랜드 색을 정하려면 늘 디자이너가 필요했습니다. 디자이너도 색을 정한 뒤 CoUI 색 체계와 맞는지 매번 다시 확인해야 했습니다.',
+      pain: { cause: '브랜드 색을 정할 디자이너가 필요', effect: '개발자는 시작을 못 하고, 디자이너는 매번 체계를 확인' },
+      hypothesis: '메인 색 하나만 정하면 CoUI 체계에 맞는 팔레트가 완성되고, 코드까지 나오게 한다.',
+      constraints: [
+        { id: 'C01', text: '업종마다 어울리는 브랜드 색이 다름' },
+        { id: 'C02', text: '어떤 색이든 CoUI 색 체계를 그대로 따라야 함' },
+        { id: 'C03', text: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드 모두 대비 기준을 넘어야 함' },
+        { id: 'C04', text: '색의 정본은 코드' },
+      ],
+    },
+    decisions: [
       {
-        title: '업종에서 시작하는 색 후보',
-        body: '업종을 고르면 브랜드 색 후보를 보여 줍니다. 후보마다 흰 글자 대비, 쓰는 단계, 4모드 대비 통과 여부가 함께 보이고, 오류나 성공 색과 겹치면 자동으로 보정합니다.',
-        image: { src: '/media/tool-gen-industry.jpg', alt: '업종 추천 목록. 교육, 의료, 금융, 커머스, 식음료 등 13개 업종' },
+        issue: '색 하나를 정해도, 체계에 맞추는 일이 따로 남았다',
+        title: '메인 색 하나로 체계 전체를 만든다',
+        problem: '브랜드 색을 정한 뒤에도 단계별 팔레트와 시맨틱 색을 CoUI 체계에 맞게 다시 맞춰야 했습니다.',
+        decision: '브랜드 색 하나를 넣으면 10단계 팔레트와 시맨틱 73슬롯이 CoUI 규칙대로 채워집니다. 브랜드 색이 정보나 성공 색과 겹치면 색상각을 옮겨 자동으로 보정합니다.',
+        why: '쓰는 사람이 체계를 몰라도, 결과는 항상 CoUI와 같은 구조가 되게 하기 위해서입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-gen-palette.jpg', alt: '팔레트 탭. 브랜드 색으로 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' }] },
       },
       {
-        title: '두 색을 나란히 비교',
-        body: '후보를 비교에 담으면 같은 화면을 Light와 Dark로 나란히 보여 줍니다. 마음에 드는 후보로 캔버스에 제안 보드를 바로 만들 수 있습니다.',
-        image: { src: '/media/tool-gen-compare.jpg', alt: '비교 탭. 두 브랜드 색의 흰 글자 대비와 단계, 같은 예약 화면 미리보기가 나란히 있다' },
+        issue: '어떤 색에서 시작할지부터 디자이너의 판단이 필요했다',
+        title: '업종을 고르면 대비를 통과한 후보부터 보여 준다',
+        problem: '개발자에게는 어떤 색이 업종에 맞는지, 그 색이 화면에서 읽히는지 판단할 기준이 없었습니다.',
+        decision: '업종을 고르면 브랜드 색 후보를 보여 주고, 후보마다 흰 글자 대비와 쓰는 단계, 네 모드의 대비 통과 여부를 함께 보여 줍니다. 후보를 비교에 담으면 같은 화면을 Light와 Dark로 나란히 봅니다.',
+        why: '색을 다 정한 뒤에 검사하는 대신, 고르는 순간에 읽히는 색인지 알 수 있게 하기 위해서입니다.',
+        figure: { caption: '', images: [
+          { src: '/media/tool-gen-industry.jpg', alt: '업종 추천 목록. 교육, 의료, 금융, 커머스, 식음료 등 13개 업종' },
+          { src: '/media/tool-gen-compare.jpg', alt: '비교 탭. 두 브랜드 색의 흰 글자 대비와 단계, 같은 예약 화면 미리보기가 나란히 있다' },
+        ] },
       },
       {
-        title: '4모드 대비를 표로',
-        body: '전경과 배경 쌍마다 Light, Dark, 고대비 Light, 고대비 Dark의 대비 값을 보여 줍니다. 기준은 글자 4.5, 큰 글자와 UI 3.0, 고대비는 7.0과 4.5입니다.',
-        image: { src: '/media/tool-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 네 모드의 대비 값이 있는 표' },
+        issue: 'Figma에 색을 따로 두면, 코드와 어긋날 수 있었다',
+        title: '변수는 만들지 않고, 코드 한 줄을 만든다',
+        problem: '색의 정본은 코드인데, 플러그인이 Figma 변수를 따로 만들면 두 곳의 값이 어긋날 수 있습니다.',
+        decision: '플러그인은 Figma 변수를 만들지 않고, 코드에 넣을 한 줄만 만듭니다. 넣기 전에는 대비 탭에서 네 모드의 대비 값을 표로 확인합니다.',
+        why: '값이 한 곳에만 있어야, 개발자가 복사한 한 줄이 곧 디자인과 같은 색이 되기 때문입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 네 모드의 대비 값이 있는 표' }] },
       },
+    ],
+    result: '지금은 사내의 모든 프로젝트가 이 플러그인으로 브랜드 색을 정합니다. 개발자도 디자이너를 기다리지 않고, CoUI 체계에 맞는 색으로 서비스를 시작합니다.',
+    retro: [
+      { label: '배운 점', text: '좋은 도구는 체계를 설명하는 대신, 체계를 모르는 사람도 체계를 지키게 만든다는 것을 배웠습니다.' },
     ],
   },
 ]
