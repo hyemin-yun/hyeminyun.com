@@ -412,7 +412,11 @@ export function CasePage() {
               <ul className="outputs">
                 {item.outputs.map((o) => (
                   <li key={o.src}>
-                    <img src={o.src} alt={o.alt} loading="lazy" width={1600} height={1000} />
+                    {o.video ? (
+                      <PointVideo src={o.video} srcHevc={o.videoHevc} poster={o.src} label={o.alt} />
+                    ) : (
+                      <img src={o.src} alt={o.alt} loading="lazy" width={1600} height={1000} />
+                    )}
                     <p className="body-m">{o.caption}</p>
                   </li>
                 ))}

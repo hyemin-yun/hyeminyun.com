@@ -61,7 +61,7 @@ export type WorkCase = {
   }[]
   /** 케이스 상단에 자동 재생되는 화면 녹화 (mp4) */
   /** Outputs 섹션: 결과물 타일 (16:10 이미지 + 한 줄) */
-  outputs?: { src: string; alt: string; caption: string }[]
+  outputs?: { src: string; alt: string; caption: string; video?: string; videoHevc?: string }[]
   /** Interactive demo 섹션: 버튼으로 같은 화면을 바꿔 보기 */
   demo?: { label: string; note: string; options: { name: string; src: string; alt: string }[] }
   /** Interactive demo: 반경 규칙 슬라이더 */
@@ -196,7 +196,7 @@ export const WORK: WorkCase[] = [
     outputs: [
       { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
       { src: '/media/coui-out-foundations.jpg', alt: '색상, 타이포그래피, 모양 파운데이션 페이지를 겹쳐 놓은 모습', caption: '파운데이션: 색상, 타이포그래피, 모양 등 9개 페이지' },
-      { src: '/media/coui-out-components.jpg', alt: '컴포넌트 전체 보기의 Control 묶음. Button, Command, ThemeController, Filter, ToggleGroup 카드', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
+      { src: '/media/coui-components-poster.jpg', video: '/media/coui-components.mp4', videoHevc: '/media/coui-components-hevc.mp4', alt: 'CoUI 문서 사이트의 컴포넌트 전체 보기 페이지를 Control부터 Utilities까지 위에서 아래로 스크롤하는 화면', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
       { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리했어요' },
     ],
     radiusDemo: { note: 'Decision 03의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
