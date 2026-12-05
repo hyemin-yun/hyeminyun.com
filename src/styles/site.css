@@ -921,3 +921,13 @@
 .retro-points__item { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); word-break: keep-all; }
 .retro-points__item .body-l { margin: 0; line-height: 1.6; }
 @media (max-width: 900px) { .retro-points { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* side 배치: 글과 그림만 한 줄(sticky 범위)로 묶고, 표는 그 아래에 따로 둬서 sticky 글이 표 위로 내려오지 않게 */
+.decision--side { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px); }
+.decision--side > .story__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "text fig"; gap: clamp(28px, 3.5vw, 48px) clamp(24px, 4vw, 64px); align-items: start; }
+.decision--side .story__row > .story__col { grid-area: text; position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; }
+.decision--side .story__row > .decision__figure { grid-area: fig; margin: 0; position: static; }
+@media (max-width: 900px) {
+  .decision--side > .story__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "fig"; }
+  .decision--side .story__row > .story__col { position: static; }
+}

@@ -153,6 +153,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
   ].filter(([, , text]) => text)
   return (
     <div className={`decision${d.issue ? ` decision--story decision--${layout}` : ''}`}>
+      <Wrap when={!!d.issue && layout === 'side'} className="story__row">
       {d.issue ? (
         // 레퍼런스처럼 "돌아보기 → 개선 방안" 두 단계로 읽히게: 문제를 주장하는 제목, 그다음 해결 제목
         <Wrap when={layout === 'side'} className="story__col">
@@ -247,6 +248,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
         )}
         <figcaption className="body-s muted">{d.figure.caption}</figcaption>
       </figure>
+      </Wrap>
       {d.table && (
         <div className="role-table-wrap">
           <table className="role-table">
