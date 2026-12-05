@@ -840,3 +840,5 @@
 .figure-card--check ol li::after { content: '✓'; display: inline-grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; border: var(--hairline) solid var(--line); color: var(--brand); font-size: max(8px, 2.6cqw); line-height: 1; }
 .figure-card--check .figure-card__note { padding-top: 0; border-top: 0; display: flex; align-items: center; gap: 1.6cqw; font-size: max(10px, 3.3cqw); }
 .figure-card--check .figure-card__note::before { content: ''; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--muted); opacity: 0.6; }
+.story__why { align-items: baseline; }
+.story__why .mono-l { line-height: inherit; }
