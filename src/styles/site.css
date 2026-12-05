@@ -907,3 +907,10 @@
 .decision--side .decision__images li:first-child .figure-card > p { font-size: max(10px, 3cqw); }
 .decision--side .decision__images li:first-child .figure-card ol { gap: 1.2cqw; }
 .decision--side .decision__images li:first-child .figure-card ol li { padding: 1.5cqw 2.4cqw; font-size: max(11px, 3cqw); }
+
+/* contrast v2: 돌아보기는 작은 메모처럼 조용히, 개선 방안이 주인공 */
+.decision--contrast .story__step--before { padding: 0 0 0 16px; border-radius: 0; background: none; border-left: 2px solid var(--line); gap: 6px; max-width: 720px; }
+.decision--contrast .story__step--before .story__title { font-size: var(--fs-lead, 20px); line-height: 1.4; max-width: none; color: #55555a; }
+.decision--contrast .story__step--before > .body-m { font-size: var(--fs-body, 16px); color: #6b6b70; }
+.decision--contrast .story__step--after { padding: clamp(32px, 4vw, 56px) 0 clamp(28px, 3.5vw, 48px); }
+.decision--contrast .story__step--after > .story__title { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; letter-spacing: -0.025em; }
