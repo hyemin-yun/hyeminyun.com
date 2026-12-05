@@ -216,7 +216,7 @@ export const WORK: WorkCase[] = [
     title: 'CoUI Pipeline',
     heroTitle: 'CoUI',
     heroLabel: 'Design System · Design Engineering',
-    heroPill: '디자인 결정이 코드까지 가도록',
+    heroPill: '디자인과 코드를 잇는 파이프라인',
     dates: ['2026', 'Now'],
     tags: ['System', 'Tokens', 'Accessibility'],
     summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
