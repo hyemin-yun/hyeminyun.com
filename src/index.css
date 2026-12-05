@@ -8,6 +8,7 @@
 
   /* 와이어프레임 v0.4 토큰 (Home 아래 섹션, 서브 페이지) */
   --text: #0c0c0c;
+  --text-body: #2a2a2a; /* 긴 본문 문단용. 제목과 숫자는 --text 그대로 */
   --text-muted: #a3a39e;
   --line: #0c0c0c;
   --line-subtle: #e3e3df;
