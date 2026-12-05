@@ -934,3 +934,9 @@
 
 /* split 제약 카드가 3개면 2+1로 비지 않게 한 줄에 세 칸 */
 @media (min-width: 901px) { .context--split .context__cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 결과가 하나뿐이면 숫자 옆에 설명을 크게 붙여 빈 칸이 생기지 않게 */
+@media (min-width: 701px) {
+  .results:has(> .results__item:only-child) .results__item { flex-direction: row; align-items: flex-end; gap: clamp(24px, 4vw, 64px); }
+  .results:has(> .results__item:only-child) .results__item > :last-child { max-width: 520px; padding-bottom: 0.4em; font-size: var(--fs-lead); line-height: 1.45; }
+}

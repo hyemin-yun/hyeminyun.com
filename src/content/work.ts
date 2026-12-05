@@ -262,8 +262,7 @@ export const WORK: WorkCase[] = [
       ],
     },
     results: [
-      { value: '185', label: '권한별로 설계한 화면 (Free 24 · Pro 24 · Admin 137)' },
-      { value: '40+', label: '막히는 순간을 위한 예외 상태 화면' },
+      { value: '185', label: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계 (2026.10.21 출시)' },
     ],
     decisions: [
       {
