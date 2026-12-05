@@ -987,18 +987,3 @@
   .compare__pair > * { width: 80%; align-self: center; }
 }
 .compare__pair > .body-m { text-wrap: balance; }
-
-/* 회고 배치 변주: rows는 라벨 왼쪽 한 줄씩, lead는 배운 점을 크게 앞에 두고 나머지 두 칸 */
-.retro-points--rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.retro-points--rows .retro-points__item { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr); gap: clamp(16px, 3vw, 48px); padding: 24px 0; }
-.retro-points--rows .retro-points__item:last-child { border-bottom: 1px solid var(--line); }
-.retro-points--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.retro-points--lead .retro-points__item:first-child { grid-column: 1 / -1; }
-.retro-points--lead .retro-points__item:first-child .body-l { max-width: 36ch; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.4; letter-spacing: -0.02em; }
-/* 검증 배치 변주: rows는 검증과 한계를 위아래로, 라벨은 왼쪽 */
-.validation--rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.validation--rows > .decision__cell { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); gap: clamp(16px, 3vw, 48px); padding: 20px 0; border: 0; border-top: var(--hair); border-radius: 0; background: none; }
-@media (max-width: 900px) {
-  .retro-points--rows .retro-points__item, .validation--rows > .decision__cell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .retro-points--lead { grid-template-columns: minmax(0, 1fr); }
-}
