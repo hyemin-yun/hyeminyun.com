@@ -466,7 +466,7 @@ export const WORK: WorkCase[] = [
     title: 'Bottari FX',
     heroTitle: 'Bottari FX',
     heroLabel: 'Brand · Mobile · Console',
-    heroPill: '브랜드를 지키며 디자인 시스템으로',
+    heroPill: '브랜드부터 앱과 콘솔까지',
     dates: ['2026'],
     tags: ['Brand', 'Mobile', 'Console'],
     summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
