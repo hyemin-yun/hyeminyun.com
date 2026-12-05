@@ -138,6 +138,10 @@ function RadiusDemo({ note }: { note: string }) {
 }
 
 /* 결정 하나: 제목 → 문제 · 결정 · 이유 (비어 있는 칸은 생략) → 그림 */
+function Wrap({ when, className, children }: { when: boolean; className: string; children: ReactNode }) {
+  return when ? <div className={className}>{children}</div> : <>{children}</>
+}
+
 /** 결정마다 배치를 바꿔 같은 틀이 반복되지 않게 (흐름은 항상 돌아보기 → 개선 방안) */
 const DECISION_LAYOUTS = ['split', 'around', 'side', 'contrast'] as const
 
@@ -151,7 +155,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
     <div className={`decision${d.issue ? ` decision--story decision--${layout}` : ''}`}>
       {d.issue ? (
         // 레퍼런스처럼 "돌아보기 → 개선 방안" 두 단계로 읽히게: 문제를 주장하는 제목, 그다음 해결 제목
-        <>
+        <Wrap when={layout === 'side'} className="story__col">
           <div className="story__step story__step--before">
             <p className="mono-l story__eyebrow">돌아보기</p>
             <h3 className="h2 story__title">{d.issue}</h3>
@@ -168,7 +172,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
               </p>
             )}
           </div>
-        </>
+        </Wrap>
       ) : (
         <>
           <h3 className="h2 decision__title">{d.title}</h3>

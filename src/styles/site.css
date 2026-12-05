@@ -892,3 +892,18 @@
   .decision--split .story__step--before { padding-right: 0; padding-bottom: 24px; border-right: 0; border-bottom: var(--hair); }
   .decision--side .decision__figure { position: static; }
 }
+/* side: 글 두 단계를 한 묶음으로, 그림 시작선에 맞추고 스크롤하면 따라와요 */
+.decision--side { grid-template-areas: "text fig"; }
+.decision--side > .story__col { grid-area: text; position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; }
+.decision--side .decision__figure { position: static; }
+@media (max-width: 900px) {
+  .decision--side { grid-template-areas: "text" "fig"; }
+  .decision--side > .story__col { position: static; }
+}
+/* side: 위 큰 그림은 낮게 눌러서 글 묶음과 높이를 맞춰요 */
+.decision--side .decision__images li:first-child .figure-card { aspect-ratio: 16 / 7.6; padding-block: 3%; }
+.decision--side .decision__images li:first-child img { aspect-ratio: 16 / 7.6; }
+.decision--side .decision__images li:first-child .figure-card { gap: 2.4cqw; justify-content: center; }
+.decision--side .decision__images li:first-child .figure-card > p { font-size: max(10px, 3cqw); }
+.decision--side .decision__images li:first-child .figure-card ol { gap: 1.2cqw; }
+.decision--side .decision__images li:first-child .figure-card ol li { padding: 1.5cqw 2.4cqw; font-size: max(11px, 3cqw); }
