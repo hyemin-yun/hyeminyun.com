@@ -472,14 +472,15 @@ export const WORK: WorkCase[] = [
     summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
     org: 'Client project',
     highlight: '106 screens · 727 links · 0 broken',
-    overviewLead: '개인 간 환전 앱과 웹 운영 콘솔을 브랜드부터 만들고, 완성한 화면을 CoUI로 옮기며 ==시스템의 빈자리까지== 고쳤습니다.',
+    overviewLead: '개인 간 환전 앱 Bottari FX의 ==로고부터 앱, 콘솔 화면을== 디자인했습니다.',
     overviewBody:
-      '화면 106개를 사용성과 완성도 기준으로 먼저 만든 뒤 CoUI로 옮겼습니다. 옮기다 생긴 차이는 이 서비스만의 요구인지 CoUI의 빈자리인지 먼저 가렸고, 빈자리는 CoUI 컴포넌트 12개 개선으로 돌려보냈습니다. 개발을 마치고 출시를 준비하고 있습니다.',
+      '로고와 브랜드 가이드부터 시작해, 모바일 앱과 웹 운영 콘솔 화면 106개를 사용성과 완성도 기준으로 디자인했습니다. 개발에 넘기기 전에는 모든 화면을 CoUI로 옮기면서, 처음 정한 브랜드의 인상이 흐려지지 않게 했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
-      { label: 'What I did', value: '브랜드, 화면 106개, 프로토타입, CoUI 적용과 개선' },
+      { label: 'Status', value: '출시 준비 중' },
+      { label: 'What I did', value: '브랜드 디자인, UX·UI 디자인, 모바일 앱과 운영 콘솔 화면 106개 설계, 프로토타입, CoUI 적용' },
     ],
   },
   {
