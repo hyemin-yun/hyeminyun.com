@@ -472,7 +472,7 @@ export const WORK: WorkCase[] = [
     summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
     org: 'Client project',
     highlight: '106 screens · 727 links · 0 broken',
-    overviewLead: '개인 간 환전 앱 Bottari FX의 ==로고부터 앱, 콘솔 화면을== 디자인했습니다.',
+    overviewLead: '개인 간 환전 앱과 웹 운영 콘솔을 브랜드부터 만들고, 완성한 화면을 CoUI로 옮기며 ==시스템의 빈자리까지== 고쳤습니다.',
     overviewBody:
       '로고와 브랜드 가이드부터 시작해, 모바일 앱과 웹 운영 콘솔 화면 106개를 사용성과 완성도 기준으로 디자인했습니다. 개발에 넘기기 전에는 모든 화면을 CoUI로 옮기면서, 디자인한 화면과 실제 앱이 같은 기준으로 만들어지게 했습니다.',
     meta: [
