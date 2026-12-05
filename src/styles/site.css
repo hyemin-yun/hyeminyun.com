@@ -982,7 +982,8 @@
 @media (max-width: 900px) { .compare__pair > .body-m { white-space: normal; } }
 /* 내용에 줄바꿈(\n)을 넣은 문단만 그 자리에서 끊어요. 줄바꿈이 없는 문단은 그대로예요 */
 .story__step > .body-m { white-space: pre-line; }
-/* 비교 화면은 작게 두되, 바깥 끝은 카드 여백에 맞추고 남는 폭은 두 화면 사이로 보내서 좌우 여백을 같게 해요 */
+/* 비교 카드: 제목, 화면, 태그, 요약까지 한 묶음으로 좁혀서 카드 가운데에 둬요. 좌우 여백이 같아요 */
 @media (min-width: 901px) {
-  .compare__shots { column-gap: 20%; }
+  .compare__pair > * { width: 80%; align-self: center; }
 }
+.compare__pair > .body-m { text-wrap: balance; }

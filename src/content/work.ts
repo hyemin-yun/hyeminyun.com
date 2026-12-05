@@ -390,7 +390,7 @@ export const WORK: WorkCase[] = [
     compare: [
       {
         title: '홈',
-        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대"\n두 덩어리로 정리했어요',
+        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대" 두 덩어리로 정리했어요',
         before: { src: '/media/bottari-before-home.jpg', alt: 'AI로만 만든 홈. 환율 카드, 환율 계산기, 내 주변 환전 희망자 목록이 한 화면에 쌓여 있다' },
         after: { src: '/media/bottari-after-home.jpg', alt: '다시 설계한 홈. 내 환전 카드와 내 조건에 맞는 주변 환전 상대 목록 두 덩어리 (샘플 데이터)' },
       },
