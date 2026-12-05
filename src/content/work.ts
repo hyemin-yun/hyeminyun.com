@@ -371,7 +371,7 @@ export const WORK: WorkCase[] = [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '기획 · 디자인' },
-      { label: 'What I did', value: '서비스 기획, 승인과 이어받기 흐름, 권한별 화면 185개, 예외 상태 40여 개, 창 폭별 패널 규칙' },
+      { label: 'What I did', value: '서비스 기획, UX·UI 디자인, 승인과 이어받기 흐름 설계, 권한별 화면 185개 설계, 예외 상태 40여 개 디자인, 창 폭별 패널 규칙' },
     ],
   },
   {
