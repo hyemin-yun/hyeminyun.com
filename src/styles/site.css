@@ -830,3 +830,13 @@
 }
 .context__cards-label { grid-column: 1 / -1; margin: 0 0 -24px; color: #6b6b70; }
 .context--split .context__cards-label { margin-bottom: -32px; }
+
+/* 체크 카드: 번호 + 항목 + 작은 체크, 0.5px 줄로 구분 (2026-12-05) */
+.figure-card--check { justify-content: center; gap: 14px; padding: 5% 8%; }
+.figure-card--check ol { gap: 0; counter-reset: fc; }
+.figure-card--check ol li { counter-increment: fc; display: grid; grid-template-columns: 8cqw minmax(0, 1fr) auto; align-items: center; gap: 0; padding: 1.7cqw 0; border-top: var(--hairline) solid var(--line); border-radius: 0; font-size: max(11px, 3.9cqw); letter-spacing: -0.01em; }
+.figure-card--check ol li:last-child { border-bottom: var(--hairline) solid var(--line); }
+.figure-card--check ol li::before { content: counter(fc, decimal-leading-zero); display: block; width: auto; height: auto; margin: 0; border-radius: 0; background: none; color: var(--muted); font-family: var(--font-mono, monospace); font-size: max(9px, 2.9cqw); }
+.figure-card--check ol li::after { content: '✓'; display: inline-grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; border: var(--hairline) solid var(--line); color: var(--brand); font-size: max(8px, 2.6cqw); line-height: 1; }
+.figure-card--check .figure-card__note { padding-top: 0; border-top: 0; display: flex; align-items: center; gap: 1.6cqw; font-size: max(10px, 3.3cqw); }
+.figure-card--check .figure-card__note::before { content: ''; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--muted); opacity: 0.6; }
