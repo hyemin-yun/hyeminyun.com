@@ -596,14 +596,6 @@ export function ToolPage() {
   const tool = TOOLS.find((t) => t.slug === slug)
   usePageTitle(tool?.name ?? 'Not found')
   if (!tool) return <NotFoundPage />
-  const toolIndex = TOOLS.indexOf(tool)
-  // 메인 케이스와 같은 흐름. 번호는 실제로 보이는 섹션 순서대로
-  const flow = [
-    tool.context && 'Context',
-    ...(tool.decisions ?? []).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`),
-    tool.result && 'Result',
-    tool.retro && 'Retrospective',
-  ].filter(Boolean) as string[]
   return (
     <PageShell>
       <article className="case-page tool-page">
@@ -614,73 +606,115 @@ export function ToolPage() {
             <p className="mono-l">By Hyemin Yun</p>
           </div>
         </header>
-        <div className="page-pad">
-          {tool.demo === 'brand' ? (
-            <section className="tool-try" aria-labelledby="tool-try-title">
-              <p className="mono-l muted caps">(Try it)</p>
-              <h2 id="tool-try-title" className="h2">직접 써 보기</h2>
-              <BrandPlayground />
-            </section>
-          ) : tool.hero ? (
+        {tool.io && (
+          <section className="page-pad tool-io" aria-label="넣는 것과 나오는 것">
+            <div className="tool-io__in">
+              <p className="mono-l muted">Input · 넣는 것</p>
+              <ol className="tool-io__inputs">
+                {tool.io.inputs.map((it) => (
+                  <li key={it.label}>
+                    <p className="h2">{it.label}</p>
+                    <p className="body-s muted-ink">{nb(it.text)}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <span className="tool-io__arrow h1" aria-hidden="true">→</span>
+            <div className="tool-io__out">
+              <p className="mono-l muted">Output · 나오는 것</p>
+              <p className="h2">{tool.io.output.label}</p>
+              <p className="body-s muted-ink">{nb(tool.io.output.text)}</p>
+              {tool.io.output.image && (
+                <img className="tool-io__img" src={tool.io.output.image.src} alt={tool.io.output.image.alt} width={1600} height={1000} />
+              )}
+            </div>
+          </section>
+        )}
+        {tool.demo === 'brand' && (
+          <section className="page-pad tool-try" aria-label="직접 써 보기">
+            <BrandPlayground />
+          </section>
+        )}
+        {!tool.io && !tool.demo && tool.hero && (
+          <div className="page-pad">
             <div className="case-visual tool-hero">
               <img src={tool.hero.src} alt={tool.hero.alt} width={1600} height={1000} />
             </div>
-          ) : (
-            <Placeholder label="tool demo · 준비 중" className="case-visual" />
-          )}
-        </div>
-        <section className="overview page-pad">
-          <p className="mono-l muted caps">(Overview)</p>
-          <div className="overview__text">
-            <p className="body-l">{tool.overview ?? tool.description}</p>
           </div>
-          <div className="link-row mono-l">
-            <Link to="/tools">← All tools</Link>
-          </div>
-        </section>
+        )}
+        {tool.context && (
+          <section className="page-pad tool-problem">
+            <p className="mono-l muted">Problem · 왜 만들었나</p>
+            <h2 className="h1 tool-problem__heading"><Hl text={tool.context.heading} /></h2>
+            <p className="body-l">{nb(tool.context.body)}</p>
+            <ul className="tool-problem__constraints">
+              {tool.context.constraints.map((c) => (
+                <li key={c.id} className="body-s">
+                  <span className="mono-s muted">{c.id}</span>
+                  {nb(c.text)}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {tool.video && (
           <section className="page-pad tool-video" aria-labelledby="tool-video-title">
-            <p className="mono-l muted caps">(In Figma)</p>
-            <h2 id="tool-video-title" className="h2">Figma에서 쓰는 모습</h2>
+            <p className="mono-l muted">In Figma · 실제로 쓰는 모습</p>
+            <h2 id="tool-video-title" className="sr-only">Figma에서 쓰는 모습</h2>
             <div className="case-stage tool-video__stage">
               <PointVideo src={tool.video.src} poster={tool.video.poster} label={tool.video.label} width={tool.video.width} height={tool.video.height} />
             </div>
           </section>
         )}
-        {tool.demo && tool.hero && (
-          <div className="page-pad">
-            <div className="case-visual tool-hero">
-              <img src={tool.hero.src} alt={tool.hero.alt} loading="lazy" width={1600} height={1000} />
-            </div>
-          </div>
+        {tool.decisions && (
+          <section className="page-pad tool-steps">
+            <SectionHead title="Decisions · 내린 결정" aside={<p className="mono-l muted">(0{tool.decisions.length})</p>} />
+            <ol className="tool-steps__list">
+              {tool.decisions.map((d, di) => (
+                <li key={d.title} className="tool-step">
+                  <p className="mono-l tool-step__no">D{String(di + 1).padStart(2, '0')}</p>
+                  <div className="tool-step__text">
+                    {d.issue && <p className="body-s muted tool-step__issue">{nb(d.issue)}</p>}
+                    <h3 className="h2">{d.title}</h3>
+                    <p className="body-m">{nb(d.decision)}</p>
+                    {d.why && (
+                      <p className="body-s tool-step__why">
+                        <span className="mono-l muted">이유</span>
+                        {nb(d.why)}
+                      </p>
+                    )}
+                  </div>
+                  {d.figure.images.length > 0 && (
+                  <div className="tool-step__media">
+                    {d.figure.images.map((img) => (
+                      <img key={img.src} src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
+                    ))}
+                  </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
-        {flow.map((name, i) => {
-          const di = name.startsWith('Decision') ? Number(name.slice(-2)) - 1 : -1
-          return (
-            <section
-              key={name}
-              className={`wire-section page-pad wire-section--${name.toLowerCase().replace(/\s+/g, '-')}${di >= 0 && di % 2 === 1 ? ' wire-section--panel' : ''}`}
-            >
-              <SectionHead title={SECTION_LABELS[name] ?? name} aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>} />
-              {name === 'Context' && tool.context ? (
-                <ContextBlock ctx={tool.context} layout={['card', 'quote'][toolIndex % 2]} />
-              ) : di >= 0 && tool.decisions ? (
-                <DecisionBlock d={tool.decisions[di]} layout={DECISION_LAYOUTS[(toolIndex + 1 + di) % DECISION_LAYOUTS.length]} />
-              ) : name === 'Result' && tool.result ? (
-                <p className="h2 tool-result">{nb(tool.result)}</p>
-              ) : name === 'Retrospective' && tool.retro ? (
-                <ol className="retro-points">
-                  {tool.retro.map((pt) => (
-                    <li key={pt.label} className="retro-points__item">
-                      <p className="mono-l muted">{pt.label}</p>
-                      <p className="body-l">{nb(pt.text)}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-            </section>
-          )
-        })}
+        {(tool.result || tool.retro) && (
+          <section className="page-pad tool-end">
+            {tool.result && (
+              <div className="tool-end__result">
+                <p className="mono-l muted">Result · 결과</p>
+                <p className="h1">{nb(tool.result)}</p>
+              </div>
+            )}
+            {tool.retro?.map((pt) => (
+              <div key={pt.label} className="tool-end__retro">
+                <p className="mono-l muted">{pt.label}</p>
+                <p className="body-l">{nb(pt.text)}</p>
+              </div>
+            ))}
+          </section>
+        )}
+        <div className="page-pad tool-back mono-l">
+          <Link to="/tools">← All tools</Link>
+        </div>
         {tool.points && (
           <section className="wire-section page-pad">
             <SectionHead title="Points" aside={<p className="mono-l muted">(0{tool.points.length})</p>} />
