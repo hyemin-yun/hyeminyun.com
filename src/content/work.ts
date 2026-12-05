@@ -208,8 +208,8 @@ export const WORK: WorkCase[] = [
       limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
     },
     results: [
+      { value: '0', label: 'Light, Dark, 고대비 Light, 고대비 Dark 4모드에서 새로 생긴, 접근성 기준에 못 미치는 색 대비' },
       { value: '117', label: '명세부터 검수, 게시까지 이끈 리디자인 이슈' },
-      { value: '0', label: 'Light, Dark, 고대비 Light, 고대비 Dark에서 새로 생긴 대비 위반' },
     ],
     kind: 'main',
     number: '01',
