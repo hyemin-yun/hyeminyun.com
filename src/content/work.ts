@@ -50,7 +50,7 @@ export type WorkCase = {
     why?: string
     figure: {
       caption: string
-      images: { src: string; alt: string; caption?: string }[]
+      images: { src: string; alt: string; caption?: string; aspect?: string }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
       cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean; stat?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
@@ -152,7 +152,7 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 02  의존 관계로 정한 리디자인 순서',
           images: [
-            { src: '/media/coui-order.jpg', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유를 적어 뒀어요' },
+            { src: '/media/coui-order.jpg', aspect: '1600 / 475', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유를 적어 뒀어요' },
             { src: '/media/coui-inventory.jpg', alt: '노션 컴포넌트 전체 목록. 컴포넌트마다 상태, 순서, 계열, 분류, 변형 수, 축, 안에 쓰는 부품, 메모 열이 있다', caption: '전체 목록: 컴포넌트마다 안에 쓰는 부품과 변형 수를 기록해요' },
           ],
           cards: [

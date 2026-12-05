@@ -193,7 +193,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           <ul className="decision__images">
             {d.figure.images.map((img) => (
               <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
+                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}
@@ -237,7 +237,7 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           <ul className="decision__images">
             {d.figure.images.map((img) => (
               <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
+                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
                 {img.caption && <p className="body-s">{img.caption}</p>}
               </li>
             ))}
