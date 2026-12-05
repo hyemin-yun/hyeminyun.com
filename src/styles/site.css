@@ -961,3 +961,8 @@
 .compare__pair > .body-m { margin: 0; word-break: keep-all; }
 @media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }
 .compare__shots figcaption { display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+
+/* 그림이 한 장뿐이면 칸을 다 써요. 휴대폰 여러 대를 한 장에 담은 그림이라 잘리지 않게 16:10을 지켜요 */
+.decision__images > li:only-child { grid-column: 1 / -1; }
+.decision--side .decision__images > li:only-child img { aspect-ratio: 16 / 10; }
+.decision--contrast .decision__images > li:only-child:last-child { grid-column: 1 / -1; }
