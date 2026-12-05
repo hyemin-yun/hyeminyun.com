@@ -28,12 +28,22 @@ export type WorkCase = {
   meta: MetaRow[]
   note?: string // 가명 안내 등
   /** Context 섹션: 제목 질문, 본문, 제약 */
-  context?: { heading: string; body: string; constraints: { id: string; text: string }[] }
+  context?: {
+    heading: string
+    body: string
+    constraints: { id: string; text: string }[]
+    /** 원인 → 결과 한 줄 (Pain point) */
+    pain?: { cause: string; effect: string }
+    /** "~하도록 한다" 목표 한 문장 (Pain point에서 이어짐) */
+    hypothesis?: string
+  }
   /** Results 섹션의 근거 숫자 (확인된 것만) */
   results?: { value: string; label: string }[]
   /** Decision 섹션들 (문제 · 선택지 · 결정 · 이유 + 그림). MAIN_SECTIONS의 Decision 01~03 순서대로 */
   decisions?: {
     title: string
+    /** 돌아보기 제목: 문제를 주장하는 한 문장 */
+    issue?: string
     problem: string
     options?: string
     decision: string
@@ -61,6 +71,8 @@ export type WorkCase = {
   /** 짧은 케이스 포인트 (P01~P03) */
   points?: {
     title: string
+    /** 돌아보기 제목: 문제를 주장하는 한 문장 */
+    issue?: string
     /** problem · decision · why 가 있으면 칸으로 나눠 보여 주고, 없으면 body 한 단락 */
     body?: string
     problem?: string
@@ -103,6 +115,8 @@ export const WORK: WorkCase[] = [
     },
     context: {
       heading: '혼자 두 플랫폼의 시스템을 이끌 때 무엇을 놓치지 말아야 할까',
+      pain: { cause: '같은 역할의 값이 컴포넌트마다 다르고, 반영의 기준이 사람마다 다름', effect: '디자인 결정이 코드까지 가다가 사라지고, 다크와 고대비에서 대비가 무너짐' },
+      hypothesis: '디자인 결정이 코드, Figma, 라이브러리까지 같은 뜻으로 반영되도록 한다.',
       body: 'CoUI는 같은 코드로 웹과 Flutter 앱이 똑같이 그려지는 것을 목표로 합니다. 디자인 값은 코드 한 곳에 두고, Figma 라이브러리는 코드에서 자동으로 만듭니다. 합류했을 때 같은 역할의 값이 컴포넌트마다 달랐고, 다크와 고대비 모드에서 대비가 무너지는 곳이 있었습니다.',
       constraints: [
         { id: 'C01', text: '총괄은 혼자, 개발자는 보조' },
@@ -114,6 +128,7 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '"반영됐다"의 뜻을 하나로 정한다',
+        issue: '같은 "반영됐다"가 사람마다 다른 뜻이었다',
         problem: '디자인 결정이 코드까지 가다가 사라졌습니다. 머지된 것, 캔버스에 그려진 것, 라이브러리에 게시된 것이 구분되지 않아 "반영됐다"의 뜻이 사람마다 달랐습니다.',
         decision: '코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 조건을 모두 채워야 반영으로 보고, 하나라도 빠지면 프리뷰로 둡니다. 리디자인 이슈는 머지로 닫히지 않고 제가 캔버스를 보고 닫습니다. 열린 질문이 없어야 결정완료로 넘어가고, 보드의 칸마다 카드를 옮기는 사람을 정했습니다.',
         figure: {
@@ -131,6 +146,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '품기는 부품부터 바꾼다',
+        issue: '바꾼 컴포넌트를 다시 손봐야 하는 순서',
         problem: '리디자인할 컴포넌트가 140여 개였고, 많은 컴포넌트가 다른 부품을 품고 있었습니다. 품는 쪽을 먼저 바꾸면 안에 든 부품이 바뀔 때 다시 손봐야 했습니다.',
         decision: '먼저 EmptyState 하나로 협업 흐름이 실제로 도는지 시험했습니다. 그다음 다른 컴포넌트에 품기는 부품부터 바꾸고, 품는 쪽은 나중에 했습니다. 입력, 메뉴와 내비게이션, 오버레이, 표시와 컨테이너, 레이아웃과 창까지 7단계로 나눴습니다.',
         why: 'Icon은 60개, Skeleton은 16개 컴포넌트가 품고 있어서, 먼저 끝내야 뒤가 흔들리지 않습니다.',
@@ -147,6 +163,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '같은 규칙을 사람, 코드, 에이전트 세 곳에 둔다',
+        issue: 'Figma에서 정한 것이 다음 생성 때 지워졌다',
         problem: 'Figma에서 정한 것이 다음 자동 생성 때 지워지곤 했고, 무엇이 반영됐는지 아무도 확신하지 못했습니다.',
         decision: '같은 규칙을 문서 사이트의 기여 가이드, 저장소의 강제 규칙, AI 에이전트 스킬 세 곳에 두었습니다. Figma에서 바뀐 것은 직접 만든 cc-coui-sync 스킬로 감지해 이슈로 받고, 반영 상태를 표로 확인합니다. 반경 같은 규칙은 코드 상수로 두고 비율은 테스트로 고정했습니다.',
         figure: {
@@ -163,6 +180,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '색은 눈 대신 대비로 계산한다',
+        issue: '같은 단계인데 초록 글자만 읽기 어려웠다',
         problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐습니다. 초록 글자만 읽기 어려운 문제가 반복됐습니다.',
         decision: '목표 대비에서 OKLCH 밝기를 거꾸로 계산해 상태색 램프 10단계를 만들고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. primary는 뉴트럴 잉크색으로 두고, 직접 만든 브랜드 컬러 제너레이터로 브랜드 색 하나에서 팔레트 전체를 만듭니다. 그 결과 4가지 모드에서 새로 생긴 대비 위반은 0건입니다.',
         why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
@@ -198,7 +216,7 @@ export const WORK: WorkCase[] = [
     title: 'CoUI Pipeline',
     heroTitle: 'CoUI',
     heroLabel: 'Design System · Design Engineering',
-    heroPill: '디자인과 코드를 잇는 파이프라인',
+    heroPill: '디자인 결정이 코드까지 가도록',
     dates: ['2026', 'Now'],
     tags: ['System', 'Tokens', 'Accessibility'],
     summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
@@ -230,6 +248,8 @@ export const WORK: WorkCase[] = [
     },
     context: {
       heading: '코드를 모르는 사람도 AI 에이전트에게 앱을 맡길 수 있을까',
+      pain: { cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음', effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움' },
+      hypothesis: '코드를 모르는 사업자도 에이전트가 무엇을 바꾸는지 보고 맡길 수 있도록 한다.',
       body: '처음에는 코드로만 만든 사내 데스크톱 앱이었습니다. 체험해 보고 결제하는 SaaS로 방향을 정하면서, 코드를 모르는 사업자도 외부 에이전트에게 앱 수정을 맡기게 됐습니다. 에이전트가 무엇을 바꾸는지 보이지 않으면 믿고 맡기기 어렵다고 보고, 바꾸기 전에 보여 주고 묻는 것을 기준으로 삼았습니다.',
       constraints: [
         { id: 'C01', text: '기존 기능은 유지' },
@@ -245,6 +265,7 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '에이전트를 몰래 바꾸지 않는다',
+        issue: '지금 누가 코드를 고치는지 알 수 없다',
         problem: '한도나 오류가 날 때 자동으로 다른 에이전트로 바꾸면, 지금 누가 코드를 고치는지 알 수 없습니다.',
         decision: '현재 에이전트를 항상 보여 주고, 파일 쓰기와 명령 실행은 승인 카드로 묻습니다. 넘길 때는 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않습니다.',
         figure: {
@@ -258,6 +279,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '업그레이드 자리는 흐름 안에 둔다',
+        issue: '있는 줄 모르는 기능은 결제할 이유도 없다',
         problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 모릅니다.',
         decision: '쓸 수 없는 기능은 메뉴에서 숨기고, 막히는 흐름 안에만 업그레이드 자리를 둡니다. 그 자리에는 잠금 표시와 이유, 다음 행동을 함께 보여 줍니다.',
         why: '고객 두 권한은 같은 화면 구조에서 메뉴만 줄어들고, Admin은 IDE 전체를 씁니다.',
@@ -288,6 +310,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '창 폭에 따라 패널이 알아서 접힌다',
+        issue: '패널을 다 열면 편집기가 너무 좁아진다',
         problem: '편집기, 미리보기, 대화, 사이드바를 다 열면 작은 창에서 편집기가 너무 좁아집니다.',
         decision: '모드와 창 폭마다 열리는 패널과 최소 폭을 정했습니다. 편집기와 대화 본문은 최소 560, 최소 창 크기는 1024×700입니다. 1280 미만에서는 분할 대신 탭으로 바꾸고, 1024 코드 화면에서는 사이드바를 접습니다.',
         figure: {
@@ -324,7 +347,7 @@ export const WORK: WorkCase[] = [
     title: 'Cocode IDE',
     heroTitle: 'Cocode IDE',
     heroLabel: 'Product · Permissions · Agent UX',
-    heroPill: '말로 앱을 만들고 AI 에이전트로 이어서 고치는 IDE',
+    heroPill: '코드를 몰라도 AI에게 맡길 수 있게',
     dates: ['2026', 'Now'],
     tags: ['Product', 'Permissions', 'Agent UX'],
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
@@ -358,6 +381,8 @@ export const WORK: WorkCase[] = [
     ],
     context: {
       heading: '만들어 둔 화면을 디자인 시스템으로 옮길 때 무엇을 바꾸고 무엇을 지킬까',
+      pain: { cause: '자체 컴포넌트로 만든 화면을 개발 전에 모두 CoUI로 옮겨야 함', effect: '브랜드 색을 지키는 일과 CoUI 구조를 지키는 일이 부딪힘' },
+      hypothesis: '브랜드 색은 지키면서 CoUI의 구조는 깨지 않고 모든 화면을 옮긴다.',
       body: '처음에는 사용성과 완성도를 우선해 자체 컴포넌트로 화면을 만들었습니다. 개발에 넘기기 전에 모든 화면을 CoUI로 옮겨야 했고, 브랜드 색은 지키면서 CoUI의 구조는 깨지 않아야 했습니다.',
       constraints: [
         { id: 'C01', text: '모바일 앱과 웹 운영 콘솔' },
@@ -369,6 +394,7 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '차이는 시스템의 빈자리인지 먼저 가린다',
+        issue: '한 번에 옮기면 차이가 어디서 생겼는지 모른다',
         problem: '전체 화면을 한 번에 바꾸면 차이가 어디서 생겼는지 찾기 어렵습니다.',
         decision: '대표 화면 14개로 먼저 옮겨 보고 차이를 정리했습니다. CoUI 옵션을 보완한 뒤 공통 컴포넌트 비교판에서 하나씩 맞췄습니다.',
         why: '차이가 CoUI의 빈자리인지 이 서비스만의 요구인지 먼저 가려야 했습니다. AppBar, Toggle, InputOtp 등 12개 컴포넌트 개선이 CoUI에 반영됐습니다.',
@@ -386,6 +412,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '예외는 없애지 않고 기록한다',
+        issue: '시스템에 없는 크기와 굵기가 섞여 있었다',
         problem: '화면을 자유롭게 디자인하다 보니 CoUI 단계에 없는 크기와 굵기가 섞였습니다.',
         decision: '텍스트 스타일을 4단계 규칙으로 정리했습니다. 1 맞추기(±1px 안), 2 굵기만 다름(크기 변수와 굵기 변수), 3 예외(변수로 풀고 기록), 4 올리기(두 프로젝트 이상 반복되면 CoUI 추가 검토).',
         why: '예외를 없애기보다 기록해 두고, 반복되는 예외만 시스템에 올리기 위해서입니다. 텍스트 2,817개 중 1,624개가 CoUI 스타일에 연결됐습니다(2026.10.27).',
@@ -403,6 +430,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '브랜드 색은 같은 토큰 이름에 값만 바꿔 끼운다',
+        issue: '토큰에 연결하면서 브랜드 색도 지켜야 했다',
         problem: '화면의 모든 색을 CoUI 토큰에 연결하면서 브랜드 색을 지켜야 했습니다.',
         decision: '같은 토큰 이름으로 서비스 색 컬렉션(Light, Dark, HC Light, HC Dark)을 만들어 끼웠습니다. 테두리는 한 단계 옅게, 안내 색은 브랜드 색으로 조정했습니다.',
         why: '연결은 두고 값만 바꿨고, 테두리는 조작 요소 대비 3:1을 지켰습니다.',
@@ -421,7 +449,7 @@ export const WORK: WorkCase[] = [
     title: 'Bottari FX',
     heroTitle: 'Bottari FX',
     heroLabel: 'Brand · Mobile · Console',
-    heroPill: '개인 간 환전 앱과 운영 콘솔',
+    heroPill: '브랜드를 지키며 디자인 시스템으로',
     dates: ['2026'],
     tags: ['Brand', 'Mobile', 'Console'],
     summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
@@ -451,6 +479,8 @@ export const WORK: WorkCase[] = [
     results: [{ value: '1px', label: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 맞춘 오차' }],
     context: {
       heading: '==보여 줄 고객 사례가 거의 없는== 개발사를 어떻게 소개할까',
+      pain: { cause: '공개할 수 있는 운영 중인 고객 사례가 거의 없음', effect: '한 팀이 만들고 넘긴다는 말을 뒷받침할 근거가 부족함' },
+      hypothesis: '고객 사례 없이도 방문자가 이 회사가 하는 일을 첫 화면에서 이해하도록 한다.',
       body: '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개해야 했습니다. 그런데 공개할 수 있는 운영 중인 고객 사례가 거의 없었습니다. 없는 숫자를 만들어 채우는 대신, 한 줄 요청이 서비스가 되는 과정을 첫 화면에서 직접 보여 주기로 했습니다.',
       constraints: [
         { id: 'C01', text: '공개할 수 있는 고객 사례와 성과 숫자가 거의 없음' },
@@ -461,6 +491,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '숫자 대신 과정을 보여 주는 첫 화면',
+        issue: '보여 줄 고객 사례가 거의 없었다',
         problem: '고객 사례 없이 만들고 넘기는 팀이라는 말을 믿게 해야 했습니다.',
         decision: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 첫 화면 데모로 만들었습니다. 대기, 재생 중, 완료 세 상태와 상태가 바뀌는 조건을 함께 정했습니다.',
         why: '설명보다 실제로 만들어지는 모습을 보는 편이 이 회사가 하는 일을 더 빨리 이해시킨다고 봤습니다.',
@@ -468,6 +499,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '코드로 그린 아스키 히어로',
+        issue: '3D 히어로가 메인 스레드를 무겁게 잡고 있었다',
         problem: '처음 구상한 히어로는 3D 형태라서 메인 스레드 부하가 초당 약 215ms로 무거웠습니다.',
         decision: '3D 형태를 문자와 점으로 그리는 도트 매트릭스 반응 시스템으로 바꿨습니다. 움직임과 반응 규칙을 설계하고 Claude Code와 함께 코드로 구현해 부하를 초당 약 125~175ms로 줄였습니다. 모션 줄이기를 켠 사람에게는 정지 화면을 보여 줍니다.',
         image: {
@@ -479,6 +511,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '없는 것은 쓰지 않는 카피 규칙',
+        issue: '초안에 확인되지 않은 고객사와 수치가 섞여 있었다',
         problem: '초안에는 확인되지 않은 고객사와 수치가 섞여 있었고, 문구 기준도 사람마다 달랐습니다.',
         decision: '없는 고객사와 수치는 쓰지 않는다는 규칙을 먼저 세웠습니다. 사실 확인이나 결정이 필요한 문구 35개를 주제별로 묶어 검토를 받았고, 대시 금지, 마침표, 한국어 줄바꿈 기준을 문서로 남겼습니다.',
         why: '사례가 적은 회사일수록 과장된 문구 하나가 사이트 전체의 신뢰를 깎는다고 판단했습니다.',
@@ -486,6 +519,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '1px까지 맞춘 페이지',
+        issue: '섹션마다 조금씩 다른 구현, 읽기 어려운 라벨',
         problem: '구현된 페이지가 섹션마다 Figma와 조금씩 달랐고, 라벨 색은 대비가 3.3:1로 읽기 어려웠습니다.',
         decision: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 비교해 1px 이내로 맞췄습니다. 라벨 색은 #7f878a로 바꿔 대비를 4.5:1로 올렸습니다.',
         why: '만드는 과정을 보여 주는 회사의 사이트라서, 사이트 자체가 꼼꼼하게 만들어졌다는 증거가 되어야 했습니다.',
@@ -497,7 +531,7 @@ export const WORK: WorkCase[] = [
     title: 'cocode.im',
     heroTitle: 'cocode.im',
     heroLabel: 'Web · Prompt demo',
-    heroPill: '회사 사이트 개편',
+    heroPill: '사례 대신 과정으로 믿게',
     dates: ['2026'],
     tags: ['Web', 'Prompt demo'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
@@ -524,6 +558,8 @@ export const WORK: WorkCase[] = [
     results: [{ value: '600+', label: '앱, 태블릿, 운영 콘솔, 제품 사이트 화면 (상태 변형 포함)' }],
     context: {
       heading: '알람 앱인데, 알람이 울리는 화면은 ==OS가 그립니다==',
+      pain: { cause: '알람이 울리는 화면의 레이아웃과 버튼을 OS가 정함', effect: '영상으로 깨운다는 핵심 경험이 알람 화면에서 끊길 수 있음' },
+      hypothesis: 'OS가 그리는 알람 화면 안에서도 영상으로 깨우는 경험이 끊기지 않도록 한다.',
       body: '알람이 울리면 고른 유튜브 영상이 켜지는 앱입니다. 하지만 iOS 시스템 알람 화면의 레이아웃과 정지 버튼은 OS가 정하고, 앱이 정할 수 있는 것은 제목, 보조 동작 1개, 색뿐이었습니다. 영상이라는 핵심 경험을 이 제약 안에서 어떻게 이어 줄지가 가장 오래 붙잡은 문제였습니다.',
       constraints: [
         { id: 'C01', text: '시스템 알람 화면은 OS가 그리고, 앱은 제목, 보조 동작 1개, 색만 정함' },
@@ -535,6 +571,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: 'iOS AlarmKit 제약 안에서 설계',
+        issue: '알람 화면에는 버튼을 하나만 더 둘 수 있다',
         problem: '영상은 앱 안에서만 재생되는데, 알람이 울리는 시스템 화면에는 버튼을 하나만 더 둘 수 있었습니다.',
         decision: '보조 동작을 다시 울리기가 아니라 앱에서 계속으로 정했습니다.',
         why: '영상으로 깨우는 것이 이 앱을 쓰는 이유라서, 알람을 끄는 순간 사용자를 앱으로 데려와야 했습니다.',
@@ -542,6 +579,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '권한 허용과 예약 성공은 다르다',
+        issue: '오류 화면 하나로는 어디서 막혔는지 모른다',
         problem: '권한을 허용해도 알람 예약이나 영상 재생은 따로 실패할 수 있었습니다. 하나의 오류 화면으로는 어디서 막혔는지 알 수 없었습니다.',
         decision: '일반 알림 권한과 알람 권한을 나누고, 권한 미허용, 예약 실패, 영상 실패, 다시 울리기 소진을 각각 다른 상태로 그렸습니다. 설정에서 돌아오면 권한을 다시 확인합니다.',
         why: '알람 앱에서 가장 큰 실패는 아침에 울리지 않는 것이라서, 사용자가 미리 고칠 수 있게 막힌 지점을 정확히 알려야 했습니다.',
@@ -549,6 +587,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '어떤 이름이 와도 끌 수 있게',
+        issue: '이름이 길면 끄는 버튼이 가려질 수 있다',
         problem: '알람 이름은 사용자가 정해서 길이를 예측할 수 없고, 시스템 화면의 줄바꿈은 앱이 조절할 수 없었습니다.',
         decision: '긴 알람 제목, 큰 글자 130%, 다크 모드를 iOS 시스템 알람, Live Activity, Android 전체 화면, 헤드업, 앱 울림 화면에 넣어 한 보드에서 확인했습니다.',
         why: '이름이 길어 시각이나 끄기, 다시 울리기, 미션 시작 버튼이 가려지면 알람을 끌 수 없기 때문입니다.',
@@ -560,7 +599,7 @@ export const WORK: WorkCase[] = [
     title: 'Miracle Alarm',
     heroTitle: 'Miracle Alarm',
     heroLabel: 'Mobile · Brand',
-    heroPill: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
+    heroPill: 'OS 알람 화면 안에서도 영상으로 깨우기',
     dates: ['2026'],
     tags: ['Mobile', 'Brand'],
     summary: '알람이 울리면 고른 유튜브 영상이 켜지는 알람 앱',
@@ -587,6 +626,8 @@ export const WORK: WorkCase[] = [
     results: [{ value: '6 → 3', label: '상품을 찾아 입고나 폐기까지 가는 단계 (설계 기준)' }],
     context: {
       heading: '문제는 화면 하나가 아니라 ==끊기는 업무 흐름==이었습니다',
+      pain: { cause: 'Web ERP의 기능별 메뉴를 모바일에 그대로 옮김', effect: '한 업무를 끝내려고 여러 화면을 오가야 함' },
+      hypothesis: '운영자가 매장에서 한 업무를 화면을 오가지 않고 끝내도록 한다.',
       body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮겨 왔습니다. 하지만 운영자는 기능을 쓰는 게 아니라 입고, 재고 확인, 폐기 같은 업무를 이어서 합니다. 그래서 한 업무를 끝내려면 여러 화면을 오가야 했습니다. 화면을 하나씩 다듬는 대신, 운영자가 일하는 순서를 기준으로 구조를 다시 짜기로 했습니다. 모바일에는 매장에서 바로 해야 하는 업무만 두고 나머지는 Web ERP에 남겼습니다.',
       constraints: [
         { id: '운영팀 01', text: '“모바일에서 가장 많이 쓰는 기능은 상품 등록이에요.”' },
@@ -598,6 +639,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '현장 QA에서 본 업무 순서',
+        issue: '화면만 봐서는 일하는 순서가 보이지 않았다',
         problem: '화면만 봐서는 운영자가 실제로 어떤 순서로 일하는지 알 수 없었습니다.',
         decision: '기존 시스템을 매장에서 QA하며 운영자가 일하는 순서를 지켜봤습니다. 결제 화면의 상품과 손에 든 상품이 다른 데이터 오류도 이때 찾아 제품에 반영했습니다.',
         why: '운영자는 지금 보고 있는 화면보다 이어서 해야 할 일을 기준으로 움직였습니다. 이 관찰이 이후 설계의 기준이 됐습니다.',
@@ -605,6 +647,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '스캔 결과에서 바로 입고와 폐기',
+        issue: '상품 하나를 처리하는 데 6단계',
         problem: '상품 하나를 처리하려면 상품명 검색, 상품 선택, 상품 상세, 입고, 뒤로, 폐기까지 6단계를 거쳐야 했습니다. 검색은 대부분 한 손으로 하는데 타이핑과 목록 탐색이 필요했습니다.',
         decision: '바코드를 스캔하면 상품 상세가 열리고, 그 화면에서 바로 입고, 폐기, 수정으로 이어지게 해 3단계로 줄였습니다. 스캔 버튼은 엄지가 닿는 하단 가운데에 두었습니다.',
         why: '운영자의 목적은 상품을 찾는 것이 아니라 처리하는 것이었습니다. 찾는 시간을 줄여야 바로 일을 시작할 수 있었습니다.',
@@ -612,6 +655,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '판매 판단 순서대로 보이는 목록',
+        issue: '지금 팔 수 있는 상품인지 바로 알 수 없었다',
         problem: '기존 목록에는 판매 정보가 없고 상태가 흩어져 있어서, 이 상품을 지금 팔 수 있는지 바로 알기 어려웠습니다.',
         decision: '운영자가 판단하는 순서인 상품, 재고, 가격, 상태 순으로 다시 배치했습니다. 유통기한 임박과 재고 부족처럼 바로 대응해야 하는 상태는 색과 배지로 구분했습니다.',
         why: '운영팀이 가장 치명적이라고 한 것은 상품이 없어서 판매를 놓치는 일이었습니다. 판매 가능 여부를 몇 초 안에 판단할 수 있어야 했습니다.',
@@ -619,6 +663,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '찾지 못해도 다음 행동이 있게',
+        issue: '상품을 못 찾으면 흐름이 그 자리에서 멈췄다',
         problem: '없는 상품을 스캔하거나 카메라 권한이 없으면 흐름이 그 자리에서 멈췄습니다.',
         decision: '없는 상품을 스캔하면 신규 상품 등록으로 이어지고 바코드는 자동으로 입력됩니다. 카메라 권한이 없을 때는 권한 화면으로 보내고, 상품명으로 찾는 길도 같은 화면에 두었습니다.',
         why: '다음 행동을 먼저 제안한다는 원칙을 예외 화면에도 적용했습니다. 상품 등록은 모바일에서 가장 많이 쓰는 기능이기도 했습니다.',
@@ -639,7 +684,7 @@ export const WORK: WorkCase[] = [
     title: 'Store Operations Flow',
     heroTitle: 'Store Operations Flow',
     heroLabel: 'Workflow · Field QA',
-    heroPill: '무인매장 ERP 운영 흐름 개선',
+    heroPill: '끊기는 매장 업무를 한 흐름으로',
     dates: ['2024'],
     tags: ['Workflow', 'Field QA'],
     summary: '바코드로 상품을 찾고 필요한 업무로 잇는 무인매장 운영 흐름',
@@ -668,6 +713,8 @@ export const WORK: WorkCase[] = [
     ],
     context: {
       heading: '사용자가 놓친 것은 알림이 아니라 ==다음에 할 일==이었습니다',
+      pain: { cause: '사용자는 프로젝트를 열어 두고 일하지 않음', effect: '자기 업무의 변경을 놓치거나 프로젝트를 수시로 열어 확인함' },
+      hypothesis: '사용자가 프로젝트를 열어 두지 않아도 자기 다음 할 일을 놓치지 않도록 한다.',
       body: 'Norric은 여러 사람이 DDQ 프로젝트 하나를 함께 작성하는 SaaS입니다. 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만 사용자는 프로젝트를 열어 두고 일하지 않습니다. 그래서 자기 업무의 변경을 놓치거나 프로젝트를 수시로 열어 확인해야 했습니다. 저는 이것을 알림 UI가 아니라 규칙의 문제로 보고, 무엇을 누구에게 언제 보낼지부터 정했습니다.',
       constraints: [
         { id: 'Q', text: '모든 변경을 알릴 것인가, 지금 대응해야 할 변경만 알릴 것인가' },
@@ -678,6 +725,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '대응이 필요한 알림부터',
+        issue: '중요한 업무가 정보성 알림에 묻혔다',
         problem: '모든 협업 이벤트를 같은 알림으로 다루면 중요한 업무가 정보성 알림에 묻혔습니다.',
         decision: '발생할 수 있는 이벤트 10가지를 모두 적고, 사용자의 행동이 필요한지, 단순 정보인지, 진행 관리인지로 다시 나눴습니다. 그 결과 Action(P1), System(P2), Workflow(P3) 세 우선순위가 생겼습니다.',
         why: '모든 변경은 중요하지만 모두 같은 우선순위는 아닙니다. 무엇을 먼저 봐야 하는지 사용자가 바로 판단할 수 있어야 했습니다.',
@@ -685,6 +733,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '관련된 사람이 아니라 대응할 사람에게',
+        issue: '같은 댓글이 모두에게 의미 있지는 않았다',
         problem: '처음에는 프로젝트 참여자 모두를 받는 사람으로 생각했습니다. 하지만 같은 댓글이라도 모두에게 의미가 있지는 않았습니다.',
         decision: '받는 사람을 다음 행동이 필요한 사람으로 정의했습니다. 댓글은 그 질문의 담당자에게, 멘션은 멘션된 사람에게, 답글은 그 스레드에 참여한 사람에게만 갑니다.',
         why: '불필요한 알림이 줄어야 정말 중요한 변경을 빨리 알아챌 수 있습니다.',
@@ -692,6 +741,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '알림에서 바로 업무로',
+        issue: '알림을 보고도 질문을 다시 찾아야 했다',
         problem: '알림에 정보가 적으면 사용자는 다시 프로젝트를 열고, 질문을 찾고, 댓글을 찾아야 했습니다.',
         decision: '알림 안에 무슨 일이 있었는지와 어디로 가야 하는지를 함께 담았습니다. 알림을 누르면 해당 질문의 미리보기가 뜨고, Go to Question으로 바로 이동합니다.',
         why: '알림은 읽고 끝나는 화면이 아니라 사용자를 다시 업무로 데려가는 입구라고 정의했습니다.',
@@ -699,6 +749,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '어떤 알림이든 같은 문장 구조로',
+        issue: '10가지 Trigger가 섞여도 같은 방식으로 읽혀야 했다',
         decision: '알림 문장을 누가, 어떤 행동으로, 누구에게, 몇 개를, 어떤 항목에 순서로 쓰는 규칙을 만들었습니다. 예를 들어 Joshua assigned you to 5 questions 아래에 Q1.1부터 Q1.5까지 칩으로 보여 줍니다.',
         why: 'Trigger 10가지와 단건, 여러 건, 호버 상태가 섞여도 같은 패턴으로 읽혀야 했습니다. 이벤트마다 필요한 정보가 달라서 미리보기와 버튼도 이벤트에 맞게 정했습니다.',
         image: { src: '/media/norric-writing.jpg', alt: 'UX Writing 규칙. Who, Trigger type, What, How, What 순서로 Joshua, Assigned, you, 5 questions, Q1.1부터 Q1.5까지를 채운 예시와 실제 알림 카드' },
@@ -719,7 +770,7 @@ export const WORK: WorkCase[] = [
     title: 'Notification Rules',
     heroTitle: 'Notification Rules',
     heroLabel: 'Audit log · UX writing',
-    heroPill: '협업 알림과 기록 규칙',
+    heroPill: '알림이 다음 할 일이 되도록',
     dates: ['2026'], // 목록은 연도만. 정확한 기간은 케이스 페이지 Period에
     tags: ['Audit log', 'UX writing'],
     summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',

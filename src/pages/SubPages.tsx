@@ -9,6 +9,14 @@ import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
+/* 섹션 머리 이름. 맥락은 레퍼런스처럼 문제 정의로 읽히게 해요 */
+const SECTION_LABELS: Record<string, string> = {
+  Context: 'Problem · 문제 정의',
+  Points: 'Solutions · 개선 방안',
+  Results: 'Results · 결과',
+  Retrospective: 'Retrospective · 회고',
+}
+
 /* 포인트 안의 짧은 인터랙션 영상. 동작 줄이기를 켠 사람에게는 자동 재생하지 않고 재생 버튼을 보여 줘요 */
 function PointVideo({ src, srcHevc, poster, label, width = 1600, height = 1000 }: { src: string; srcHevc?: string; poster: string; label: string; width?: number; height?: number }) {
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -119,17 +127,41 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
   ].filter(([, , text]) => text)
   return (
     <div className="decision">
-      <h3 className="h2 decision__title">{d.title}</h3>
-      <dl className="decision__cells" style={{ '--cols': cells.length } as React.CSSProperties}>
-        {cells.map(([en, ko, text]) => (
-          <div key={en} className={`decision__cell${en === 'Decision' ? ' is-key' : ''}`}>
-            <dt className="mono-l">
-              {en} <span className="muted">{ko}</span>
-            </dt>
-            <dd className="body-m">{text}</dd>
+      {d.issue ? (
+        // 레퍼런스처럼 "돌아보기 → 개선 방안" 두 단계로 읽히게: 문제를 주장하는 제목, 그다음 해결 제목
+        <div className="story">
+          <div className="story__step story__step--before">
+            <p className="mono-l story__eyebrow">돌아보기</p>
+            <h3 className="h2 story__title">{d.issue}</h3>
+            <p className="body-m">{d.problem}</p>
           </div>
-        ))}
-      </dl>
+          <div className="story__step story__step--after">
+            <p className="mono-l story__eyebrow">개선 방안</p>
+            <h3 className="h2 story__title">{d.title}</h3>
+            <p className="body-m">{d.decision}</p>
+            {d.why && (
+              <p className="body-s story__why">
+                <span className="mono-l">이유</span>
+                {d.why}
+              </p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          <h3 className="h2 decision__title">{d.title}</h3>
+          <dl className="decision__cells" style={{ '--cols': cells.length } as React.CSSProperties}>
+            {cells.map(([en, ko, text]) => (
+              <div key={en} className={`decision__cell${en === 'Decision' ? ' is-key' : ''}`}>
+                <dt className="mono-l">
+                  {en} <span className="muted">{ko}</span>
+                </dt>
+                <dd className="body-m">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
       <figure className="decision__figure">
         {d.figure.cards?.length ? (
           <ul className="decision__images">
@@ -317,7 +349,7 @@ export function CasePage() {
             }`}
           >
             <SectionHead
-              title={name}
+              title={SECTION_LABELS[name] ?? name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
@@ -326,6 +358,20 @@ export function CasePage() {
               <div className={`context context--band context--${ctxLayout}`}>
                 <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
                 <p className="body-l context__body"><Hl text={item.context.body} /></p>
+                {item.context.pain && (
+                  <div className="pain">
+                    <p className="mono-l pain__label">Pain point</p>
+                    <p className="body-m pain__cause">{item.context.pain.cause}</p>
+                    <span className="pain__arrow" aria-label="그래서">→</span>
+                    <p className="body-m pain__effect">{item.context.pain.effect}</p>
+                  </div>
+                )}
+                {item.context.hypothesis && (
+                  <div className="hypo">
+                    <p className="mono-l hypo__label">Project goal · 목표</p>
+                    <p className="h3 hypo__text">{item.context.hypothesis}</p>
+                  </div>
+                )}
                 <dl className="context__cards">
                   {item.context.constraints.map((c) => (
                     <div key={c.id} className="context__card">
@@ -366,11 +412,11 @@ export function CasePage() {
                   const variant = POINT_LAYOUTS[(pi + index) % POINT_LAYOUTS.length]
                   const cells = (
                     [
-                      ['Problem', '문제', pt.problem],
-                      ['Decision', '결정', pt.decision],
+                      ['Problem', '돌아보기', pt.problem],
+                      ['Decision', '개선 방안', pt.decision],
                       ['Why', '이유', pt.why],
                     ] as const
-                  ).filter(([, , v]) => v)
+                  ).filter(([en, , v]) => v || (en === 'Problem' && pt.issue))
                   return (
                     <li key={pt.title} className={`points__item points__item--${variant}`} data-n={String(pi + 1).padStart(2, '0')}>
                       <div className="points__head">
@@ -390,9 +436,10 @@ export function CasePage() {
                           {cells.map(([en, ko, v]) => (
                             <div key={en} className={`points__cell${en === 'Decision' ? ' is-key' : ''}`}>
                               <dt className="mono-l">
-                                {en} <span className="points__ko">{ko}</span>
+                                {ko}
                               </dt>
-                              <dd className="body-m">{v}</dd>
+                              {en === 'Problem' && pt.issue && <dd className="h3 points__issue">{pt.issue}</dd>}
+                              {v && <dd className="body-m">{v}</dd>}
                             </div>
                           ))}
                         </dl>
