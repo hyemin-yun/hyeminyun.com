@@ -950,3 +950,14 @@
 .case-page p, .case-page li, .case-page dd, .case-page figcaption, .case-page caption { text-wrap: pretty; }
 /* 두세 줄짜리 짧은 글(제약 카드, 캡션, 결과 설명)은 줄 길이를 고르게 */
 .case-page .context__cards dd, .case-page .body-s, .case-page .results__item p, .case-page .meta-table dd { text-wrap: balance; }
+
+/* 결과: 같은 화면의 전후 비교 (보따리) */
+.compare { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.compare__pair { display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 2.4vw, 32px); border-radius: 20px; background: var(--surface); }
+.compare__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.compare__shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.compare__shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 1px 2px rgb(20 20 22 / 0.06), 0 16px 40px -20px rgb(20 20 22 / 0.35); }
+.compare__shots figure:first-child img { opacity: 0.92; }
+.compare__pair > .body-m { margin: 0; word-break: keep-all; }
+@media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.compare__shots figcaption { display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }

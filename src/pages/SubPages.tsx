@@ -517,6 +517,25 @@ export function CasePage() {
                 )}
               </div>
               )
+            ) : name === 'Results' && item.compare ? (
+              <ul className="compare">
+                {item.compare.map((c) => (
+                  <li key={c.title} className="compare__pair">
+                    <p className="mono-l">{c.title}</p>
+                    <div className="compare__shots">
+                      <figure>
+                        <img src={c.before.src} alt={c.before.alt} loading="lazy" width={390} height={844} />
+                        <figcaption className="body-s muted"><span className="mono-l">Before</span>디자이너 없이 AI로만 만든 화면</figcaption>
+                      </figure>
+                      <figure>
+                        <img src={c.after.src} alt={c.after.alt} loading="lazy" width={390} height={844} />
+                        <figcaption className="body-s"><span className="mono-l">After</span>다시 설계한 화면</figcaption>
+                      </figure>
+                    </div>
+                    <p className="body-m">{nb(c.note)}</p>
+                  </li>
+                ))}
+              </ul>
             ) : (name === 'Results' || name === 'Visual') && item.results ? (
               <ul className={`results results--${resLayout}`}>
                 {item.results.map((r) => (

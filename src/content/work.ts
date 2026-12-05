@@ -39,6 +39,8 @@ export type WorkCase = {
   }
   /** Results 섹션의 근거 숫자 (확인된 것만) */
   results?: { value: string; label: string }[]
+  /** 결과를 숫자 대신 같은 화면의 전후 비교로 보여 줄 때 */
+  compare?: { title: string; note: string; before: { src: string; alt: string }; after: { src: string; alt: string } }[]
   /** Decision 섹션들 (문제 · 선택지 · 결정 · 이유 + 그림). MAIN_SECTIONS의 Decision 01~03 순서대로 */
   decisions?: {
     title: string
@@ -385,10 +387,19 @@ export const WORK: WorkCase[] = [
       frame: 'phone',
       label: 'Bottari FX 앱에서 내 환전 관리로 들어가 새 환전을 등록하고, 기존 환전을 수정한 뒤 정렬과 알림을 확인하는 화면 (샘플 데이터)',
     },
-    results: [
-      { value: '106', label: '모바일 앱과 웹 운영 콘솔 화면' },
-      { value: '0', label: '프로토타입 연결 727개 중 끊긴 연결 (2026년 10월 최종 점검)' },
-      { value: '12', label: 'CoUI에 돌려보낸 컴포넌트 개선 (AppBar, Toggle, InputOtp 등)' },
+    compare: [
+      {
+        title: '홈',
+        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대" 두 덩어리로 정리했어요',
+        before: { src: '/media/bottari-before-home.jpg', alt: 'AI로만 만든 홈. 환율 카드, 환율 계산기, 내 주변 환전 희망자 목록이 한 화면에 쌓여 있다' },
+        after: { src: '/media/bottari-after-home.jpg', alt: '다시 설계한 홈. 내 환전 카드와 내 조건에 맞는 주변 환전 상대 목록 두 덩어리 (샘플 데이터)' },
+      },
+      {
+        title: '환전 등록',
+        note: '한 폼에 몰려 있던 입력을 줄 돈과 받을 돈 두 숫자에 집중하게 했어요',
+        before: { src: '/media/bottari-before-register.jpg', alt: 'AI로만 만든 환전 등록. 통화, 금액, 희망 환율, 일부 거래, 만날 장소를 한 폼에서 모두 입력한다' },
+        after: { src: '/media/bottari-after-register.jpg', alt: '다시 설계한 환전 등록. 줄 돈과 받을 돈 두 숫자를 크게 두고 희망 환율과 거래 한도 안내를 아래에 둔다 (샘플 데이터)' },
+      },
     ],
     context: {
       heading: '만들어 둔 화면을 디자인 시스템으로 옮길 때 무엇을 바꾸고 무엇을 지킬까',
