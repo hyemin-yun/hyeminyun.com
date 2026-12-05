@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
@@ -46,6 +46,25 @@ function PageShell({ children }: { children: ReactNode }) {
 }
 
 /* ── /work ── */
+
+/** "a, b(c, d), e" → 항목 단위로만 줄바꿈되게 쪼갠다 (괄호 안 쉼표는 유지) */
+function metaItems(value: string) {
+  const parts: string[] = []
+  let depth = 0, cur = ''
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i]
+    if (ch === '(') depth++
+    if (ch === ')') depth--
+    if (ch === ',' && depth === 0 && value[i + 1] === ' ') { parts.push(cur); cur = ''; i++; continue }
+    cur += ch
+  }
+  parts.push(cur)
+  if (parts.length < 2) return value
+  return parts.map((t, i) => (
+    <Fragment key={i}><span className="meta-item">{t}{i < parts.length - 1 ? ',' : ''}</span>{i < parts.length - 1 ? ' ' : ''}</Fragment>
+  ))
+}
+
 export function WorkIndexPage() {
   usePageTitle('Work')
   return (
@@ -334,7 +353,7 @@ export function CasePage() {
             {item.meta.map((m) => (
               <div key={m.label} className="meta-table__row">
                 <dt className="mono-s muted">{m.label}</dt>
-                <dd className={`body-s${m.unconfirmed ? ' accent' : ''}`}>{m.value}</dd>
+                <dd className={`body-s${m.unconfirmed ? ' accent' : ''}`}>{metaItems(m.value)}</dd>
               </div>
             ))}
           </dl>

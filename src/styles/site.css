@@ -808,3 +808,6 @@
   .pain { grid-template-columns: minmax(0, 1fr); }
   .pain__arrow { transform: rotate(90deg); justify-self: start; }
 }
+
+/* 메타 항목은 항목 단위로만 줄바꿈 */
+.meta-item { white-space: nowrap; }
