@@ -390,13 +390,13 @@ export const WORK: WorkCase[] = [
     compare: [
       {
         title: '홈',
-        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대" 두 덩어리로 정리했어요',
+        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대"\n두 덩어리로 정리했어요',
         before: { src: '/media/bottari-before-home.jpg', alt: 'AI로만 만든 홈. 환율 카드, 환율 계산기, 내 주변 환전 희망자 목록이 한 화면에 쌓여 있다' },
         after: { src: '/media/bottari-after-home.jpg', alt: '다시 설계한 홈. 내 환전 카드와 내 조건에 맞는 주변 환전 상대 목록 두 덩어리 (샘플 데이터)' },
       },
       {
         title: '환전 등록',
-        note: '한 폼에 몰려 있던 입력을 줄 돈과 받을 돈 두 숫자에 집중하게 했어요',
+        note: '한 폼에 몰려 있던 입력을\n줄 돈과 받을 돈 두 숫자에 집중하게 했어요',
         before: { src: '/media/bottari-before-register.jpg', alt: 'AI로만 만든 환전 등록. 통화, 금액, 희망 환율, 일부 거래, 만날 장소를 한 폼에서 모두 입력한다' },
         after: { src: '/media/bottari-after-register.jpg', alt: '다시 설계한 환전 등록. 줄 돈과 받을 돈 두 숫자를 크게 두고 희망 환율과 거래 한도 안내를 아래에 둔다 (샘플 데이터)' },
       },
