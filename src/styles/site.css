@@ -982,3 +982,7 @@
 @media (max-width: 900px) { .compare__pair > .body-m { white-space: normal; } }
 /* 내용에 줄바꿈(\n)을 넣은 문단만 그 자리에서 끊어요. 줄바꿈이 없는 문단은 그대로예요 */
 .story__step > .body-m { white-space: pre-line; }
+/* 비교 화면은 칸보다 작게, 가운데 정렬로 여유를 둬요 */
+@media (min-width: 901px) {
+  .compare__shots img { width: 78%; }
+}
