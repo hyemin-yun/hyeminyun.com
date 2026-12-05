@@ -273,7 +273,7 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
           images: [
-            { src: '/media/ide-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용을 받아요' },
+            { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용을 받아요' },
             { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용을 골라요' },
             { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용을 먼저 확인받아요' },
           ],

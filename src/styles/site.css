@@ -940,3 +940,7 @@
   .results:has(> .results__item:only-child) .results__item { flex-direction: row; align-items: flex-end; gap: clamp(24px, 4vw, 64px); }
   .results:has(> .results__item:only-child) .results__item > :last-child { max-width: 520px; padding-bottom: 0.4em; font-size: var(--fs-lead); line-height: 1.45; }
 }
+
+/* 권한 표는 판 폭 전체로, 머리글은 한 줄로 */
+.decision--story > .role-table-wrap { align-self: stretch; grid-column: 1 / -1; margin-top: 0; }
+.role-table thead th { white-space: nowrap; }
