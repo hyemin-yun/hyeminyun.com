@@ -842,3 +842,53 @@
 .figure-card--check .figure-card__note::before { content: ''; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--muted); opacity: 0.6; }
 .story__why { align-items: baseline; }
 .story__why .mono-l { line-height: inherit; }
+
+/* 결정 배치 4가지 (2026-12-05): 흐름은 같고 자리만 바꿔요 */
+.decision--story { display: grid; gap: clamp(28px, 3.5vw, 48px) clamp(24px, 4vw, 64px); align-items: start; }
+.decision--story > .story__step--before { grid-area: before; }
+.decision--story > .story__step--after { grid-area: after; }
+.decision--story > .decision__figure { grid-area: fig; margin: 0; }
+
+/* split: 돌아보기 | 개선 방안, 그림은 아래 */
+.decision--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "before after" "fig fig"; }
+
+/* around: 문제 → 큰 그림 → 해결. 글은 제목 왼쪽, 본문 오른쪽 */
+.decision--around { grid-template-columns: minmax(0, 1fr); grid-template-areas: "before" "fig" "after"; }
+.decision--around .story__step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 4vw, 64px); row-gap: 12px; }
+.decision--around .story__step > .story__eyebrow { grid-column: 1 / -1; }
+.decision--around .story__step > .story__title { grid-column: 1; grid-row: 2 / span 2; }
+.decision--around .story__step > :not(.story__eyebrow):not(.story__title) { grid-column: 2; }
+.decision--around .story__step--before { padding-bottom: 8px; }
+.decision--around .story__step--after { padding-top: clamp(20px, 2.5vw, 32px); border-top: 2px solid var(--ink); }
+.decision--around .decision__images li:first-child { grid-column: 1 / -1; }
+.decision--around .decision__images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* side: 왼쪽에 글(문제 위, 해결 아래), 오른쪽에 그림 */
+.decision--side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "before fig" "after fig"; }
+.decision--side .story__step--after { padding-top: 24px; border-top: var(--hair); }
+.decision--side .story__step--before .story__eyebrow::after { content: ' ↓'; }
+.decision--side .decision__images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.decision--side .decision__images li:first-child { grid-column: 1 / -1; }
+.decision--side .decision__figure { position: sticky; top: 96px; }
+
+/* contrast: 문제는 회색 판 위 큰 질문, 해결은 굵은 선 아래, 그림은 넓게 */
+.decision--contrast { grid-template-columns: minmax(0, 1fr); grid-template-areas: "before" "after" "fig"; gap: 0; }
+.decision--contrast .story__step--before { padding: clamp(24px, 3vw, 40px); border-radius: 20px; background: var(--surface); }
+.decision--contrast .story__step--before .story__title { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; max-width: 28ch; }
+.decision--contrast .story__step--before > .body-m { max-width: 62ch; color: #55555a; }
+.decision--contrast .story__step--after { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 4vw, 64px); row-gap: 12px; padding: clamp(28px, 3.5vw, 48px) 0; }
+.decision--contrast .story__step--after > .story__eyebrow { grid-column: 1 / -1; }
+.decision--contrast .story__step--after > .story__title { grid-column: 1; grid-row: 2 / span 2; }
+.decision--contrast .story__step--after > :not(.story__eyebrow):not(.story__title) { grid-column: 2; }
+.decision--contrast .decision__images li:last-child:nth-child(odd) { grid-column: auto; }
+
+/* split 이외에는 돌아보기 오른쪽 선을 없애요 */
+.decision--story:not(.decision--split) .story__step--before { padding-right: 0; border-right: 0; }
+
+@media (max-width: 900px) {
+  .decision--story, .decision--split, .decision--around, .decision--side, .decision--contrast { grid-template-columns: minmax(0, 1fr); grid-template-areas: "before" "after" "fig"; }
+  .decision--around .story__step, .decision--contrast .story__step--after { grid-template-columns: minmax(0, 1fr); }
+  .decision--around .story__step > *, .decision--contrast .story__step--after > * { grid-column: 1 !important; grid-row: auto !important; }
+  .decision--split .story__step--before { padding-right: 0; padding-bottom: 24px; border-right: 0; border-bottom: var(--hair); }
+  .decision--side .decision__figure { position: static; }
+}

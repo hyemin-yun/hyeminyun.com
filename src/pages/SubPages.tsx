@@ -138,17 +138,20 @@ function RadiusDemo({ note }: { note: string }) {
 }
 
 /* 결정 하나: 제목 → 문제 · 결정 · 이유 (비어 있는 칸은 생략) → 그림 */
-function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] }) {
+/** 결정마다 배치를 바꿔 같은 틀이 반복되지 않게 (흐름은 항상 돌아보기 → 개선 방안) */
+const DECISION_LAYOUTS = ['split', 'around', 'side', 'contrast'] as const
+
+function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number] }) {
   const cells = [
     ['Problem', '문제', d.problem],
     ['Decision', '결정', d.decision],
     ['Why', '이유', d.why],
   ].filter(([, , text]) => text)
   return (
-    <div className="decision">
+    <div className={`decision${d.issue ? ` decision--story decision--${layout}` : ''}`}>
       {d.issue ? (
         // 레퍼런스처럼 "돌아보기 → 개선 방안" 두 단계로 읽히게: 문제를 주장하는 제목, 그다음 해결 제목
-        <div className="story">
+        <>
           <div className="story__step story__step--before">
             <p className="mono-l story__eyebrow">돌아보기</p>
             <h3 className="h2 story__title">{d.issue}</h3>
@@ -165,7 +168,7 @@ function DecisionBlock({ d }: { d: NonNullable<WorkCase['decisions']>[number] })
               </p>
             )}
           </div>
-        </div>
+        </>
       ) : (
         <>
           <h3 className="h2 decision__title">{d.title}</h3>
@@ -372,7 +375,7 @@ export function CasePage() {
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
-              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} />
+              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} />
             ) : name === 'Context' && item.context ? (
               <div className={`context context--band context--${ctxLayout}`}>
                 <h3 className="h1 context__heading"><Hl text={item.context.heading} /></h3>
