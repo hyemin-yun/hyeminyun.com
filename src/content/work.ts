@@ -177,6 +177,21 @@ export const WORK: WorkCase[] = [
           ],
         },
       },
+      {
+        title: '색은 눈 대신 대비로 계산한다',
+        issue: '같은 단계인데 초록 글자만 읽기 어려웠다',
+        problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐습니다. 초록 글자만 읽기 어려운 문제가 반복됐습니다.',
+        decision: '목표 대비에서 OKLCH 밝기를 거꾸로 계산해 상태색 램프 10단계를 만들고, 같은 단계는 같은 흰 바탕 대비를 갖게 했습니다. primary는 뉴트럴 잉크색으로 두고, 직접 만든 브랜드 컬러 제너레이터로 브랜드 색 하나에서 팔레트 전체를 만듭니다. 그 결과 4가지 모드에서 새로 생긴 대비 위반은 0건입니다.',
+        why: '초록은 같은 밝기에서도 더 밝게 보여서, 밝기를 맞추면 대비 약속이 깨집니다.',
+        figure: {
+          caption: 'Fig. 04  브랜드 컬러 제너레이터',
+          images: [
+            { src: '/media/coui-gen-palette.jpg', alt: '브랜드 컬러 제너레이터 팔레트 탭. primary는 브랜드 색이 700 단계, info는 브랜드와 겹쳐 색상각을 20도 보정했다는 설명', caption: '팔레트: 브랜드 색 하나로 10단계를 만들고, 겹치는 info는 색상각을 보정해요' },
+            { src: '/media/coui-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 Light, Dark, HC Light, HC Dark 대비 값', caption: '대비: 4모드 대비 값을 쌍마다 바로 확인해요' },
+            { src: '/media/coui-gen-export.jpg', alt: '내보내기 탭. 브랜드 색의 정본은 코드이며 CoreBrand.fromColor 한 줄을 brands.dart에 넣는다는 안내', caption: '내보내기: 정본은 코드라서 코드 한 줄만 내보내요' },
+          ],
+        },
+      },
     ],
     outputs: [
       { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
