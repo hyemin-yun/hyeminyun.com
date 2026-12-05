@@ -197,9 +197,7 @@ export const WORK: WorkCase[] = [
       { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
       { src: '/media/coui-out-foundations.jpg', alt: '색상, 타이포그래피, 모양 파운데이션 페이지를 겹쳐 놓은 모습', caption: '파운데이션: 색상, 타이포그래피, 모양 등 9개 페이지' },
       { src: '/media/coui-out-components.jpg', alt: '컴포넌트 전체 보기의 Control 묶음. Button, Command, ThemeController, Filter, ToggleGroup 카드', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
-      { src: '/media/coui-gen-suggest.jpg', alt: '브랜드 컬러 제너레이터. 업종을 고르면 브랜드 색 후보와 대비 결과를 보여 주고 4모드 미리보기가 이어진다', caption: '브랜드 컬러 제너레이터: 업종별 후보부터 4모드 미리보기, 내보내기까지 직접 만든 Figma 플러그인' },
       { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리했어요' },
-      { src: '/media/coui-out-standards.jpg', alt: '설계 문서 기준 페이지의 문서 73종 카드. 명세 34, 결정 기록 36, 안내 3', caption: '설계 문서 기준: 문서 73종 중 값을 정하는 건 명세뿐이에요' },
     ],
     radiusDemo: { note: 'Decision 03의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
     validation: {
