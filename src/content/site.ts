@@ -17,6 +17,8 @@ export type Tool = {
   description: string
   /** 상세 페이지: 상단 그림, 소개, 포인트 */
   hero?: { src: string; alt: string }
+  /** 홈 카드 썸네일. 없으면 hero */
+  thumb?: string
   overview?: string
   /** 상단에 그림 대신 들어가는 데모 */
   demo?: 'brand'
@@ -61,6 +63,7 @@ export const TOOLS: Tool[] = [
       width: 1424,
       height: 1248,
     },
+    thumb: '/media/tool-gen-thumb.jpg',
     hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
     overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 정본은 코드라서 플러그인은 변수를 만들지 않습니다.',
     points: [

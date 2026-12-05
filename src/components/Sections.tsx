@@ -165,7 +165,7 @@ export function ToolsGrid() {
               <span className="muted">{t.type}</span>
             </div>
             {t.hero ? (
-              <img className="card__visual card__img" src={t.hero.src} alt="" loading="lazy" />
+              <img className="card__visual card__img" src={t.thumb ?? t.hero.src} alt="" loading="lazy" />
             ) : (
               <Placeholder label="tool screen" className="card__visual" />
             )}
