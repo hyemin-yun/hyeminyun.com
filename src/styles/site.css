@@ -974,3 +974,6 @@
 .compare__shots figure:last-child figcaption .mono-l { border-color: var(--ink); background: var(--ink); color: #fff; }
 .compare__pair > .body-m { padding-top: clamp(16px, 1.8vw, 24px); border-top: var(--hair); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; letter-spacing: -0.015em; font-weight: 500; text-wrap: pretty; }
 .compare__shots figure:first-child figcaption .mono-l { border-color: var(--ink); color: var(--ink); }
+/* 색 단계: 태그와 요약은 검정, 화면 설명은 Before와 After 모두 같은 중간 회색 */
+.compare__shots figure figcaption, .compare__shots figure figcaption.muted { color: #55555a; }
+.compare__pair > .body-m { color: var(--ink); }
