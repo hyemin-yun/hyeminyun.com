@@ -530,6 +530,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-im',
+    thumb: { src: '/media/cocodeim-home-poster.jpg', frame: 'browser' },
     annotated: true,
     brand: '#2fc9a6',
     heroVideo: {
@@ -605,6 +606,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'store-operations-flow',
+    thumb: { src: '/media/erp-thumb.jpg', frame: 'phone' },
     annotated: true,
     brand: '#3dbf3d',
     heroVideo: {
@@ -700,6 +702,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'notification-rules',
+    thumb: { src: '/media/norric-hero.jpg', frame: 'browser' },
     annotated: true,
     brand: '#3a5bd9',
     heroImage: {

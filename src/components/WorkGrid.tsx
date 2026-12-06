@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { WORK } from '../content/work'
-import { Placeholder } from './Sections'
+import { DeviceThumb } from './Sections'
 
 /* /work 페이지의 그리드 보기 (Figma "Home · Gallery view 1440" 기준).
    위쪽 줄에서 분류와 정렬을 고르면 카드가 바로 바뀌어요. */
@@ -9,7 +9,7 @@ import { Placeholder } from './Sections'
 type Category = 'all' | 'main' | 'short'
 type Sort = 'number' | 'year'
 
-type Cell = { key: string; to: string; title: string; label: string; number: string; year: string; kind: string }
+type Cell = { key: string; to: string; title: string; label: string; number: string; year: string; kind: string; thumb?: { src: string; frame: 'browser' | 'app' | 'phone' } }
 
 const CELLS: Cell[] = [
   ...WORK.map((w) => ({
@@ -20,6 +20,7 @@ const CELLS: Cell[] = [
     number: w.number,
     year: w.dates[0].slice(0, 4),
     kind: w.kind,
+    thumb: w.thumb,
   })),
   // 마지막 칸: 직접 만든 도구 모음
   { key: 'tools', to: '/tools', title: 'Tools', label: 'Kit · Plugin', number: '07', year: '2026', kind: 'tools' },
@@ -62,7 +63,7 @@ export function WorkGrid() {
       </div>
 
       <ul className="work-grid__cells">
-        {cells.map((c, i) => (
+        {cells.map((c) => (
           <li key={c.key} className="work-cell">
             <div className="work-cell__top mono-l">
               <h2 className="mono-l">
@@ -73,7 +74,17 @@ export function WorkGrid() {
               </h2>
               <span>{c.label}</span>
             </div>
-            <Placeholder label="cover" className={`work-cell__cover${i % 2 ? ' is-strong' : ''}`} />
+            <div className={`work-cell__cover work-cell__cover--${c.thumb?.frame ?? c.kind}`}>
+              {c.thumb ? (
+                <DeviceThumb src={c.thumb.src} frame={c.thumb.frame} />
+              ) : (
+                // Tools: 컬러 제너레이터 플러그인 창 위에 키트로 만든 스토어 스크린샷 한 장
+                <>
+                  <DeviceThumb src="/media/tool-gen-thumb.jpg" frame="app" className="tools-thumb__back" />
+                  <img className="tools-thumb__front" src="/media/tool-kit-thumb.jpg" alt="" loading="lazy" />
+                </>
+              )}
+            </div>
             <p className="mono-l">
               ({c.number}) {c.year}
             </p>

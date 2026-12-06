@@ -217,8 +217,13 @@
 .work-cell__link::after { content: ''; position: absolute; inset: 0; }
 .work-cell__link:focus-visible { outline: none; }
 
-.work-cell__cover { align-self: center; width: 200px; height: 260px; border-radius: 0; }
-.work-cell__cover.is-strong { background: var(--skeleton-strong); }
+/* 커버: 홈 메인 케이스 썸네일처럼 배경 없이 기기 목업만 */
+.work-cell__cover { position: relative; align-self: stretch; height: 260px; display: flex; align-items: center; justify-content: center; }
+.work-cell__cover .work-thumb { margin: 0; }
+.work-cell__cover--browser .work-thumb, .work-cell__cover--app .work-thumb { width: 88%; }
+.work-cell__cover--phone .work-thumb { height: 240px; }
+.work-cell__cover--tools .tools-thumb__back { width: 80%; margin-right: 12%; }
+.tools-thumb__front { position: absolute; right: 6%; bottom: 14px; height: 70%; width: auto; border-radius: 6px; box-shadow: 0 10px 24px -10px rgba(20, 20, 22, 0.45), 0 1px 3px rgba(20, 20, 22, 0.12); }
 
 /* ── 카드 그리드 (Tools, How I work, Capabilities) ── */
 .tools { padding-bottom: var(--space-section); }
@@ -470,7 +475,8 @@
   :root { --space-section: 120px; }
   .work-grid__cells { grid-template-columns: minmax(0, 1fr); }
   .work-cell { border-right: 0 !important; min-height: 380px; }
-  .work-cell__cover { width: 160px; height: 208px; }
+  .work-cell__cover { height: 220px; }
+  .work-cell__cover--phone .work-thumb { height: 200px; }
   .page__header { padding-top: 24px; }
   .site-header__nav { gap: 14px; }
   .page__top-space { height: 72px; }

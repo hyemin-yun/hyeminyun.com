@@ -69,6 +69,23 @@ export function Statement() {
 }
 
 // 메인 작업물 썸네일: 케이스 상단 목업(브라우저 · 앱 창 · 폰)의 첫 화면을 작게. 배경 없이 그림자만
+export function DeviceThumb({ src, frame, className = '' }: { src: string; frame: 'browser' | 'app' | 'phone'; className?: string }) {
+  return (
+    <div className={`${className} work-thumb work-thumb--${frame}`} aria-hidden="true">
+      <div className="work-thumb__frame">
+        {frame === 'browser' && (
+          <span className="work-thumb__bar">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+        <img src={src} alt="" loading="lazy" />
+      </div>
+    </div>
+  )
+}
+
 function WorkThumb({ item }: { item: WorkCase }) {
   const t = item.thumb
   if (!t) return <Placeholder label="thumb" className="work-row__thumb" />
