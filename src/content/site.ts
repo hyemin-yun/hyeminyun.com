@@ -65,8 +65,7 @@ export const TOOLS: Tool[] = [
       constraints: [
         { id: 'C01', text: 'App\u00a0Store, Google\u00a0Play, Microsoft\u00a0Store의 규격이 기기마다 다름' },
         { id: 'C02', text: '앱마다 브랜드 색이 다름' },
-        { id: 'C03', text: '상태바가 있는 화면과 없는 화면이 섞여 있음' },
-        { id: 'C04', text: '사내 개발자도 직접 써야 함' },
+        { id: 'C03', text: '사내 개발자도 직접 써야 함' },
       ],
     },
     decisions: [

@@ -646,6 +646,7 @@ export function ToolPage() {
           <section className="page-pad tool-problem">
             <p className="mono-l muted">Problem · 왜 만들었나</p>
             <h2 className="h1 tool-problem__heading"><Hl text={tool.context.heading} /></h2>
+            <div className="tool-problem__side">
             <p className="body-l">{nb(tool.context.body)}</p>
             <ul className="tool-problem__constraints">
               {tool.context.constraints.map((c) => (
@@ -655,6 +656,7 @@ export function ToolPage() {
                 </li>
               ))}
             </ul>
+            </div>
           </section>
         )}
         {tool.video && (
