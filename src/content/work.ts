@@ -251,7 +251,7 @@ export const WORK: WorkCase[] = [
       { label: 'Role', value: '총괄 · 기획 · 디자인 · 개발' },
       {
         label: 'What I did',
-        value: '디자인과 코드 협업 체계, 리디자인 명세와 검수, cc-coui-sync 스킬 제작, 파운데이션 규칙(색, 모서리, 크기), 문서 사이트 기획 · 디자인 · 개발',
+        value: '디자인과 코드 협업 체계, 리디자인 명세와 검수, cc-coui-sync 스킬 제작, 파운데이션 규칙, 문서 사이트 기획 · 디자인 · 개발',
       },
     ],
   },
