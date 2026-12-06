@@ -136,7 +136,6 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '디자인과 코드는 왜 서로 다른 값을 쓰고 있을까',
       pain: { cause: '같은 역할의 값이 컴포넌트마다 다르고, 무엇을 반영으로 볼지 사람마다 다름', effect: '디자인에서 정한 내용이 코드에 빠지고, 다크와 고대비 모드에서 대비가 부족함' },
-      hypothesis: '디자인에서 정한 내용이 코드, Figma, 라이브러리에 똑같이 반영되게 합니다.',
       body: 'CoUI는 웹과 Flutter 앱을 같은 코드로 그리는 코코드의 디자인 시스템입니다. 합류했을 때, 같은 역할의 값이 컴포넌트마다 달랐고, 다크와 고대비 모드에서 글자가 잘 읽히지 않는 문제가 있었습니다.',
       constraints: [
         { id: 'C01', text: '웹과 Flutter 두 플랫폼' },
@@ -275,7 +274,6 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '코드를 모르는 사람도 AI 에이전트에게 앱을 맡길 수 있을까',
       pain: { cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음', effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움' },
-      hypothesis: '코드를 모르는 사업자도 에이전트가 무엇을 바꾸는지 보고 맡길 수 있게 합니다.',
       body: '에이전트가 무엇을 바꾸는지 화면에 보이지 않는 것이 문제였습니다. 그래서 "바꾸기 전에 보여 주고 묻는다"를 기준으로 삼았습니다.',
       constraints: [
         { id: 'C01', text: '기존 기능은 유지' },
@@ -371,9 +369,7 @@ export const WORK: WorkCase[] = [
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE 설계',
     org: 'Cocode',
     highlight: '185 screens',
-    overviewLead: 'Cocode IDE는 말로 앱을 만들고 AI 에이전트가 코드를 고쳐 주는 데스크톱 앱입니다. 코드를 모르는 사업자도 ==AI에게 믿고 맡길 수 있도록== 기획하고 디자인했습니다.',
-    overviewBody:
-      '에이전트가 파일을 바꾸거나 명령을 실행하기 전에는 사용자에게 먼저 허락을 받게 했습니다. 다른 에이전트로 넘길 때도 무엇을 넘길지 사용자가 고릅니다. Free, Pro, Admin 세 권한의 화면 185개와 예외 상태 40여 개를 설계했고, 2026년 10월에 출시했습니다.',
+    overviewLead: 'Cocode IDE는 말로 앱을 만들고 AI가 코드를 고쳐 주는 데스크톱 앱입니다. ==서비스 기획과 UX·UI 디자인==을 맡아 2026년 10월에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
@@ -410,8 +406,7 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '처음 보는 사람과 현금을 직접 바꾸는 앱을 어떻게 믿게 할까',
       pain: { cause: '개인끼리 직접 만나 현금을 바꿈', effect: '선입금 사기, 위조지폐, 약속 불이행이 걱정됨' },
-      hypothesis: '처음 보는 사람과도 안심하고 만나 환전할 수 있게 합니다.',
-      body: '보따리는 개인끼리 직접 만나 현금을 바꾸는 서비스입니다. 그래서 화면을 예쁘게 만드는 것보다 처음 보는 사람을 믿고 만나게 하는 일이 먼저였습니다. 브랜드도 없는 상태라 로고부터 앱과 운영 콘솔까지 함께 만들었습니다.',
+      body: '거래가 직접 만나야 끝나기 때문에, 화면을 예쁘게 만드는 것보다 처음 보는 사람을 믿고 만나게 하는 일이 먼저였습니다. 브랜드도 없는 상태였습니다.',
       constraints: [
         { id: 'C01', text: '모바일 앱과 웹 운영 콘솔' },
         { id: 'C02', text: 'Light, Dark, 고대비 Light, 고대비 Dark' },
@@ -506,8 +501,6 @@ export const WORK: WorkCase[] = [
     org: 'Cocode',
     highlight: '106 screens',
     overviewLead: 'Bottari FX는 처음 보는 사람끼리 만나 현금을 바꾸는 환전 앱입니다. 브랜드부터 앱과 운영 콘솔까지, ==안심하고 거래할 수 있게== 디자인했습니다.',
-    overviewBody:
-      '로고와 브랜드 가이드를 만들고, 모바일 앱과 웹 운영 콘솔 화면 106개를 디자인했습니다. 만날 장소, 대화 속 위험 알림, 본인인증과 후기로 처음 보는 상대도 믿고 만날 수 있게 했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
@@ -532,11 +525,9 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '==보여 줄 고객 사례가 거의 없는== 개발사를 어떻게 소개할까',
       pain: { cause: '공개할 수 있는 운영 중인 고객 사례가 거의 없음', effect: '한 팀이 만들고 넘긴다는 말을 뒷받침할 근거가 부족함' },
-      hypothesis: '고객 사례 없이도 방문자가 이 회사가 하는 일을 첫 화면에서 이해하게 합니다.',
-      body: '코코드는 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사입니다. 회사 사이트로 이 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 첫 화면에서 직접 보여 주기로 했습니다.',
+      body: '한 팀이 만들어 넘겨 준다는 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 첫 화면에서 직접 보여 주기로 했습니다.',
       constraints: [
-        { id: 'C01', text: '공개할 수 있는 고객 사례와 성과 숫자가 거의 없음' },
-        { id: 'C02', text: '디자인한 화면과 구현된 화면이 섹션마다 조금씩 다름' },
+        { id: 'C01', text: '디자인한 화면과 구현된 화면이 섹션마다 조금씩 다름' },
       ],
     },
     points: [
@@ -584,7 +575,7 @@ export const WORK: WorkCase[] = [
     org: 'Cocode',
     highlight: '1px to Figma',
     overviewLead:
-      'cocode.im은 코코드의 회사 사이트입니다. 앱, 웹, 서버를 한 팀이 만든다는 것을 보여 줘야 했지만 고객 사례가 거의 없어서, ==숫자 대신 만드는 과정을 보여 주는== 첫 화면을 기획하고 디자인했습니다.',
+      'cocode.im은 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사 코코드의 회사 사이트입니다. ==첫 화면 기획과 디자인==을 맡았습니다.',
     overviewBody: '첫 화면 애니메이션은 Claude Code와 함께 코드로 구현했습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.09' },
@@ -611,8 +602,7 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '끊기는 매장 업무를 ==한 흐름으로== 이을 수 있을까',
       pain: { cause: 'Web ERP의 기능별 메뉴를 모바일에 그대로 옮김', effect: '한 업무를 끝내려고 여러 화면을 오가야 함' },
-      hypothesis: '운영자가 매장에서 한 업무를 화면을 오가지 않고 끝내게 합니다.',
-      body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다. 그래서 운영자가 일하는 순서에 맞춰 구조를 다시 짜고, 모바일에는 매장에서 바로 해야 하는 업무만 남겼습니다.',
+      body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다.',
       constraintsLabel: 'Heard from ops · 운영팀에게 들은 것',
       constraints: [
         { id: '01', text: '모바일에서는 상품 등록을 가장 많이 함' },
@@ -679,8 +669,7 @@ export const WORK: WorkCase[] = [
     org: 'Fainders.AI',
     highlight: '6 → 3 steps',
     overviewLead:
-      'Mobile ERP는 AI 무인매장 운영자가 매장에서 입고, 재고 확인, 폐기를 처리하는 앱입니다. 상품 하나를 처리하는 데도 ==여러 화면을 오가야== 했던 흐름을, 운영자가 일하는 순서대로 다시 설계했습니다.',
-    overviewBody: '운영팀 인터뷰와 매장 QA로 실제 업무 순서를 확인하고 메뉴, 목록, 검색 흐름을 다시 짰습니다. 상품을 찾아 처리하는 단계는 설계 기준 6단계에서 3단계로 줄었습니다.',
+      'Mobile ERP는 AI 무인매장 운영자가 매장에서 입고, 재고 확인, 폐기를 처리하는 앱입니다. 운영자가 ==일하는 순서대로== 메뉴와 흐름을 다시 설계했습니다.',
     meta: [
       { label: 'Period', value: '2024.01 ~ 2024.06' },
       { label: 'Team', value: 'Product\u00a0Designer\u00a02\u00a0· Frontend\u00a02\u00a0· Backend\u00a01\u00a0· Operations\u00a02' },
@@ -702,8 +691,7 @@ export const WORK: WorkCase[] = [
     ],
     context: {
       heading: '프로젝트를 열지 않아도 ==내\u00a0다음 할\u00a0일==을 알 수 있을까',
-      hypothesis: '알림과 기록만 보고도 내가 다음에 할 일과 바뀐 내용을 알 수 있게 합니다.',
-      body: 'Norric에서는 여러 사람이 DDQ 프로젝트 하나를 함께 씁니다. 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만 사용자는 프로젝트를 늘 열어 두지 않습니다. 그래서 내 업무의 변경을 놓치거나 수시로 들어가 확인해야 했습니다. 화면을 그리기 전에 무엇을, 누구에게, 어떤 단위로 보여 줄지부터 정했습니다.',
+      body: 'Norric에서는 여러 사람이 DDQ 프로젝트 하나를 함께 씁니다. 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만 사용자는 프로젝트를 늘 열어 두지 않습니다. 그래서 내 업무의 변경을 놓치거나 수시로 들어가 확인해야 했습니다.',
       constraints: [
         { id: 'C01', text: '출시 전 제품이라 실제 사용 데이터가 없음' },
         { id: 'C02', text: '미국 오피스의 Founder, 개발팀과 원격으로 리뷰' },
@@ -771,7 +759,6 @@ export const WORK: WorkCase[] = [
     highlight: '10 triggers',
     overviewLead:
       '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 ==협업 알림과 편집 기록 규칙==을 설계했습니다.',
-    overviewBody: '어떤 일이 생겼을 때 누구에게 어떤 순서로 알릴지 정하고, 알림 하나로 해당 질문까지 바로 갈 수 있게 했습니다. 여러 사람이 고친 답변의 기록을 읽기 쉬운 단위로 묶는 편집 기록(Audit log)도 설계했습니다.',
     meta: [
       { label: 'Period', value: '2026.02 ~ 2026.04' },
       { label: 'Team', value: 'Product Designer 2 · Frontend 2' },
