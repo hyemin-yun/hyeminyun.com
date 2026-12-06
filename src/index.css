@@ -83,3 +83,9 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+/* 큰 모니터: 1440 노트북 화면은 그대로 두고, 더 넓은 화면에서는 페이지 전체를 조금씩 키워요.
+   2400 이상은 1.33배에서 멈춰서, 2560 모니터에서도 1920 화면처럼 보여요. */
+@media (min-width: 1600px) { html { zoom: 1.1; } }
+@media (min-width: 1920px) { html { zoom: 1.2; } }
+@media (min-width: 2400px) { html { zoom: 1.33; } }

@@ -203,17 +203,21 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     let acc = 0
     let restFrames = 0
 
+    // 넓은 화면에서는 html에 zoom을 걸어요. 화면 좌표(getBoundingClientRect, clientX)를 이 안의 CSS px로 바꿀 때 나눠요
+    const scale = (base: DOMRect) => base.width / (container.offsetWidth || base.width || 1) || 1
+
     const measure = () => {
       width = container.clientWidth
       height = container.clientHeight
       const base = container.getBoundingClientRect()
+      const k = scale(base)
       obstacles = [...container.querySelectorAll<HTMLElement>('[data-obstacle]')].map((el) => {
         const r = el.getBoundingClientRect()
         return {
-          left: r.left - base.left,
-          top: r.top - base.top,
-          right: r.right - base.left,
-          bottom: r.bottom - base.top,
+          left: (r.left - base.left) / k,
+          top: (r.top - base.top) / k,
+          right: (r.right - base.left) / k,
+          bottom: (r.bottom - base.top) / k,
         }
       })
     }
@@ -303,7 +307,7 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
       if ((e.target as HTMLElement).closest('a, button, input, textarea, select, .crossword__cell, .clue')) return
       const base = container.getBoundingClientRect()
       const size = markSize(width)
-      const x = Math.max(size / 2, Math.min(width - size / 2, e.clientX - base.left))
+      const x = Math.max(size / 2, Math.min(width - size / 2, (e.clientX - base.left) / scale(base)))
       addMark(x, -size)
       wake()
     }
@@ -314,8 +318,9 @@ export function FallingMarks({ containerRef }: { containerRef: RefObject<HTMLEle
     const onPointerMove = (e: PointerEvent) => {
       if (reduceMotion.matches || e.pointerType !== 'mouse') return
       const base = container.getBoundingClientRect()
-      const x = e.clientX - base.left
-      const y = e.clientY - base.top
+      const k = scale(base)
+      const x = (e.clientX - base.left) / k
+      const y = (e.clientY - base.top) / k
       const now = performance.now()
       if (lastPointer) {
         const dt = Math.max((now - lastPointer.t) / 1000, 1 / 120)
