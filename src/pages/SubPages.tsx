@@ -636,9 +636,13 @@ export function ToolPage() {
             </div>
           </section>
         )}
-        {tool.demo === 'brand' && (
-          <section className="page-pad tool-try" aria-label="직접 써 보기">
-            <BrandPlayground />
+        {tool.video && (
+          <section className="page-pad tool-video" aria-labelledby="tool-video-title">
+            <p className="mono-l muted">In Figma · 실제로 쓰는 모습</p>
+            <h2 id="tool-video-title" className="sr-only">Figma에서 쓰는 모습</h2>
+            <div className="case-stage tool-video__stage">
+              <PointVideo src={tool.video.src} poster={tool.video.poster} label={tool.video.label} width={tool.video.width} height={tool.video.height} />
+            </div>
           </section>
         )}
         {!tool.io && !tool.demo && tool.hero && (
@@ -665,13 +669,11 @@ export function ToolPage() {
             </div>
           </section>
         )}
-        {tool.video && (
-          <section className="page-pad tool-video" aria-labelledby="tool-video-title">
-            <p className="mono-l muted">In Figma · 실제로 쓰는 모습</p>
-            <h2 id="tool-video-title" className="sr-only">Figma에서 쓰는 모습</h2>
-            <div className="case-stage tool-video__stage">
-              <PointVideo src={tool.video.src} poster={tool.video.poster} label={tool.video.label} width={tool.video.width} height={tool.video.height} />
-            </div>
+        {tool.demo === 'brand' && (
+          <section className="page-pad tool-try" aria-labelledby="tool-try-title">
+            <p className="mono-l muted">Try · 직접 써 보기</p>
+            <h2 id="tool-try-title" className="sr-only">직접 써 보기</h2>
+            <BrandPlayground />
           </section>
         )}
         {tool.decisions && (
