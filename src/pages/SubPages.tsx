@@ -4,7 +4,7 @@ import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
 import { BrandPlayground } from '../components/BrandPlayground'
-import { ContactSection, Principles, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
+import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
@@ -1027,7 +1027,6 @@ export function AboutPage() {
         ))}
       </section>
 
-      <Principles />
       <ContactSection />
     </PageShell>
   )

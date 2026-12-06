@@ -1,5 +1,5 @@
 import { Hero } from '../components/Hero'
-import { ContactSection, Principles, Statement, ToolsGrid, WorkList } from '../components/Sections'
+import { ContactSection, Statement, ToolsGrid, WorkList } from '../components/Sections'
 import { usePageTitle } from './usePageTitle'
 
 // Home: 히어로 아래로 Figma "Home · List view 1440" 순서대로 이어져요.
@@ -12,7 +12,6 @@ export function HomePage() {
       <Statement />
       <WorkList />
       <ToolsGrid />
-      <Principles />
       <ContactSection />
     </>
   )
