@@ -227,7 +227,7 @@ export const WORK: WorkCase[] = [
     tags: ['System', 'Tokens', 'Accessibility'],
     summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
     org: 'Cocode',
-    highlight: '130+ components',
+    highlight: '117 redesign issues',
     overviewLead: '코코드의 디자인 시스템인 CoUI를 총괄하며, 웹과 Flutter 두 플랫폼에서 ==디자인과 코드가 같은 값을 쓰도록== 이끌었습니다.',
     overviewBody:
       '시스템 설계부터 문서 사이트 개발까지 맡아, Figma의 디자인과 실제 코드가 같은 결정을 담게 하는 데 집중했습니다. 구현은 AI 에이전트에게 맡기고, 저는 무엇을 바꿀지 정한 뒤 둘이 맞는지 확인했습니다. 이렇게 리디자인 117건을 명세부터 게시까지 이끌었고, 디자인 시스템을 오픈소스로 공개했습니다.',
@@ -581,7 +581,7 @@ export const WORK: WorkCase[] = [
     tags: ['Web', 'Prompt demo'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
     org: 'Cocode',
-    highlight: '3.3 → 4.5:1 contrast',
+    highlight: '1px to Figma',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 ==숫자 대신 만드는 과정을 보여 주기로== 했습니다.',
     overviewBody: '첫 화면의 아스키 애니메이션은 코드로 구현했습니다. About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다.',
