@@ -1157,3 +1157,7 @@
 .pt-table td:last-child { color: var(--muted); }
 .pt-table__ko { display: inline; margin-left: 6px; font-size: 0.76em; color: var(--muted); opacity: 0.8; font-weight: 400; }
 .pt-table td:last-child .pt-table__ko { opacity: 0.75; }
+
+/* 큰 모니터: 케이스 이미지는 1440 화면에서의 폭(1280)보다 넓어지지 않게 가운데에 둬요. 글은 그대로 넓게 써요 */
+.case-page .decision__images,
+.case-page .points__media { width: 100%; max-width: 1280px; margin-inline: auto; box-sizing: border-box; }
