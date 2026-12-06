@@ -1181,14 +1181,14 @@
 .fig-img { position: relative; border-radius: 10px; }
 .fig-img--focus { overflow: hidden; }
 /* 강조 영역 밖은 어둡게, 안은 라임 선 */
-.fig-img__focus { position: absolute; border-radius: 8px; outline: 2px solid #d4ff3a; outline-offset: 0; box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.5); pointer-events: none; }
+.fig-img__focus { position: absolute; border-radius: 8px; outline: 2px solid var(--brand); outline-offset: 0; box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.5); pointer-events: none; }
 .fig-mark {
   display: inline-grid; place-items: center; flex: none;
   width: 22px; height: 22px; border-radius: 50%;
-  background: #d4ff3a; color: #141416;
+  background: var(--brand-ink, var(--brand)); color: #fff;
   font-family: var(--font-helvetica); font-size: 12px; font-weight: 500; line-height: 1;
 }
-.fig-img__mark { position: absolute; left: 12px; top: 12px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(20, 20, 22, 0.85); }
+.fig-img__mark { position: absolute; left: 12px; top: 12px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff; }
 .fig-img--focus .fig-img__mark { transform: translate(-50%, -50%); }
 .fig-img:not(.fig-img--focus) .fig-img__mark { transform: none; }
 .fig-cap { display: flex; gap: 10px; align-items: baseline; }
@@ -1196,3 +1196,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .fig-img__focus { transition: box-shadow 0.3s ease; }
 }
+
+/* Points (짧은 케이스)도 같은 위계 */
+.case-page--annotated .points__cell .body-m { color: #6b6b70; line-height: 1.78; }
+.case-page--annotated .points__cell .em { color: var(--ink); font-weight: 600; }
+.case-page--annotated .points__issue { font-weight: 600; letter-spacing: -0.03em; }
+.decision__images li.has-mark { position: relative; }

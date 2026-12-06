@@ -213,12 +213,14 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
   const ord = annotated && n ? ` ${String(n).padStart(2, '0')}` : ''
   const text = annotated ? rich : nb
   let m = 0
-  const nextMark = () => (annotated ? MARKS[m++] : undefined)
+  // 그림이 두 장 이상일 때만 a·b·c를 달아요. 한 장이면 표시가 오히려 군더더기예요
+  const figCount = d.figure.images.length + (d.figure.cards?.length ?? 0) + (d.figure.after?.length ?? 0)
+  const nextMark = () => (annotated && figCount > 1 ? MARKS[m++] : undefined)
   const cap = (c: string | undefined, mark?: string) =>
     c && (
       <p className="body-s fig-cap">
         {mark && <span className="fig-mark" aria-hidden="true">{mark}</span>}
-        {nb(c)}
+        <span>{nb(c)}</span>
       </p>
     )
   const cells = [
@@ -287,8 +289,9 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
                 )}
               </li>
             ))}
-            {d.figure.cards.map((c) => (
-              <li key={c.title}>
+            {d.figure.cards.map((c) => { const mk = nextMark(); return (
+              <li key={c.title} className={mk ? 'has-mark' : undefined}>
+                {mk && <span className="fig-mark fig-img__mark" aria-hidden="true">{mk}</span>}
                 <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}${c.items.length > 5 ? ' figure-card--dense' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
                   {c.stat ? (
@@ -312,15 +315,18 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
                   )}
                   {c.check && <p className="figure-card__note">{c.check}</p>}
                 </div>
-                <p className="body-s">{nb(c.caption)}</p>
+                {annotated ? cap(c.caption, mk) : <p className="body-s">{nb(c.caption)}</p>}
               </li>
-            ))}
-            {d.figure.after?.map((img) => (
-              <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
-                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
-              </li>
-            ))}
+            )})}
+            {d.figure.after?.map((img) => {
+              const mk = nextMark()
+              return (
+                <li key={img.src}>
+                  {annotated ? <FigImg img={img} mark={mk} /> : <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />}
+                  {annotated ? cap(img.caption, mk) : img.caption && <p className="body-s">{nb(img.caption)}</p>}
+                </li>
+              )
+            })}
           </ul>
         ) : d.figure.images.length ? (
           // 같은 크기 프레임 3개를 나란히. 프레임마다 해당 기능 쪽으로 확대하고 나머지는 어둡게 처리한 이미지예요
@@ -559,6 +565,8 @@ export function CasePage() {
                           </figure>
                         ) : pt.image?.video ? (
                           <PointVideo src={pt.image.video} srcHevc={pt.image.videoHevc} poster={pt.image.src} label={pt.image.alt} />
+                        ) : pt.image && item.annotated && pt.image.focus ? (
+                          <FigImg img={pt.image} />
                         ) : pt.image ? (
                           <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} style={pt.image.aspect ? { aspectRatio: pt.image.aspect } : undefined} />
                         ) : null}
@@ -571,7 +579,7 @@ export function CasePage() {
                                 {ko}
                               </dt>
                               {en === 'Problem' && pt.issue && <dd className="h3 points__issue">{pt.issue}</dd>}
-                              {v && <dd className="body-m">{v}</dd>}
+                              {v && <dd className="body-m">{item.annotated ? rich(v) : v}</dd>}
                             </div>
                           ))}
                         </dl>
