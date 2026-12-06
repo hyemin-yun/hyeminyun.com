@@ -252,7 +252,8 @@
   transition: background-color 0.15s ease;
 }
 .card:last-child { border-right: 0; }
-.card--principle { min-height: 320px; }
+.card--principle { min-height: 300px; }
+.principle__metric { margin: 24px 0 0; font-size: clamp(48px, 5vw, 80px); line-height: 1; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .principle__body { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
 .principle__link { text-decoration: underline; text-underline-offset: 3px; }
 .card--cap { min-height: 320px; }

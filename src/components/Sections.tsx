@@ -206,11 +206,15 @@ export function Principles() {
             <li key={p.n} className="card card--principle">
               <div className="card__top mono-s">
                 <span>({p.n})</span>
-                <span className="muted">{p.label}</span>
               </div>
+              {/* 빈 공간 대신 근거 숫자를 크게 */}
+              <p className="principle__metric" aria-hidden="true">{p.metric}</p>
               <div className="principle__body">
                 <h3 className="h2">{p.title}</h3>
-                <p className="body-m">{p.proof}</p>
+                <p className="body-m">
+                  <span className="sr-only">{p.metric}: </span>
+                  {p.proof}
+                </p>
               </div>
               {item && (
                 <Link className="card__link mono-l principle__link" to={`/work/${item.slug}`}>

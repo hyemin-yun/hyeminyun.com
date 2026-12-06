@@ -199,10 +199,10 @@ export const TOOLS: Tool[] = [
 
 // 일하는 원칙. 각 칸은 근거가 되는 케이스로 연결돼요. 수치는 케이스에서 확인된 것만 써요.
 export const PRINCIPLES = [
-  { n: '01', label: 'Fewer steps', title: '줄어든 단계', proof: '무인매장 ERP 6단계 → 3단계', case: 'store-operations-flow' },
-  { n: '02', label: 'Edge cases', title: '예외까지 설계', proof: '화면 106, 연결 727, 끊김 0', case: 'bottari' },
-  { n: '03', label: 'Pixel check', title: '1px까지 확인', proof: 'Figma 프레임과 1px 이내로 맞춘 회사 사이트', case: 'cocode-im' },
-  { n: '04', label: 'Rules first', title: '규칙 먼저', proof: '무엇을 누구에게 보낼지부터 정한 협업 알림', case: 'notification-rules' },
+  { n: '01', metric: '6 → 3', title: '단계를 줄이는 설계', proof: '바코드 스캔 한 번으로 줄인 무인매장 상품 처리 단계', case: 'store-operations-flow' },
+  { n: '02', metric: '0', title: '예외까지 그리는 화면', proof: '화면 106개, 연결 727개 중 끊긴 흐름의 수', case: 'bottari' },
+  { n: '03', metric: '1px', title: '1px까지 맞추는 구현', proof: 'Figma 시안과 실제 회사 사이트 사이의 차이', case: 'cocode-im' },
+  { n: '04', metric: '10', title: '규칙부터 정하는 협업', proof: '받는 사람과 우선순위를 먼저 정한 알림 Trigger 수', case: 'notification-rules' },
 ]
 
 export const ABOUT = {
