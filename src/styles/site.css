@@ -1155,5 +1155,5 @@
 .pt-table tbody tr.is-group th, .pt-table tbody tr.is-group td { border-top: 1px solid var(--line); }
 .pt-table tbody tr:first-child th, .pt-table tbody tr:first-child td { border-top: 0; }
 .pt-table td:last-child { color: var(--muted); }
-.pt-table__ko { display: inline; margin-left: 6px; font-size: 0.86em; color: var(--muted); opacity: 0.8; font-weight: 400; }
+.pt-table__ko { display: inline; margin-left: 6px; font-size: 0.76em; color: var(--muted); opacity: 0.8; font-weight: 400; }
 .pt-table td:last-child .pt-table__ko { opacity: 0.75; }
