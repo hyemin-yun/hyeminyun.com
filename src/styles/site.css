@@ -1223,8 +1223,20 @@
 @media (max-width: 760px) { .dp__rest { grid-template-columns: minmax(0, 1fr); } }
 /* 메인 케이스 Decision: 구분선 하나, 왼쪽 정렬 (짧은 케이스와 같게) */
 .decision--point { padding-top: 0; border-top: 0; }
-.points__item--lead { grid-template-columns: minmax(0, 1fr); }
-.points__item--lead .points__title { max-width: 26ch; }
-.points__item--lead .points__media { width: 100%; }
-.points__item--lead .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 900px) { .points__item--lead .points__cells { grid-template-columns: minmax(0, 1fr); } }
+.dp { grid-template-columns: minmax(0, 1fr); }
+.dp .points__title { max-width: 26ch; }
+.dp .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* lead: 그림 위, 본문 폭보다 좁게 */
+.dp--lead .points__media { width: min(100%, 800px); }
+/* side: 왼쪽 제목과 글, 오른쪽 그림 */
+.dp--side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "head media" "cells media"; align-content: start; }
+.dp--side .points__head { grid-area: head; }
+.dp--side .points__media { grid-area: media; }
+.dp--side .points__cells { grid-area: cells; grid-template-columns: minmax(0, 1fr); gap: 0; }
+/* row: 그림을 같은 크기로 나란히 */
+.dp--row .dp__rest--all { gap: 24px; }
+@media (max-width: 900px) {
+  .dp .points__cells { grid-template-columns: minmax(0, 1fr); }
+  .dp--side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "cells"; }
+  .dp--lead .points__media { width: 100%; }
+}

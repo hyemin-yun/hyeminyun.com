@@ -281,21 +281,35 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
     ]
     const [main, ...rest] = items
     const figCaption = d.figure.caption.replace(/^Fig\.\s*\d+\s+/, '')
+    // 변주: 위 그림(lead) → 왼쪽 글·오른쪽 그림(side) → 그림 나란히(row)
+    const variant = (['lead', 'side', 'row'] as const)[((n ?? 1) - 1) % 3]
+    const shown = variant === 'row' && rest.length > 0 && rest.length < 3 ? [] : rest
+    const rowItems = variant === 'row' && rest.length > 0 && rest.length < 3 ? items : null
     return (
       <div className="decision decision--point">
-        <div className="points__item points__item--lead">
+        <div className={`points__item dp dp--${variant}`}>
           <div className="points__head">
             <p className="mono-l points__no">개선 방안{ord}</p>
             <h3 className="h1 points__title">{d.title}</h3>
           </div>
           <div className="points__media dp__media">
+            {rowItems ? (
+              <ul className="dp__rest dp__rest--all" style={{ '--n': rowItems.length } as React.CSSProperties}>
+                {rowItems.map((it, k) => (
+                  <li key={it.key}>
+                    {it.node}
+                    {(k === 0 ? it.caption || figCaption : it.caption) && <p className="body-s muted">{nb((k === 0 ? it.caption || figCaption : it.caption) as string)}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (<>
             <figure className="dp__main">
               {main ? main.node : <Placeholder label="이미지 준비 중" className="decision__placeholder" />}
               {(main?.caption || figCaption) && <figcaption className="body-s muted">{nb(main?.caption || figCaption)}</figcaption>}
             </figure>
-            {rest.length > 0 && (
-              <ul className="dp__rest" style={{ '--n': rest.length } as React.CSSProperties}>
-                {rest.map((it) => (
+            {shown.length > 0 && (
+              <ul className="dp__rest" style={{ '--n': shown.length } as React.CSSProperties}>
+                {shown.map((it) => (
                   <li key={it.key}>
                     {it.node}
                     {it.caption && <p className="body-s muted">{nb(it.caption)}</p>}
@@ -303,6 +317,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
                 ))}
               </ul>
             )}
+            </>)}
           </div>
           <dl className="points__cells">
             <div className="points__cell">
