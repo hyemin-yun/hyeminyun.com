@@ -75,7 +75,7 @@ export const TOOLS: Tool[] = [
     },
     decisions: [
       {
-        issue: '규격은 스토어와 기기마다 다른데, 매번 새로 찾았어요',
+        issue: '스토어와 기기마다 다른데 매번 새로 찾던 규격',
         title: '규격은 한 키트에, 모양은 두 가지로 줄였어요',
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌어요.',
         decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았어요. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄어요.',
@@ -83,7 +83,7 @@ export const TOOLS: Tool[] = [
         figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
       },
       {
-        issue: '규격마다 기기 프레임이 따로 있으면, 고칠 곳도 그만큼 늘어나요',
+        issue: '규격마다 따로 있으면 고칠 곳도 그만큼 늘어나는 기기 프레임',
         title: '기기 목업은 컴포넌트로, 한 번 고치면 모든 규격에 반영돼요',
         problem: 'iPhone, iPad 세로와 가로, Android, iPhone Duo까지 규격마다 다른 기기 프레임이 필요했어요.',
         decision: '기기 목업을 컴포넌트로 만들고 모든 템플릿이 이를 가져다 쓰게 했어요. 목업 모양을 고치면 모든 템플릿에 바로 반영되고, 브랜드 색은 앱마다 변수 모드를 하나씩 더하는 방식으로 관리해요.',
@@ -91,7 +91,7 @@ export const TOOLS: Tool[] = [
         figure: { caption: '', images: [{ src: '/media/tool-kit-devices.jpg', alt: '키트의 기기 목업 컴포넌트 여섯 개. iPhone, iPad 세로, iPad 가로, Android 휴대전화, iPhone Duo 안쪽 가로, iPhone Duo 바깥쪽' }] },
       },
       {
-        issue: '앱마다 색과 화면 상태가 달라, 손으로 맞춰야 했어요',
+        issue: '앱마다 달라서 손으로 맞추던 색과 화면 상태',
         title: '브랜드 색 하나와 화면만 넣으면 나머지는 키트가 맞춰요',
         problem: '앱마다 브랜드 색이 다르고, 상태바가 없는 화면은 프레임 안에서 위치가 어긋났어요.',
         decision: '그라디언트 끝 색은 브랜드 색에서 자동으로 계산하고, 상태바가 없는 화면은 알아서 내려 맞추게 했어요.',
@@ -99,7 +99,7 @@ export const TOOLS: Tool[] = [
         figure: { caption: '', images: [{ src: '/media/tool-kit-ipad.jpg', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' }] },
       },
       {
-        issue: '카피를 쓰는 일도 매번 반복됐어요',
+        issue: '매번 반복되던 카피 작성',
         title: '빠진 정보는 먼저 묻고, 결과는 Figma로 만들어요',
         problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했어요.',
         decision: 'Claude Code 스킬도 함께 만들었어요. 스킬은 앱 이름이나 장별 문구처럼 빠진 정보를 먼저 묻고, 결과를 Figma 페이지로 만들어요. 스킬은 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않는 약속으로 정했어요.',
@@ -163,7 +163,7 @@ export const TOOLS: Tool[] = [
     },
     decisions: [
       {
-        issue: '색을 정해도, 체계에 맞추는 일이 남아 있었어요',
+        issue: '색을 정한 뒤에도 남는 체계 맞추기',
         title: '메인 색 하나로 체계 전체를 만들어요',
         problem: '브랜드 색을 정한 뒤에도 단계별 팔레트와 시맨틱 색을 CoUI 체계에 맞게 다시 맞춰야 했어요.',
         decision: '브랜드 색 하나만 넣으면 10단계 팔레트와 시맨틱 73슬롯이 CoUI 규칙대로 채워져요. 브랜드 색이 정보나 성공 색과 겹치면, 색상각을 옮겨 서로 구분되게 보정해요.',
@@ -171,7 +171,7 @@ export const TOOLS: Tool[] = [
         figure: { caption: '', images: [{ src: '/media/tool-gen-palette.jpg', alt: '팔레트 탭. 브랜드 색으로 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' }] },
       },
       {
-        issue: '어떤 색에서 시작할지부터 판단이 필요했어요',
+        issue: '어떤 색에서 시작할지부터 정해야 함',
         title: '업종을 고르면 대비를 통과한 후보부터 보여 줘요',
         problem: '개발자에게는 어떤 색이 업종에 맞는지, 그 색이 화면에서 읽히는지 판단할 기준이 없었어요.',
         decision: '업종을 고르면 어울리는 후보를 먼저 보여 줘요. 후보마다 흰 글자 대비, 쓰이는 단계, 네 모드의 통과 여부를 함께 적었어요. 마음에 드는 후보는 비교에 담아 같은 화면을 Light와 Dark로 나란히 봐요.',
@@ -182,7 +182,7 @@ export const TOOLS: Tool[] = [
         ] },
       },
       {
-        issue: 'Figma와 코드에 색이 따로 있으면, 언젠가 어긋나요',
+        issue: 'Figma와 코드에 따로 있으면 언젠가 어긋나는 색',
         title: '변수는 만들지 않고, 코드 한 줄을 만들어요',
         problem: '색의 기준은 코드인데, 플러그인이 Figma 변수를 따로 만들면 두 곳의 값이 어긋날 수 있어요.',
         decision: '플러그인은 Figma 변수를 만들지 않고, 코드에 붙여 넣을 한 줄만 만들어요. 붙여 넣기 전에는 대비 탭에서 네 모드의 값을 표로 확인해요.',

@@ -137,77 +137,77 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '"반영됐다"의 뜻을 하나로 정했어요',
-        issue: '같은 "반영됐다"가 사람마다 다른 뜻이었어요',
+        issue: '사람마다 다르게 쓰던 "반영됐다"',
         problem: '디자인에서 정한 내용이 코드까지 가지 못하고 중간에 빠지곤 했어요. 머지된 것, 캔버스에 그려진 것, 라이브러리에 게시된 것이 구분되지 않아 "반영됐다"의 뜻이 사람마다 달랐어요.',
         decision: '반영으로 보는 조건은 코드 머지, 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 가지예요. 하나라도 빠지면 프리뷰로 둬요. 리디자인 작업은 GitHub 이슈로 관리하고, 코드가 머지돼도 이슈는 자동으로 닫히지 않아요. 제가 캔버스에서 결과를 확인한 뒤에 닫아요. 열린 질문이 없어야 결정완료로 넘어가고, 보드의 칸마다 카드를 옮기는 사람을 정했어요.',
         figure: {
           caption: 'Fig. 01  리디자인이 반영되기까지',
           images: [
-            { src: '/media/coui-copy.jpg', alt: 'Figma 캔버스에 FormattedInput 원본과 FormattedInput (리디자인) 사본이 나란히 있고, 아래에 코드 경로와 시맨틱 토큰을 적은 Properties 표가 있다', caption: '사본 규약: 원본 옆 (리디자인) 사본에서 코드 결과와 맞춰 봐요' },
+            { src: '/media/coui-copy.jpg', alt: 'Figma 캔버스에 FormattedInput 원본과 FormattedInput (리디자인) 사본이 나란히 있고, 아래에 코드 경로와 시맨틱 토큰을 적은 Properties 표가 있다', caption: '사본 규약: 원본 옆 (리디자인) 사본에서 코드 결과와 대조' },
           ],
           cards: [
-            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영이에요', check: '하나라도 빠지면 프리뷰' },
+            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영', check: '하나라도 빠지면 프리뷰' },
           ],
           after: [
-            { src: '/media/coui-flow-changelog.jpg', alt: 'Changelog의 v1.3.0 FAB 리디자인 항목. variant 27개에서 42개로 확장, mini 크기 40에서 48로 조정, Extended 축 신설', caption: '게시: 리디자인은 버전으로 웹과 Flutter에 함께 배포해요' },
+            { src: '/media/coui-flow-changelog.jpg', alt: 'Changelog의 v1.3.0 FAB 리디자인 항목. variant 27개에서 42개로 확장, mini 크기 40에서 48로 조정, Extended 축 신설', caption: '게시: 리디자인은 버전 단위로 웹과 Flutter에 함께 배포' },
           ],
         },
       },
       {
         title: '다른 컴포넌트 안에 쓰이는 부품부터 바꿨어요',
-        issue: '순서를 잘못 정하면 바꾼 컴포넌트를 다시 손봐야 했어요',
+        issue: '순서가 틀리면 다시 손봐야 하는 컴포넌트',
         problem: '리디자인할 컴포넌트가 140여 개였고, 많은 컴포넌트가 안에 다른 부품을 쓰고 있었어요. 바깥 컴포넌트를 먼저 바꾸면 안에 쓰인 부품이 바뀔 때 다시 손봐야 했어요.',
         decision: '먼저 EmptyState 하나로 협업 흐름이 실제로 도는지 시험했어요. 그다음 다른 컴포넌트 안에 쓰이는 부품부터 바꾸고, 그 부품을 쓰는 컴포넌트는 나중에 바꿨어요. 입력, 메뉴와 내비게이션, 오버레이, 표시와 컨테이너, 레이아웃과 창까지 모두 7단계예요.',
         why: 'Icon은 60개, Skeleton은 16개 컴포넌트 안에 쓰여서, 이 부품을 먼저 끝내야 나중에 다시 손보는 일이 없어요.',
         figure: {
           caption: 'Fig. 02  의존 관계로 정한 리디자인 순서',
           images: [
-            { src: '/media/coui-order.jpg', aspect: '1600 / 475', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유를 적어 뒀어요' },
-            { src: '/media/coui-inventory.jpg', alt: '노션 컴포넌트 전체 목록. 컴포넌트마다 상태, 순서, 계열, 분류, 변형 수, 축, 안에 쓰는 부품, 메모 열이 있다', caption: '전체 목록: 컴포넌트마다 안에 쓰는 부품과 변형 수를 기록해요' },
+            { src: '/media/coui-order.jpg', aspect: '1600 / 475', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유 기록' },
+            { src: '/media/coui-inventory.jpg', alt: '노션 컴포넌트 전체 목록. 컴포넌트마다 상태, 순서, 계열, 분류, 변형 수, 축, 안에 쓰는 부품, 메모 열이 있다', caption: '전체 목록: 컴포넌트마다 안에 쓰는 부품과 변형 수 기록' },
           ],
           cards: [
-            { title: '단계별 개수', items: ['시험 운영 · 1', '부품 · 21', '입력 · 23', '메뉴와 내비게이션 · 16', '오버레이 · 7', '표시와 컨테이너 · 27', '레이아웃과 창 · 14'], caption: '시험 1개로 흐름을 확인하고 나머지를 6단계로 나눴어요', stack: true },
+            { title: '단계별 개수', items: ['시험 운영 · 1', '부품 · 21', '입력 · 23', '메뉴와 내비게이션 · 16', '오버레이 · 7', '표시와 컨테이너 · 27', '레이아웃과 창 · 14'], caption: '시험 1개로 흐름 확인, 나머지는 6단계로', stack: true },
           ],
         },
       },
       {
         title: '같은 규칙을 사람, 코드, 에이전트 세 곳에 뒀어요',
-        issue: 'Figma에서 고친 디자인이 코드에서 다시 생성하면 사라졌어요',
+        issue: '코드를 다시 생성하면 사라지는 Figma 수정',
         problem: 'Figma 라이브러리는 코드에서 자동으로 만들어져요. 그래서 Figma에서 직접 고친 값은 코드에 들어가지 않고, 다음에 다시 만들 때 덮어써졌어요. 그래서 어떤 변경이 코드까지 반영됐는지 아무도 확신하지 못했어요.',
         decision: '같은 규칙을 문서 사이트의 기여 가이드, 저장소의 강제 규칙, AI 에이전트 스킬 세 곳에 두었어요. Figma에서 바뀐 것은 직접 만든 cc-coui-sync 스킬로 감지해 이슈로 받고, 반영 상태를 표로 확인해요. 반경 같은 규칙은 코드 상수로 두고 비율은 테스트로 고정했어요.',
         figure: {
           caption: 'Fig. 03  규칙을 두는 세 곳',
           images: [],
           cards: [
-            { title: 'cc-coui-sync', items: ['absorb: 변경을 이슈로', 'status: 반영 상태 표', 'absorb-apply: 코드에 반영'], caption: 'Figma의 변경을 이슈로 받아 사람이 동의한 뒤 반영해요', stack: true },
+            { title: 'cc-coui-sync', items: ['absorb: 변경을 이슈로', 'status: 반영 상태 표', 'absorb-apply: 코드에 반영'], caption: 'Figma의 변경을 이슈로 받아 사람이 동의한 뒤 반영', stack: true },
           ],
           after: [
-            { src: '/media/coui-rules.jpg', alt: '기여 가이드의 규칙 섹션. 브랜치, 네이밍, 토큰, API 대칭, 검증, deprecation 규칙은 엔지니어링 규칙 인덱스 .claude/rules/README.md에 있어요', caption: '강제 규칙: 사람과 에이전트가 같은 규칙 인덱스를 봐요' },
-            { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '코드 상수: 컨트롤 반경은 높이의 25%로 고정해요' },
+            { src: '/media/coui-rules.jpg', alt: '기여 가이드의 규칙 섹션. 브랜치, 네이밍, 토큰, API 대칭, 검증, deprecation 규칙은 엔지니어링 규칙 인덱스 .claude/rules/README.md에 있어요', caption: '강제 규칙: 사람과 에이전트가 함께 보는 규칙 인덱스' },
+            { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '코드 상수: 컨트롤 반경은 높이의 25%로 고정' },
           ],
         },
       },
       {
         title: '어느 모드에서도 대비가 무너지지 않게 색을 계산했어요',
-        issue: '같은 단계인데 초록 글자만 읽기 어려웠어요',
+        issue: '같은 단계인데 초록 글자만 읽기 어려움',
         problem: '상태색은 단계마다 밝기를 눈으로 맞춘 값이라, 같은 단계라도 색마다 흰 바탕 대비가 달랐어요. 초록 글자만 읽기 어려운 문제가 반복됐어요.',
         decision: '목표 대비에서 OKLCH 밝기를 거꾸로 계산해 상태색 10단계를 만들었어요. 이제 같은 단계는 흰 바탕 대비도 같아요. primary는 뉴트럴 잉크색으로 두고, 직접 만든 브랜드 컬러 제너레이터로 브랜드 색 하나에서 팔레트 전체를 만들어요. 그 결과 네 가지 모드 모두에서 접근성 기준에 못 미치는 새 대비가 0건이에요.',
         why: '초록은 같은 밝기 값에서도 더 밝아 보여서, 눈으로 밝기를 맞추면 같은 단계라도 대비가 달라져요.',
         figure: {
           caption: 'Fig. 04  브랜드 컬러 제너레이터',
           images: [
-            { src: '/media/coui-gen-palette.jpg', alt: '브랜드 컬러 제너레이터 팔레트 탭. primary는 브랜드 색이 700 단계, info는 브랜드와 겹쳐 색상각을 20도 보정했다는 설명', caption: '팔레트: 브랜드 색 하나로 10단계를 만들고, 겹치는 info는 색상각을 보정해요' },
-            { src: '/media/coui-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 Light, Dark, HC Light, HC Dark 대비 값', caption: '대비: 4모드 대비 값을 쌍마다 바로 확인해요' },
-            { src: '/media/coui-gen-export.jpg', alt: '내보내기 탭. 브랜드 색의 정본은 코드이며 CoreBrand.fromColor 한 줄을 brands.dart에 넣는다는 안내', caption: '내보내기: 색의 기준이 코드라서 코드 한 줄만 내보내요' },
+            { src: '/media/coui-gen-palette.jpg', alt: '브랜드 컬러 제너레이터 팔레트 탭. primary는 브랜드 색이 700 단계, info는 브랜드와 겹쳐 색상각을 20도 보정했다는 설명', caption: '팔레트: 브랜드 색 하나로 만든 10단계, 겹치는 info는 색상각 보정' },
+            { src: '/media/coui-gen-contrast.jpg', alt: '대비 탭. 전경과 배경 쌍마다 Light, Dark, HC Light, HC Dark 대비 값', caption: '대비: 쌍마다 바로 보는 4모드 대비 값' },
+            { src: '/media/coui-gen-export.jpg', alt: '내보내기 탭. 브랜드 색의 정본은 코드이며 CoreBrand.fromColor 한 줄을 brands.dart에 넣는다는 안내', caption: '내보내기: 색의 기준이 코드라서 코드 한 줄만' },
           ],
         },
       },
     ],
     outputs: [
-      { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리해요' },
+      { src: '/media/coui-out-docpage.jpg', alt: 'Button 문서의 플레이그라운드와 플랫폼 차이 표를 겹쳐 놓은 모습', caption: '컴포넌트 문서: 플레이그라운드부터 접근성, 플랫폼 차이, API까지 같은 순서로 정리' },
       { src: '/media/coui-out-foundations.jpg', alt: '색상, 타이포그래피, 모양 파운데이션 페이지를 겹쳐 놓은 모습', caption: '파운데이션: 색상, 타이포그래피, 모양 등 9개 페이지' },
       { src: '/media/coui-components-poster.jpg', video: '/media/coui-components.mp4', videoHevc: '/media/coui-components-hevc.mp4', alt: 'CoUI 문서 사이트의 컴포넌트 전체 보기 페이지를 Control부터 Utilities까지 위에서 아래로 스크롤하는 화면', caption: '컴포넌트 전체 보기: 리디자인한 컴포넌트를 묶음별로 한 화면에' },
-      { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리했어요' },
+      { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리' },
     ],
     radiusDemo: { note: 'Decision 03의 코드 상수 규칙이에요. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀌어요.' },
     validation: {
@@ -277,31 +277,31 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '에이전트를 몰래 바꾸지 않았어요',
-        issue: '지금 누가 코드를 고치는지 알 수 없었어요',
+        issue: '누가 코드를 고치는지 보이지 않는 화면',
         problem: '한도나 오류가 날 때 자동으로 다른 에이전트로 바꾸면, 지금 누가 코드를 고치는지 알 수 없어요.',
         decision: '현재 에이전트를 항상 보여 주고, 파일 쓰기와 명령 실행은 승인 카드로 물어요. 넘길 때는 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않아요.',
         why: '사용자가 모르는 사이 에이전트가 바뀌면, 결과가 왜 달라졌는지 알 수 없어요.',
         figure: {
           caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
           images: [
-            { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용을 받아요' },
-            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용을 골라요' },
-            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용을 먼저 확인받아요' },
+            { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용받기' },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기' },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기' },
           ],
         },
       },
       {
         title: '업그레이드 안내는 막히는 순간에 보여 줬어요',
-        issue: '있는 줄 모르는 기능은 결제할 이유도 없어요',
+        issue: '있는 줄 모르면 결제할 이유도 없는 기능',
         problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 몰라요.',
         decision: '쓸 수 없는 기능은 메뉴에서 숨기고, 막히는 흐름 안에서만 업그레이드를 안내해요. 안내에는 잠금 표시와 이유, 다음 행동을 함께 보여 줘요.',
         why: '고객 두 권한은 같은 화면 구조에서 메뉴만 줄어들고, Admin은 IDE 전체를 써요.',
         figure: {
           caption: 'Fig. 02  흐름 안의 업그레이드 안내',
           images: [
-            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 잠금 표시와 이유를 둬요' },
-            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: Pro에서 열리는 기능을 공유 흐름 안에 보여 줘요' },
-            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 이유와 다음 행동을 함께 알려 줘요' },
+            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유' },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능' },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동' },
           ],
         },
         table: {
@@ -323,25 +323,25 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '창 폭에 따라 패널이 알아서 접히게 했어요',
-        issue: '패널을 다 열면 편집기가 너무 좁아졌어요',
+        issue: '패널을 다 열면 너무 좁아지는 편집기',
         problem: '편집기, 미리보기, 대화, 사이드바를 다 열면 작은 창에서 편집기가 너무 좁아져요.',
         decision: '모드와 창 폭마다 열리는 패널과 최소 폭을 정했어요. 편집기와 대화 본문은 최소 560, 최소 창 크기는 1024×700이에요. 1280 미만에서는 분할 대신 탭으로 바꾸고, 1024 코드 화면에서는 사이드바를 접어요.',
         why: '노트북처럼 좁은 창에서도 편집기가 쓸 수 없을 만큼 좁아지지 않아야 해요.',
         figure: {
           caption: 'Fig. 03  창 폭에 따라 바뀌는 작업 공간',
           images: [
-            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400을 열어요' },
-            { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기를 전체 폭으로 써요' },
-            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭으로 바꾸고 높이에 맞춘 배율로 보여 줘요' },
+            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400' },
+            { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기는 전체 폭으로' },
+            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율' },
           ],
         },
       },
     ],
     outputs: [
       { src: '/media/ide-out-roles.jpg', alt: 'Free, Pro, Admin 첫 화면을 겹쳐 놓은 모습. 권한마다 사이드바 메뉴와 카드가 다르다', caption: '홈 · Free / Pro / Admin: 같은 구조에서 권한마다 달라지는 첫 화면' },
-      { src: '/media/ide-out-errors.jpg', alt: 'Codex 에 넘기지 못했어요 안내와 다시 시도, 로컬 모델로 넘기기, 원래 세션으로 버튼', caption: '예외 상태: 넘기기에 실패해도 원래 세션은 그대로 두고 다음 행동을 골라요' },
-      { src: '/media/ide-out-preview.jpg', alt: '미리보기 패널 위쪽의 폰, 태블릿, 데스크톱 전환 버튼', caption: '미리보기 기기 전환: 폰, 태블릿, 데스크톱으로 바꿔 봐요' },
-      { src: '/media/ide-out-knowledge.jpg', alt: '단골 예약 앱을 가운데 두고 제품 개요, 정보구조, 기능, 워크플로, 데이터, 규칙, 결정 기록, 열린 질문 8개 문서를 잇는 지식 지도', caption: '지식 지도: 코드와 대화 기록을 문서 8편과 지도로 정리해요' },
+      { src: '/media/ide-out-errors.jpg', alt: 'Codex 에 넘기지 못했어요 안내와 다시 시도, 로컬 모델로 넘기기, 원래 세션으로 버튼', caption: '예외 상태: 넘기기에 실패해도 원래 세션은 그대로, 다음 행동 고르기' },
+      { src: '/media/ide-out-preview.jpg', alt: '미리보기 패널 위쪽의 폰, 태블릿, 데스크톱 전환 버튼', caption: '미리보기 기기 전환: 폰, 태블릿, 데스크톱' },
+      { src: '/media/ide-out-knowledge.jpg', alt: '단골 예약 앱을 가운데 두고 제품 개요, 정보구조, 기능, 워크플로, 데이터, 규칙, 결정 기록, 열린 질문 8개 문서를 잇는 지식 지도', caption: '지식 지도: 코드와 대화 기록을 문서 8편과 지도로 정리' },
     ],
     demo: {
       label: '권한 바꿔 보기',
@@ -398,13 +398,13 @@ export const WORK: WorkCase[] = [
     compare: [
       {
         title: '홈',
-        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대" 두 덩어리로 정리했어요',
+        note: '한 화면에 쌓여 있던 정보를 "내 환전"과 "주변 환전 상대" 두 덩어리로 정리',
         before: { src: '/media/bottari-before-home.jpg', alt: 'AI로만 만든 홈. 환율 카드, 환율 계산기, 내 주변 환전 희망자 목록이 한 화면에 쌓여 있다' },
         after: { src: '/media/bottari-after-home.jpg', alt: '다시 설계한 홈. 내 환전 카드와 내 조건에 맞는 주변 환전 상대 목록 두 덩어리 (샘플 데이터)' },
       },
       {
         title: '환전 등록',
-        note: '한 폼에 몰려 있던 입력을\n줄 돈과 받을 돈 두 숫자에 집중하게 했어요',
+        note: '한 폼에 몰려 있던 입력을\n줄 돈과 받을 돈 두 숫자에 집중',
         before: { src: '/media/bottari-before-register.jpg', alt: 'AI로만 만든 환전 등록. 통화, 금액, 희망 환율, 일부 거래, 만날 장소를 한 폼에서 모두 입력한다' },
         after: { src: '/media/bottari-after-register.jpg', alt: '다시 설계한 환전 등록. 줄 돈과 받을 돈 두 숫자를 크게 두고 희망 환율과 거래 한도 안내를 아래에 둔다 (샘플 데이터)' },
       },
@@ -424,46 +424,46 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '만날 장소는 안전한 곳부터 보여 줬어요',
-        issue: '처음 보는 사람과 어디서 만날지 정할 기준이 없었어요',
+        issue: '처음 보는 사람과 어디서 만날지 정할 기준이 없음',
         problem: '환전은 결국 직접 만나야 끝나는데, 처음 보는 사람과 어디서 만나야 안전한지 판단할 기준이 없어요.',
         decision: '지도에서 지구대나 CCTV가 있는 곳을 안전 장소로 먼저 표시했어요. 대화 중 장소를 보낼 때도 안전 장소를 추천으로 올리고, 보낸 장소는 CCTV 여부와 거리까지 카드로 보여 줘요.',
         why: '사람이 많고 기록이 남는 곳에서 만나야, 문제가 생겨도 바로 도움을 받을 수 있어요.',
         figure: {
           caption: 'Fig. 01  지도, 장소 보내기, 대화 속 장소 카드',
           images: [
-            { src: '/media/bottari-place.jpg', alt: '앱 화면 세 장. 지도에 역삼지구대 24시간, 강남역 11번 출구 CCTV 안전 장소 표시, 어디서 만날까요 시트에서 추천 표시가 붙은 강남역 11번 출구 앞 선택, 대화에 보낸 장소 카드에 CCTV 있음 내 위치에서 280m (샘플 데이터)', caption: '안전 장소를 지도, 장소 선택, 대화 카드까지 이어서 보여 줘요' },
+            { src: '/media/bottari-place.jpg', alt: '앱 화면 세 장. 지도에 역삼지구대 24시간, 강남역 11번 출구 CCTV 안전 장소 표시, 어디서 만날까요 시트에서 추천 표시가 붙은 강남역 11번 출구 앞 선택, 대화에 보낸 장소 카드에 CCTV 있음 내 위치에서 280m (샘플 데이터)', caption: '지도, 장소 선택, 대화 카드로 이어지는 안전 장소' },
           ],
         },
       },
       {
         title: '위험은 대화 안에서 먼저 알렸어요',
-        issue: '위험한 요청은 만나기 전 대화에서 나와요',
+        issue: '만나기 전 대화에서 먼저 나오는 위험한 요청',
         problem: '먼저 송금해 달라거나 다른 메신저로 옮기자는 말은 만나기 전 대화에서 나와요.\n이때 알아채지 못하면 피해를 막기 어려워요.',
         decision: '대화방 위에 계좌 이체 요구는 사기일 수 있다고 알리고, 주의할 메시지에는 바로 경고를 띄웠어요.\n만나기 전에는 위조지폐 확인 가이드를, 문제가 생기면 사유를 골라 신고하는 화면을 이어 두었어요.',
         why: '거래를 멈출지 고민하는 그 자리에서, 바로 할 수 있는 행동까지 보여 줘야 해요.',
         figure: {
           caption: 'Fig. 02  대화 안내, 주의 메시지, 위조지폐 확인, 신고하기',
           images: [
-            { src: '/media/bottari-risk.jpg', alt: '앱 화면 네 장. 대화방 위 만나기 전 계좌 이체를 요구하면 사기일 수 있어요 안내, 주의가 필요한 메시지예요 경고 창, 위조지폐 확인 화면의 조금이라도 의심되면 거래를 멈추세요 안내, 신고하기 화면의 신고하면 이 사용자와 더 이상 매칭되지 않아요 안내 (샘플 데이터)', caption: '대화 위 안내부터 신고까지 한 흐름 안에서 이어져요' },
+            { src: '/media/bottari-risk.jpg', alt: '앱 화면 네 장. 대화방 위 만나기 전 계좌 이체를 요구하면 사기일 수 있어요 안내, 주의가 필요한 메시지예요 경고 창, 위조지폐 확인 화면의 조금이라도 의심되면 거래를 멈추세요 안내, 신고하기 화면의 신고하면 이 사용자와 더 이상 매칭되지 않아요 안내 (샘플 데이터)', caption: '대화 위 안내부터 신고까지 한 흐름' },
           ],
         },
       },
       {
         title: '신뢰는 본인인증과 후기로 쌓았어요',
-        issue: '처음 보는 상대를 믿을 근거가 없었어요',
+        issue: '처음 보는 상대를 믿을 근거가 없음',
         problem: '처음 만나는 상대가 약속을 지키는 사람인지 알 수 있는 정보가 없어요.',
         decision: '환전 등록이나 채팅 전에 한 번만 본인인증을 받고, 상대에게는 번호 대신 인증 배지만 보이게 했어요. 거래가 끝나면 좋았던 점을 키워드로 골라 후기를 남기고, 이 후기가 상대 프로필의 신뢰 점수와 받은 키워드로 쌓여요.',
         why: '후기를 글 대신 키워드로 고르게 하면, 남기는 사람은 부담이 적고 다음 사람은 한눈에 읽을 수 있어요.',
         figure: {
           caption: 'Fig. 03  본인인증, 거래 후기, 상대 프로필',
           images: [
-            { src: '/media/bottari-trust.jpg', alt: '앱 화면 세 장. 본인인증이 필요해요 시트에 상대에게는 인증 배지만 보이고 번호는 보이지 않아요 안내, 거래 완료 후 좋았던 점 키워드 고르기, 상대 프로필의 받은 키워드와 횟수 (샘플 데이터)', caption: '인증 배지와 후기 키워드가 상대 프로필에 쌓여요' },
+            { src: '/media/bottari-trust.jpg', alt: '앱 화면 세 장. 본인인증이 필요해요 시트에 상대에게는 인증 배지만 보이고 번호는 보이지 않아요 안내, 거래 완료 후 좋았던 점 키워드 고르기, 상대 프로필의 받은 키워드와 횟수 (샘플 데이터)', caption: '상대 프로필에 쌓이는 인증 배지와 후기 키워드' },
           ],
         },
       },
       {
         title: '브랜드는 보라를 아껴 쓰는 규칙부터 만들었어요',
-        issue: '서비스 이름만 있고 브랜드가 없었어요',
+        issue: '이름만 있고 브랜드는 없는 서비스',
         problem: '로고도 브랜드 색도 없는 상태에서, 앱과 운영 콘솔, 네 가지 테마에 같은 인상을 줘야 했어요.',
         decision: '심볼과 워드마크로 로고를 만들고, 보라는 심볼과 FX, 강조에만 쓰는 규칙을 정했어요. 앱에서는 같은 토큰 이름에 브랜드 값만 바꿔 끼워 네 가지 테마에 모두 적용했어요.',
         why: 'Bottari Purple은 흰 배경에서 5.8:1이지만 검은 배경에서는 3.6:1이라, 어두운 배경에는 흰 로고를 써요.',
@@ -471,10 +471,10 @@ export const WORK: WorkCase[] = [
           caption: 'Fig. 04  로고 구성과 브랜드 컬러',
           images: [
             { src: '/media/bottari-logo.jpg', alt: 'Bottari FX 브랜드 가이드의 로고 구성. 가로형 기본, 세로형, 심볼, 타입 로고 네 가지와 쓰이는 곳', caption: '로고 구성: 가로형, 세로형, 심볼, 타입 로고' },
-            { src: '/media/bottari-brand-color.jpg', alt: 'Bottari FX 브랜드 가이드의 브랜드 컬러. Bottari Purple #564DEA 흰 배경 대비 5.8:1, Black, White와 허용 배경색', caption: '브랜드 컬러: 보라는 심볼과 강조에만 써요' },
+            { src: '/media/bottari-brand-color.jpg', alt: 'Bottari FX 브랜드 가이드의 브랜드 컬러. Bottari Purple #564DEA 흰 배경 대비 5.8:1, Black, White와 허용 배경색', caption: '브랜드 컬러: 보라는 심볼과 강조에만' },
           ],
           cards: [
-            { title: '로고 색 규칙', items: ['보라는 심볼, FX, 강조에만', '어두운 배경에는 흰 로고', '테마마다 같은 토큰 이름, 값만 교체'], caption: '보라를 아껴 써서 강조가 강조로 보이게 해요', stack: true },
+            { title: '로고 색 규칙', items: ['보라는 심볼, FX, 강조에만', '어두운 배경에는 흰 로고', '테마마다 같은 토큰 이름, 값만 교체'], caption: '보라를 아껴 써서 강조가 강조로 보이게', stack: true },
           ],
         },
       },
@@ -491,10 +491,10 @@ export const WORK: WorkCase[] = [
       ],
     },
     outputs: [
-      { src: '/media/bottari-out-app.jpg', alt: 'Bottari FX 앱 화면 세 장. 내 환전과 주변 환전 상대가 보이는 홈, 줄 돈과 받을 돈을 입력하는 환전 등록, 인터넷 연결이 끊겼을 때 안내가 뜬 홈 (샘플 데이터)', caption: '앱: 홈, 환전 등록, 연결이 끊겼을 때의 안내까지 설계했어요' },
-      { src: '/media/bottari-out-dash.jpg', alt: '운영 콘솔 대시보드. 오늘 등록된 환전, 진행 중인 대화, 완료된 거래, 처리 대기 신고 카드와 최근 7일 환전 등록 막대그래프, 통화별 등록 비율 (샘플 데이터)', caption: '운영 콘솔 대시보드: 오늘 처리할 일을 한눈에 보여 줘요' },
-      { src: '/media/bottari-out-post.jpg', alt: '운영 콘솔 환전글 관리. 한도 초과 의심 글 안내 띠와 환전글 목록, 오른쪽에 선택한 글의 상세 패널 (샘플 데이터)', caption: '환전글 관리: 한도 초과 의심 글을 목록 위에 먼저 띄워요' },
-      { src: '/media/bottari-out-brand.jpg', alt: 'Bottari FX 브랜드 가이드의 시각 보정 페이지. tt 합자, o와 t 간격, FX 크기와 기울기, 세로형 중심 맞춤을 보정 전 v1.1과 현재 v1.3으로 비교', caption: '브랜드 가이드: 로고의 tt 합자, 간격, FX 기울기를 눈에 맞게 보정했어요' },
+      { src: '/media/bottari-out-app.jpg', alt: 'Bottari FX 앱 화면 세 장. 내 환전과 주변 환전 상대가 보이는 홈, 줄 돈과 받을 돈을 입력하는 환전 등록, 인터넷 연결이 끊겼을 때 안내가 뜬 홈 (샘플 데이터)', caption: '앱: 홈, 환전 등록, 연결이 끊겼을 때의 안내까지' },
+      { src: '/media/bottari-out-dash.jpg', alt: '운영 콘솔 대시보드. 오늘 등록된 환전, 진행 중인 대화, 완료된 거래, 처리 대기 신고 카드와 최근 7일 환전 등록 막대그래프, 통화별 등록 비율 (샘플 데이터)', caption: '운영 콘솔 대시보드: 오늘 처리할 일을 한눈에' },
+      { src: '/media/bottari-out-post.jpg', alt: '운영 콘솔 환전글 관리. 한도 초과 의심 글 안내 띠와 환전글 목록, 오른쪽에 선택한 글의 상세 패널 (샘플 데이터)', caption: '환전글 관리: 한도 초과 의심 글을 목록 맨 위에' },
+      { src: '/media/bottari-out-brand.jpg', alt: 'Bottari FX 브랜드 가이드의 시각 보정 페이지. tt 합자, o와 t 간격, FX 크기와 기울기, 세로형 중심 맞춤을 보정 전 v1.1과 현재 v1.3으로 비교', caption: '브랜드 가이드: 눈에 맞게 보정한 로고의 tt 합자, 간격, FX 기울기' },
     ],
     kind: 'main',
     number: '03',
@@ -542,7 +542,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '숫자 대신 과정을 보여 주는 첫 화면',
-        issue: '보여 줄 고객 사례가 거의 없었어요',
+        issue: '보여 줄 고객 사례가 거의 없음',
         problem: '고객 사례 없이 만들고 넘기는 팀이라는 말을 믿게 해야 했어요.',
         decision: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 첫 화면 데모로 만들었어요. 대기, 재생 중, 완료 세 상태와 상태가 바뀌는 조건을 함께 정했어요.',
         why: '설명을 읽는 것보다 만들어지는 모습을 직접 보는 편이 회사가 하는 일을 더 빨리 알 수 있다고 봤어요.',
@@ -555,7 +555,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '코드로 그린 아스키 히어로',
-        issue: '3D 히어로가 메인 스레드를 무겁게 잡고 있었어요',
+        issue: '메인 스레드를 무겁게 잡는 3D 히어로',
         problem: '처음 구상한 히어로는 3D 형태라서 메인 스레드 부하가 초당 약 215ms로 무거웠어요.',
         decision: '3D 형태를 문자와 점으로 그리는 도트 매트릭스 반응 시스템으로 바꿨어요. 움직임과 반응 규칙을 설계하고 Claude Code와 함께 코드로 구현해 부하를 초당 약 125~175ms로 줄였어요. 모션 줄이기를 켠 사람에게는 정지 화면을 보여 줘요.',
         image: {
@@ -568,9 +568,9 @@ export const WORK: WorkCase[] = [
     ],
     outputs: [
       { src: '/media/cocodeim-structure-poster.jpg', video: '/media/cocodeim-structure.mp4', videoHevc: '/media/cocodeim-structure-hevc.mp4', alt: '하나의 코드 저장소에서 나온 신호가 웹, iOS, Android, macOS, Windows 다섯 플랫폼으로 갈라졌다가 공통 서버와 데이터로 다시 모이는 구조 다이어그램', caption: '구조 다이어그램: 코드 하나가 다섯 플랫폼과 공통 서버로 이어지는 흐름' },
-      { src: '/media/cocodeim-reuse-poster.jpg', video: '/media/cocodeim-reuse.mp4', videoHevc: '/media/cocodeim-reuse-hevc.mp4', alt: '로그인, 결제, 알림, 어드민 점이 선을 따라 쇼핑몰, 병원, 학원 서비스를 가로지르고, 그 기능을 쓰는 서비스의 교차점이 켜지는 재사용 그래픽', caption: '재사용 그래픽: 공통 기능이 여러 서비스를 가로지르고, 서비스마다 필요한 부분만 새로 만들어요' },
-      { src: '/media/cocodeim-out-screens.jpg', alt: '학원 수강 신청과 병원 진료 예약 예시 화면을 데스크톱, 태블릿, 모바일 목업에 각각 얹은 모습', caption: '예시 화면: 다섯 서비스를 데스크톱, 태블릿, 모바일 세 벌로 만들었어요' },
-      { src: '/media/cocodeim-out-mobile.jpg', alt: '모바일 홈 화면 전체를 네 줄로 나눠 나란히 놓은 모습. 히어로, 빌드 무대, 맡기실 수 있는 일, 구조 다이어그램, 넘겨받는 것, FAQ, 상담 문의 순서', caption: '모바일 홈: 데스크톱의 가로 구조를 세로 흐름으로 다시 배치했어요' },
+      { src: '/media/cocodeim-reuse-poster.jpg', video: '/media/cocodeim-reuse.mp4', videoHevc: '/media/cocodeim-reuse-hevc.mp4', alt: '로그인, 결제, 알림, 어드민 점이 선을 따라 쇼핑몰, 병원, 학원 서비스를 가로지르고, 그 기능을 쓰는 서비스의 교차점이 켜지는 재사용 그래픽', caption: '재사용 그래픽: 여러 서비스를 가로지르는 공통 기능, 서비스마다 필요한 부분만 새로' },
+      { src: '/media/cocodeim-out-screens.jpg', alt: '학원 수강 신청과 병원 진료 예약 예시 화면을 데스크톱, 태블릿, 모바일 목업에 각각 얹은 모습', caption: '예시 화면: 다섯 서비스를 데스크톱, 태블릿, 모바일 세 벌로' },
+      { src: '/media/cocodeim-out-mobile.jpg', alt: '모바일 홈 화면 전체를 네 줄로 나눠 나란히 놓은 모습. 히어로, 빌드 무대, 맡기실 수 있는 일, 구조 다이어그램, 넘겨받는 것, FAQ, 상담 문의 순서', caption: '모바일 홈: 데스크톱의 가로 구조를 세로 흐름으로 재배치' },
     ],
     kind: 'short',
     number: '04',
@@ -622,7 +622,7 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '인터뷰와 매장 QA에서 본 업무 순서',
-        issue: '일하는 순서는 매장에서 직접 확인해야 했어요',
+        issue: '매장에서 직접 확인해야 하는 일의 순서',
         problem: '메뉴 구조만으로는 운영자가 실제로 어떤 순서로 일하는지 알\u00a0수\u00a0없었어요.',
         decision: '운영팀을 인터뷰하고, 기존 시스템을 매장에서 직접 QA하며 운영자가 일하는 순서를 지켜봤어요. 결제 화면의 상품과 손에 든 상품이 다른 데이터 오류도 이때 찾아 제품에 반영했어요.',
         why: '운영자는 지금 보고 있는 화면보다 이어서 해야 할 일을 기준으로 움직였어요.\n이 관찰이 이후 설계의 기준이 됐어요.',
@@ -639,7 +639,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '판매 판단 순서대로 보이는 목록',
-        issue: '지금 팔 수 있는 상품인지 바로 알 수 없었어요',
+        issue: '지금 팔 수 있는 상품인지 바로 알 수 없음',
         problem: '기존 목록에는 판매 정보가 없고 상태가 흩어져 있어서, 이 상품을 지금 팔 수 있는지 바로 알기 어려웠어요.',
         decision: '운영자가 판단하는 순서인 상품, 재고, 가격, 상태 순으로 다시 배치했어요. 유통기한 임박과 재고 부족처럼 바로 대응해야 하는 상태는 색과 배지로 구분했어요.',
         why: '운영팀이 가장 큰 손해로 꼽은 것은 품절로 판매를 놓치는 일이었어요. 팔 수 있는 상품인지 목록에서 바로 판단할 수 있어야 했어요.',
@@ -648,7 +648,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '찾지 못해도 다음 행동이 있게',
-        issue: '상품을 못 찾으면 흐름이 그 자리에서 멈췄어요',
+        issue: '상품을 못 찾으면 그 자리에서 멈추는 흐름',
         problem: '등록되지 않은 상품을 스캔하거나 카메라 권한이 꺼져 있으면, 안내 문구만 뜨고 다음에 할 일이 없었어요.',
         decision: '없는 상품을 스캔하면 신규 상품 등록으로 이어지고 바코드는 자동으로 입력돼요. 카메라 권한이 없을 때는 권한 화면으로 보내고, 상품명으로 찾는 길도 같은 화면에 두었어요.',
         why: '예외 화면도 다음 할 일로 이어져야 업무가 끊기지 않아요. 없는 상품을 등록으로 이은 것은 운영팀이 모바일에서 가장 많이 한다고 한 일이 상품 등록이었기 때문이에요.',
@@ -708,8 +708,8 @@ export const WORK: WorkCase[] = [
     points: [
       {
         title: '대응이 필요한 알림부터',
-        issue: '중요한 업무가 정보성 알림에 묻혔어요',
-        problem: '모든 협업 이벤트를 같은 알림으로 다루면 중요한 업무가 정보성 알림에 묻혔어요.',
+        issue: '정보성 알림에 묻힌 중요한 업무',
+        problem: '모든 협업 이벤트를 같은 알림으로 다루면 정보성 알림에 묻힌 중요한 업무.',
         decision: '발생할 수 있는 이벤트 10가지를 모두 적고, 사용자의 행동이 필요한지, 단순 정보인지, 진행 관리인지로 다시 나눴어요. 그 결과 Action(P1), System(P2), Workflow(P3) 세 우선순위가 생겼어요.',
         why: '모든 변경은 중요하지만 모두 같은 우선순위는 아니에요. 무엇을 먼저 봐야 하는지 사용자가 바로 판단할 수 있어야 했어요.',
         table: {
@@ -731,7 +731,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '대응할 사람에게만 가는 알림',
-        issue: '같은 댓글이 모두에게 의미 있지는 않았어요',
+        issue: '같은 댓글이라도 사람마다 다른 의미',
         problem: '처음에는 프로젝트 참여자 모두를 받는 사람으로 생각했어요. 하지만 같은 댓글이라도 모두에게 의미가 있지는 않았어요.',
         decision: '받는 사람을 다음 행동이 필요한 사람으로 정의했어요. 댓글은 그 질문의 담당자에게, 멘션은 멘션된 사람에게, 답글은 그 스레드에 참여한 사람에게만 가요.',
         why: '불필요한 알림이 줄어야 정말 중요한 변경을 빨리 알아챌 수 있어요.',
@@ -753,7 +753,7 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '알림에서 바로 업무로',
-        issue: '알림을 보고도 질문을 다시 찾아야 했어요',
+        issue: '알림을 보고도 다시 찾아야 하는 질문',
         problem: '알림에 정보가 적으면 사용자는 다시 프로젝트를 열고, 질문을 찾고, 댓글을 찾아야 했어요.',
         decision: '알림 안에 무슨 일이 있었는지와 어디로 가야 하는지를 함께 담았어요. 알림을 누르면 해당 질문의 미리보기가 뜨고, Go to Question으로 바로 이동해요.',
         why: '알림을 읽은 뒤에 바로 할 일로 이어져야 한다고 봤어요.',
@@ -761,14 +761,14 @@ export const WORK: WorkCase[] = [
       },
       {
         title: '어떤 알림이든 같은 문장 구조로',
-        issue: '10가지 Trigger가 섞여도 같은 방식으로 읽혀야 했어요',
+        issue: '10가지 Trigger가 섞여도 같은 방식으로 읽혀야 함',
         decision: '알림 문장을 누가, 어떤 행동으로, 누구에게, 몇 개를, 어떤 항목에 순서로 쓰는 규칙을 만들었어요. 예를 들어 Joshua assigned you to 5 questions 아래에 Q1.1부터 Q1.5까지 칩으로 보여 줘요.',
         why: '단건, 여러 건, 호버 상태까지 같은 순서로 읽히면 처음 보는 알림도 바로 이해할 수 있어요. 이벤트마다 필요한 정보는 달라서 미리보기와 버튼은 이벤트에 맞게 따로 정했어요.',
         image: { aspect: '1480 / 440', src: '/media/norric-writing-wide.jpg', alt: 'UX Writing 규칙. Who, Trigger type, What, How, What 순서로 Joshua, Assigned, you, 5 questions, Q1.1부터 Q1.5까지를 채운 예시와 실제 알림 카드' },
       },
       {
         title: '편집 기록을 사람이 읽는 단위로',
-        issue: '글자를 고칠 때마다 기록이 쌓이면 무엇이 바뀌었는지 읽을 수 없었어요',
+        issue: '글자를 고칠 때마다 쌓여 무엇이 바뀌었는지 알 수 없는 기록',
         problem: '여러 사람이 같은 답변을 고치는 DDQ에서는 누가 무엇을 바꿨는지 확인할 기록이 필요했어요. 하지만 수정 하나하나를 그대로 남기면 기록이 너무 잘게 쪼개졌어요.',
         decision: '기록은 텍스트 수정, 추가, 삭제, 소스 적용, 소스 해제 다섯 가지 행동으로 정의했어요. 각 행동은 이전과 이후 상태로 구분했어요. 같은 사람이 같은 질문을 60초 안에 이어서 고치면 한 카드로 묶고, 카드를 펼치면 수정 전후 문장을 비교해 보여 줘요.',
         why: '사람, 질문, 시간 중 하나라도 바뀌면 새 카드로 나눠서, 카드 하나에 한 사람이 한 번 작업한 내용만 담기게 했어요. 소스 적용과 해제는 글이 바뀌어도 따로 남겨 출처의 변화를 놓치지 않게 했어요.',
