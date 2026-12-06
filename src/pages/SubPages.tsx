@@ -780,36 +780,6 @@ export function ToolPage() {
             <p className="mono-l">By Hyemin Yun</p>
           </div>
         </header>
-        {tool.io && (
-          <section className="page-pad tool-io" aria-label="넣는 것과 나오는 것">
-            <div className="tool-io__in">
-              <p className="mono-l muted">Input · 넣는 것</p>
-              {tool.io.prompt && (
-                <p className="body-m tool-io__prompt">
-                  <span className="sr-only">요청 예시: </span>
-                  {tool.io.prompt}
-                </p>
-              )}
-              <ol className="tool-io__inputs">
-                {tool.io.inputs.map((it) => (
-                  <li key={it.label}>
-                    <p className="h2">{it.label}</p>
-                    <p className="body-s muted-ink">{nb(it.text)}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <span className="tool-io__arrow h1" aria-hidden="true">→</span>
-            <div className="tool-io__out">
-              <p className="mono-l muted">Output · 나오는 것</p>
-              <p className="h2">{tool.io.output.label}</p>
-              <p className="body-s muted-ink">{nb(tool.io.output.text)}</p>
-              {tool.io.output.image && (
-                <img className="tool-io__img" src={tool.io.output.image.src} alt={tool.io.output.image.alt} width={1600} height={1000} />
-              )}
-            </div>
-          </section>
-        )}
         {tool.video && (
           <section className="page-pad tool-video" aria-labelledby="tool-video-title">
             <p className="mono-l muted">In Figma · 실제로 쓰는 모습</p>
@@ -819,7 +789,7 @@ export function ToolPage() {
             </div>
           </section>
         )}
-        {!tool.io && !tool.demo && tool.hero && (
+        {tool.hero && !tool.video && (
           <div className="page-pad">
             <div className="case-visual tool-hero">
               <img src={tool.hero.src} alt={tool.hero.alt} width={1600} height={1000} />
