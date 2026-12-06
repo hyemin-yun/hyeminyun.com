@@ -156,10 +156,9 @@ export const TOOLS: Tool[] = [
       pain: { cause: '브랜드 색을 정할 디자이너가 필요', effect: '개발자는 시작을 못 하고, 디자이너는 매번 체계를 확인' },
       hypothesis: '메인 색 하나만 정하면 CoUI 체계에 맞는 팔레트가 완성되고, 코드까지 나오게 한다.',
       constraints: [
-        { id: 'C01', text: '업종마다 어울리는 색이 다름' },
-        { id: 'C02', text: '어떤 색을 골라도 CoUI\u00a0색\u00a0체계를 따라야 함' },
-        { id: 'C03', text: 'Light, Dark와 두 고대비 모드에서 모두 읽혀야 함' },
-        { id: 'C04', text: '색 값의 기준은 코드 한 곳에 둠' },
+        { id: 'C01', text: '어떤 색을 골라도 CoUI\u00a0색\u00a0체계를 따라야 함' },
+        { id: 'C02', text: 'Light, Dark와 두 고대비 모드에서 모두 읽혀야 함' },
+        { id: 'C03', text: '색 값의 기준은 코드 한 곳에 둠' },
       ],
     },
     decisions: [
