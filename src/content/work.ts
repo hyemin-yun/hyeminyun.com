@@ -512,7 +512,6 @@ export const WORK: WorkCase[] = [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
-      { label: 'Status', value: '출시 준비 중' },
       { label: 'What I did', value: '브랜드 디자인, UX·UI 디자인, 안심 거래 흐름 설계, 모바일 앱과 운영 콘솔 화면 106개 설계, 프로토타입' },
     ],
   },
@@ -584,11 +583,10 @@ export const WORK: WorkCase[] = [
     highlight: '1px to Figma',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 ==숫자 대신 만드는 과정을 보여 주기로== 했습니다.',
-    overviewBody: '첫 화면의 아스키 애니메이션은 코드로 구현했습니다. About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다.',
+    overviewBody: '첫 화면의 아스키 애니메이션은 코드로 구현했습니다. About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.09' },
       { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
-      { label: 'Status', value: '출시됨' },
     ],
   },
   {
@@ -683,7 +681,6 @@ export const WORK: WorkCase[] = [
       { label: 'Period', value: '2024.01 ~ 2024.06' },
       { label: 'Team', value: 'Product\u00a0Designer\u00a02\u00a0· Frontend\u00a02\u00a0· Backend\u00a01\u00a0· Operations\u00a02' },
       { label: 'Role', value: 'Product Designer' },
-      { label: 'Status', value: '출시 전 단계까지 진행' },
     ],
   },
   {
@@ -769,7 +766,6 @@ export const WORK: WorkCase[] = [
       { label: 'Period', value: '2026.02 ~ 2026.04' },
       { label: 'Team', value: 'Product Designer 2 · Frontend 2' },
       { label: 'Role', value: 'Product Designer · 알림 규칙, 정보 구조, UI' },
-      { label: 'Status', value: '출시 전' },
     ],
   },
 ]
