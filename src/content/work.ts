@@ -227,7 +227,7 @@ export const WORK: WorkCase[] = [
     tags: ['System', 'Tokens', 'Accessibility'],
     summary: '코드를 정본으로 두고 Figma와 문서를 맞추는, 디자인과 코드를 잇는 파이프라인',
     org: 'Cocode',
-    highlight: '140+ components',
+    highlight: '130+ components',
     overviewLead: '코코드의 디자인 시스템인 CoUI를 총괄하며, 웹과 Flutter 두 플랫폼에서 ==디자인과 코드가 같은 값을 쓰도록== 이끌었습니다.',
     overviewBody:
       '시스템 설계부터 문서 사이트 개발까지 맡아, Figma의 디자인과 실제 코드가 같은 결정을 담게 하는 데 집중했습니다. 구현은 AI 에이전트에게 맡기고, 저는 무엇을 바꿀지 정한 뒤 둘이 맞는지 확인했습니다. 이렇게 리디자인 117건을 명세부터 게시까지 이끌었고, 디자인 시스템을 오픈소스로 공개했습니다.',
@@ -365,7 +365,7 @@ export const WORK: WorkCase[] = [
     tags: ['Product', 'Permissions', 'Agent UX'],
     summary: '말로 앱을 만들고, 원하는 AI 에이전트로 이어서 고치는 데스크톱 IDE',
     org: 'Cocode',
-    highlight: 'Free · Pro · Admin',
+    highlight: '185 screens',
     overviewLead: '코드를 모르는 사업자도 AI 에이전트에게 앱 수정을 ==믿고 맡길 수 있도록== Cocode IDE를 기획하고 디자인했습니다.',
     overviewBody:
       '에이전트가 파일을 쓰거나 명령을 실행하기 전에 승인 카드로 묻고, 한도에 닿으면 이어받을 에이전트와 넘길 내용을 사용자가 고르게 했습니다. Free, Pro, Admin 권한별 화면 185개와 막히는 순간을 위한 예외 상태 40여 개를 설계했습니다.',
@@ -497,8 +497,8 @@ export const WORK: WorkCase[] = [
     dates: ['2026.10'],
     tags: ['Brand', 'Mobile', 'Console'],
     summary: '브랜드부터 만든 개인 간 환전 앱과 운영 콘솔',
-    org: 'Client project',
-    highlight: 'AI draft → redesigned · 106 screens',
+    org: 'Cocode',
+    highlight: '106 screens',
     overviewLead: '처음 보는 사람끼리 현금을 바꾸는 환전 앱을, 브랜드부터 ==안심하고 만날 수 있는 흐름까지== 디자인했습니다.',
     overviewBody:
       '로고와 브랜드 가이드부터 시작해, 모바일 앱과 웹 운영 콘솔 화면 106개를 사용성과 완성도 기준으로 디자인했습니다. 처음 보는 사람끼리 현금을 바꾸는 서비스라, 만날 장소와 대화, 인증까지 안심하고 거래할 수 있는 흐름에 집중했습니다.',
@@ -580,7 +580,8 @@ export const WORK: WorkCase[] = [
     dates: ['2026.09'],
     tags: ['Web', 'Prompt demo'],
     summary: '한 줄 요청이 서비스가 되는 과정을 첫 화면에서 보여 주는 회사 사이트 개편',
-    org: 'Cocode · 출시됨',
+    org: 'Cocode',
+    highlight: '3.3 → 4.5:1 contrast',
     overviewLead:
       '코코드를 앱, 웹, 서버를 한 팀이 만들고 넘기는 개발사로 다시 소개하는 개편입니다. 운영 중인 고객 사례가 거의 없어서 ==숫자 대신 만드는 과정을 보여 주기로== 했습니다.',
     overviewBody: '첫 화면의 아스키 애니메이션은 코드로 구현했습니다. About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 대비를 3.3:1에서 4.5:1로 올렸습니다.',
@@ -751,7 +752,7 @@ export const WORK: WorkCase[] = [
     dates: ['2026.02 ~ 04'], // 연도.월 한 줄. 케이스 Period와 같은 표기
     tags: ['Audit log', 'UX writing'],
     summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
-    org: 'Norric · B2B SaaS',
+    org: 'Norric',
     highlight: '10 triggers',
     overviewLead:
       '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 ==협업 알림 규칙==을 설계했습니다.',
