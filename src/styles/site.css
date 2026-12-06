@@ -1213,3 +1213,11 @@
 .case-page--annotated .story__step p.body-m,
 .case-page--annotated .story__step .story__why,
 .case-page--annotated .points__cell dd.body-m { max-width: none; }
+
+/* Main cases: decision in the short-case point layout */
+.dp__media { display: flex; flex-direction: column; gap: 32px; margin: 0; }
+.dp__main { margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.dp__rest { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; text-align: left; }
+.dp__rest li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dp__rest img, .dp__rest video { aspect-ratio: 16 / 10; border-radius: 8px; }
+@media (max-width: 760px) { .dp__rest { grid-template-columns: minmax(0, 1fr); } }

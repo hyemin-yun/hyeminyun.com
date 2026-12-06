@@ -202,6 +202,37 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
   )
 }
 
+type Card = NonNullable<NonNullable<WorkCase['decisions']>[number]['figure']['cards']>[number]
+
+/** 이미지 대신 HTML로 그리는 그림 카드 */
+function FigCard({ c }: { c: Card }) {
+  return (
+    <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}${c.items.length > 5 ? ' figure-card--dense' : ''}`}>
+      <p className="mono-l muted">{c.title}</p>
+      {c.stat ? (
+        <dl className="figure-card__stats">
+          {c.items.map((it) => {
+            const [v, l] = it.split('|')
+            return (
+              <div key={it}>
+                <dt className="body-s muted">{l}</dt>
+                <dd>{v}</dd>
+              </div>
+            )
+          })}
+        </dl>
+      ) : (
+        <ol>
+          {c.items.map((it) => (
+            <li key={it} className="body-m">{it}</li>
+          ))}
+        </ol>
+      )}
+      {c.check && <p className="figure-card__note">{c.check}</p>}
+    </div>
+  )
+}
+
 function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number]; annotated?: boolean; n?: number }) {
   const ord = annotated && n ? ` ${String(n).padStart(2, '0')}` : ''
   const text = annotated ? rich : nb
@@ -212,6 +243,89 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
     ['Decision', '결정', d.decision],
     ['Why', '이유', d.why],
   ].filter(([, , text]) => text)
+  const table = d.table && (
+        <div className="role-table-wrap">
+          <table className="role-table">
+            <caption className="body-s muted">{nb(d.table.caption)}</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="mono-l">기능</th>
+                {d.table.columns.map((c) => (
+                  <th key={c} scope="col" className="mono-l">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {d.table.rows.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row" className="body-m">{nb(r.label)}</th>
+                  {r.values.map((v, vi) => (
+                    <td key={vi} className={v === '●' ? 'is-on' : 'is-off'}>
+                      <span aria-hidden="true">{v}</span>
+                      <span className="visually-hidden">{v === '●' ? '쓸 수 있음' : '안 보임'}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+  )
+  if (annotated) {
+    // 짧은 케이스와 같은 틀: 큰 제목 하나 → 대표 그림 한 장 → 돌아보기 · 개선 방안 · 이유 세 칸.
+    // 나머지 그림은 대표 그림 아래 작은 줄에 둬요
+    const items: { key: string; node: ReactNode; caption?: string }[] = [
+      ...d.figure.images.map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption })),
+      ...(d.figure.cards ?? []).map((c) => ({ key: c.title, node: <FigCard c={c} />, caption: c.caption })),
+      ...(d.figure.after ?? []).map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption })),
+    ]
+    const [main, ...rest] = items
+    const figCaption = d.figure.caption.replace(/^Fig\.\s*\d+\s+/, '')
+    return (
+      <div className="decision decision--point">
+        <div className="points__item points__item--center">
+          <div className="points__head">
+            <p className="mono-l points__no">개선 방안{ord}</p>
+            <h3 className="h1 points__title">{d.title}</h3>
+          </div>
+          <div className="points__media dp__media">
+            <figure className="dp__main">
+              {main ? main.node : <Placeholder label="이미지 준비 중" className="decision__placeholder" />}
+              {(main?.caption || figCaption) && <figcaption className="body-s muted">{nb(main?.caption || figCaption)}</figcaption>}
+            </figure>
+            {rest.length > 0 && (
+              <ul className="dp__rest" style={{ '--n': rest.length } as React.CSSProperties}>
+                {rest.map((it) => (
+                  <li key={it.key}>
+                    {it.node}
+                    {it.caption && <p className="body-s muted">{nb(it.caption)}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <dl className="points__cells">
+            <div className="points__cell">
+              <dt className="mono-l">돌아보기</dt>
+              {d.issue && <dd className="h3 points__issue">{d.issue}</dd>}
+              <dd className="body-m">{rich(d.problem)}</dd>
+            </div>
+            <div className="points__cell is-key">
+              <dt className="mono-l">개선 방안</dt>
+              <dd className="body-m">{rich(d.decision)}</dd>
+            </div>
+            {d.why && (
+              <div className="points__cell">
+                <dt className="mono-l">이유</dt>
+                <dd className="body-m">{nb(d.why)}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+        {table}
+      </div>
+    )
+  }
   return (
     <div className={`decision${d.issue ? ` decision--story decision--${layout}` : ''}`}>
       <Wrap when={!!d.issue && layout === 'side'} className="story__row">
@@ -270,29 +384,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
             ))}
             {d.figure.cards.map((c) => (
               <li key={c.title}>
-                <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}${c.items.length > 5 ? ' figure-card--dense' : ''}`}>
-                  <p className="mono-l muted">{c.title}</p>
-                  {c.stat ? (
-                    <dl className="figure-card__stats">
-                      {c.items.map((it) => {
-                        const [v, l] = it.split('|')
-                        return (
-                          <div key={it}>
-                            <dt className="body-s muted">{l}</dt>
-                            <dd>{v}</dd>
-                          </div>
-                        )
-                      })}
-                    </dl>
-                  ) : (
-                    <ol>
-                      {c.items.map((it) => (
-                        <li key={it} className="body-m">{it}</li>
-                      ))}
-                    </ol>
-                  )}
-                  {c.check && <p className="figure-card__note">{c.check}</p>}
-                </div>
+                <FigCard c={c} />
                 {cap(c.caption)}
               </li>
             ))}
@@ -328,34 +420,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
         {d.figure.caption && <figcaption className="body-s muted">{nb(d.figure.caption)}</figcaption>}
       </figure>
       </Wrap>
-      {d.table && (
-        <div className="role-table-wrap">
-          <table className="role-table">
-            <caption className="body-s muted">{nb(d.table.caption)}</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="mono-l">기능</th>
-                {d.table.columns.map((c) => (
-                  <th key={c} scope="col" className="mono-l">{c}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {d.table.rows.map((r) => (
-                <tr key={r.label}>
-                  <th scope="row" className="body-m">{nb(r.label)}</th>
-                  {r.values.map((v, vi) => (
-                    <td key={vi} className={v === '●' ? 'is-on' : 'is-off'}>
-                      <span aria-hidden="true">{v}</span>
-                      <span className="visually-hidden">{v === '●' ? '쓸 수 있음' : '안 보임'}</span>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {table}
     </div>
   )
 }
@@ -453,7 +518,7 @@ export function CasePage() {
           <section
             key={name}
             className={`wire-section page-pad wire-section--${name.toLowerCase().replace(/\s+/g, '-')}${
-              name.startsWith('Decision') && Number(name.slice(-2)) % 2 === 0 ? ' wire-section--panel' : ''
+              name.startsWith('Decision') && !item.annotated && Number(name.slice(-2)) % 2 === 0 ? ' wire-section--panel' : ''
             }`}
           >
             <SectionHead
