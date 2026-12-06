@@ -1290,14 +1290,3 @@
   .points__item--center .points__cells { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .dp--side { grid-template-areas: "head" "cells" "media"; }
 }
-/* 개선 방안 칸을 돌아보기보다 넓게 (2칸이면 1:2, 3칸이면 1:2:1) → 그림 경계와 어긋나 짝처럼 안 보이게 */
-.dp:not(.dp--side) .points__cell.is-key,
-.points__item--wide .points__cell.is-key,
-.points__item--number .points__cell.is-key,
-.points__item--center .points__cell.is-key { grid-column: span 2; }
-@media (max-width: 900px) {
-  .dp:not(.dp--side) .points__cell.is-key,
-  .points__item--wide .points__cell.is-key,
-  .points__item--number .points__cell.is-key,
-  .points__item--center .points__cell.is-key { grid-column: auto; }
-}
