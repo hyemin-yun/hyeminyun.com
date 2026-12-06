@@ -746,7 +746,7 @@
 
 /* number: 아주 큰 번호 왼쪽, 오른쪽에 제목 · 그림 · 두 칸 */
 /* 큰 숫자 없이: 제목 아래 그림, 그 아래 세 칸 */
-.points__item--number { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'cells' 'media'; }
+.points__item--number { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'media' 'cells'; }
 .points__item--number .points__head { grid-area: head; }
 .points__item--number .points__media { grid-area: media; }
 .points__item--number .points__cells { grid-area: cells; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -777,7 +777,7 @@
 @media (max-width: 900px) {
   .context--band, .context--split, .context--quote .context__cards { grid-template-columns: minmax(0, 1fr); }
   .context--split .context__heading { grid-row: auto; }
-  .points__item--split, .points__item--flip, .points__item--bento, .points__item--number { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'cells' 'media'; }
+  .points__item--split, .points__item--flip, .points__item--bento, .points__item--number { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'media' 'cells'; }
   .points__item--number::before { display: none; }
   .points__item--wide .points__head { flex-direction: column; }
   .points__item--wide .points__cells, .points__item--number .points__cells, .points__item--center .points__cells { grid-template-columns: minmax(0, 1fr); }
@@ -1273,20 +1273,3 @@
 .points__item--text .points__title { max-width: 34ch; }
 .points__item--text .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 900px) { .points__item--text .points__cells { grid-template-columns: minmax(0, 1fr); gap: 0; } }
-
-/* 2026-12-06: 위아래로 쌓는 배치는 글(돌아보기 · 개선 방안 · 이유)을 제목 바로 아래, 그림은 그 아래 근거로.
-   칸 수(2 또는 3)에 맞춰 전체 폭을 나눠 써서 잘려 보이지 않게 */
-.dp:not(.dp--side) .points__cells,
-.points__item--wide .points__cells,
-.points__item--number .points__cells,
-.points__item--center .points__cells { order: 1; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-.dp:not(.dp--side) .points__media,
-.points__item--wide .points__media,
-.points__item--center .points__media { order: 2; }
-@media (max-width: 900px) {
-  .dp:not(.dp--side) .points__cells,
-  .points__item--wide .points__cells,
-  .points__item--number .points__cells,
-  .points__item--center .points__cells { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .dp--side { grid-template-areas: "head" "cells" "media"; }
-}
