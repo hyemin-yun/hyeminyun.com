@@ -374,7 +374,7 @@ export const WORK: WorkCase[] = [
     highlight: '185 screens',
     overviewLead: '코드를 모르는 사업자도 AI 에이전트에게 앱 수정을 ==믿고 맡길 수 있도록== Cocode IDE를 기획하고 디자인했습니다.',
     overviewBody:
-      '에이전트가 파일을 쓰거나 명령을 실행하기 전에 승인 카드로 묻고, 한도에 닿으면 이어받을 에이전트와 넘길 내용을 사용자가 고르게 했습니다. Free, Pro, Admin 권한별 화면 185개와 막히는 순간을 위한 예외 상태 40여 개를 설계했습니다.',
+      '에이전트가 파일을 쓰거나 명령을 실행하기 전에 승인 카드로 묻고, 한도에 닿으면 이어받을 에이전트와 넘길 내용을 사용자가 고르게 했습니다. Free, Pro, Admin 권한별 화면 185개와 막히는 순간을 위한 예외 상태 40여 개를 설계했고, 2026년 10월에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
