@@ -481,7 +481,11 @@ export function CasePage() {
                                 <tbody>
                                   {pt.table.rows.map((r, ri) => (
                                     <tr key={ri} className={r[0] && ri > 0 && pt.table!.rows.some((x) => !x[0]) ? 'is-group' : undefined}>
-                                      {r.map((c, ci) => (ci === 0 ? <th key={ci} scope="row" className="body-s">{c}</th> : <td key={ci} className="body-s">{c}</td>))}
+                                      {r.map((c, ci) => {
+                                        const [en, ko] = c.split('|')
+                                        const body = <>{en}{ko && <span className="pt-table__ko">{ko}</span>}</>
+                                        return ci === 0 ? <th key={ci} scope="row" className="body-s">{body}</th> : <td key={ci} className="body-s">{body}</td>
+                                      })}
                                     </tr>
                                   ))}
                                 </tbody>
