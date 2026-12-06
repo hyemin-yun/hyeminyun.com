@@ -32,7 +32,7 @@ export type Tool = {
   decisions?: WorkCase['decisions']
   result?: string
   /** 첫 결정 아래 스토어 규격 표 (글로 된 표) */
-  specs?: { note: string; rows: { store: string; item: string; size: string; need: string }[] }
+  specs?: { stores: string[]; checked: string }
   /** 결과 옆 체크리스트 */
   checklist?: { title: string; items: string[] }
   /** 맨 위 입력 → 출력 한 장. output이 'demo'면 직접 써 보기 데모가 들어가요 */
@@ -112,19 +112,7 @@ export const TOOLS: Tool[] = [
       },
     ],
     result: '보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 이 키트로 만들었고, 사내 개발자도 직접 썼습니다.',
-    specs: {
-      note: '규격은 2026년 10월 21일에, iPhone Duo와 크리에이티브 자산은 11월 18일에 확인했습니다.',
-      rows: [
-        { store: 'App Store', item: 'iPhone 6.9"', size: '1320 × 2868', need: '필수' },
-        { store: 'App Store', item: 'iPad 13"', size: '2064 × 2752', need: 'iPad 지원 시 필수' },
-        { store: 'App Store', item: 'iPhone Duo', size: '2853 × 2007', need: '선택' },
-        { store: 'App Store', item: '크리에이티브 자산', size: '5244 × 2950', need: '선택' },
-        { store: 'Google Play', item: '휴대전화', size: '1080 × 1920', need: '필수, 2장 이상' },
-        { store: 'Google Play', item: '그래픽 이미지', size: '1024 × 500', need: '필수' },
-        { store: 'Microsoft Store', item: '데스크톱', size: '3840 × 2160', need: '4장 이상 권장' },
-        { store: 'Microsoft Store', item: '로고', size: '300 · 150 · 71', need: '정사각 PNG' },
-      ],
-    },
+    specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'], checked: '규격 확인 2026.10 ~ 11' },
     checklist: {
       title: '올리기 전 확인',
       items: [

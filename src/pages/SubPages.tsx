@@ -710,28 +710,12 @@ export function ToolPage() {
                   </div>
                   )}
                   {di === 0 && tool.specs && (
-                    <div className="tool-specs">
-                      <table className="tool-specs__table">
-                        <caption className="body-s muted">{nb(tool.specs.note)}</caption>
-                        <thead>
-                          <tr>
-                            {['스토어', '항목', '크기(px)', '조건'].map((h) => (
-                              <th key={h} scope="col" className="mono-l">{h}</th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {tool.specs.rows.map((r) => (
-                            <tr key={r.store + r.item}>
-                              <td className="body-s">{r.store}</td>
-                              <th scope="row" className="body-s">{r.item}</th>
-                              <td className="body-s tool-specs__num">{r.size}</td>
-                              <td className="body-s">{r.need}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <ul className="tool-specs" aria-label="담은 스토어 규격">
+                      {tool.specs.stores.map((st) => (
+                        <li key={st} className="mono-l tool-specs__store">{st}</li>
+                      ))}
+                      <li className="mono-l muted tool-specs__date">{tool.specs.checked}</li>
+                    </ul>
                   )}
                 </li>
               ))}

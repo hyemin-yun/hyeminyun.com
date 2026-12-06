@@ -1074,3 +1074,8 @@
 .case-page .tool-specs__table caption.body-s { text-wrap: balance; position: sticky; left: 0; max-width: calc(100vw - 48px); }
 /* Input 칸 맨 위: 말로 시작한다는 걸 보여 주는 요청 한 줄 (말풍선) */
 .tool-io__prompt { justify-self: start; max-width: 36ch; margin: 4px 0 8px; padding: 14px 18px; border-radius: 18px 18px 18px 4px; background: var(--ink); color: #fff; word-break: keep-all; }
+/* 규격 표 대신 한 줄 요약 태그 */
+.tool-specs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 0; list-style: none; overflow: visible; }
+.tool-specs__store { padding: 6px 12px; border: 0.5px solid var(--line); border-radius: 999px; }
+.tool-specs__date { margin-left: 8px; }
+@media (max-width: 900px) { .tool-specs__date { margin-left: 0; width: 100%; } }
