@@ -574,7 +574,7 @@ export const WORK: WorkCase[] = [
       after: ['바코드 스캔', '상품 상세', '입고 · 폐기 · 수정'],
     },
     context: {
-      heading: '끊기는 매장 업무를 ==한 흐름으로== 이을 수 있을까',
+      heading: '끊기는 매장 업무를\n==한 흐름으로== 이을 수 있을까',
       pain: { cause: 'Web ERP의 기능별 메뉴를 모바일에 그대로 옮김', effect: '한 업무를 끝내려고 여러 화면을 오가야 함' },
       body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다.',
       constraintsLabel: 'Heard from ops · 운영팀에게 들은 것',

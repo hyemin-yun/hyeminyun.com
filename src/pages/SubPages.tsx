@@ -34,7 +34,9 @@ function PointVideo({ src, srcHevc, poster, label, width = 1600, height = 1000 }
 /** ==문구== 를 라임 형광펜으로 강조해요. 문장에서 가장 중요한 부분 하나만 칠해요 */
 function Hl({ text }: { text: string }) {
   const parts = text.split(/==(.+?)==/)
-  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{nb(p)}</mark> : <Fragment key={i}>{nb(p)}</Fragment>))}</>
+  // \n 은 그 자리에서 줄바꿈
+  const plain = (t: string) => t.split('\n').map((line, j) => <Fragment key={j}>{j > 0 && <br />}{nb(line)}</Fragment>)
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{nb(p)}</mark> : <Fragment key={i}>{plain(p)}</Fragment>))}</>
 }
 
 /** 애매한 줄바꿈 막기: 짧은 괄호 묶음 "(2026년 10월 출시)"와 "40여 개" 같은 숫자+단위는 한 덩어리로 둔다 */
