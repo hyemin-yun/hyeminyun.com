@@ -186,6 +186,7 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
             <p className="body-m ctx__goal">{nb(ctx.hypothesis)}</p>
           </div>
         )}
+        {ctx.constraints.length > 0 && (
         <div className="ctx__row">
           <p className="mono-l muted">{ctx.constraintsLabel ?? 'Constraints · 조건'}</p>
           <dl className="ctx__list">
@@ -197,6 +198,7 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
             ))}
           </dl>
         </div>
+        )}
       </div>
     </div>
   )

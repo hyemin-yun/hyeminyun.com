@@ -502,9 +502,7 @@ export const WORK: WorkCase[] = [
       heading: '==보여 줄 고객 사례가 거의 없는== 개발사를 어떻게 소개할까',
       pain: { cause: '공개할 수 있는 운영 중인 고객 사례가 거의 없음', effect: '한 팀이 만들고 넘긴다는 말을 뒷받침할 근거가 부족함' },
       body: '한 팀이 만들어 넘겨 준다는 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 히어로에서 직접 보여 주기로 했습니다.',
-      constraints: [
-        { id: 'C01', text: '디자인한 화면과 구현된 화면이 섹션마다 조금씩 다름' },
-      ],
+      constraints: [],
     },
     points: [
       {
@@ -552,7 +550,7 @@ export const WORK: WorkCase[] = [
     highlight: '1px to Figma',
     overviewLead:
       'cocode.im은 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사 코코드의 회사 사이트입니다. 비주얼과 모션 방향을 정하고, ==사이트 전체를 기획하고 디자인==했습니다.',
-    overviewBody: '15개 페이지 프로토타입과 히어로 애니메이션은 Claude Code와 함께 코드로 만들었습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
+    overviewBody: '15개 페이지 프로토타입과 히어로 애니메이션은 Claude Code와 함께 코드로 만들었습니다. 디자인한 화면이 구현에서 달라지지 않도록 시안 검토와 구현 검수를 이끌었습니다. 라벨 글자 대비는 3.3:1에서 4.5:1로 높여 웹 접근성 기준(WCAG AA)을 충족하고, 작은 글자도 읽기 쉽게 했습니다.',
     meta: [
       { label: 'Period', value: '2026.09' },
       { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
