@@ -588,7 +588,8 @@ export function CasePage() {
               <ol className="points">
                 {item.points.map((pt, pi) => {
                   // 강약을 주려고 세 가지 배치를 돌아가며 써요: 색 패널 · 넓은 그림 + 카드 · 좌우 반전
-                  const variant = POINT_LAYOUTS[(pi + index) % POINT_LAYOUTS.length]
+                  const hasMedia = Boolean(pt.table || pt.image)
+                  const variant = hasMedia ? POINT_LAYOUTS[(pi + index) % POINT_LAYOUTS.length] : 'text'
                   const cells = (
                     [
                       ['Problem', '돌아보기', pt.problem],
