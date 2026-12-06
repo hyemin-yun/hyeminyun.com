@@ -461,7 +461,7 @@ export function CasePage() {
 
   const index = WORK.indexOf(item)
   // 케이스마다 배치 조합이 달라지도록 순서를 밀어요 (같은 모양이 페이지마다 반복되지 않게)
-  const POINT_LAYOUTS = ['split', 'bento', 'wide', 'flip', 'center', 'wide']
+  const POINT_LAYOUTS = ['split', 'bento', 'wide', 'number', 'flip', 'center']
   const ctxLayout = ['card', 'split', 'quote', 'card', 'quote', 'split', 'card'][index % 7]
   const resLayout = index % 2 ? 'line' : 'tiles'
   const retroLayout = index % 2 ? 'cols' : 'quote'
