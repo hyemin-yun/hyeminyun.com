@@ -48,7 +48,7 @@ export const TOOLS: Tool[] = [
     description:
       '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 스토어 규격을 한 번에 만듭니다.',
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
-    overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
+    overview: 'Figma 키트와 Claude Code 스킬입니다. 앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만듭니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
     io: {
       prompt: '보따리 앱 스토어 스크린샷 만들어줘. 브랜드 색은 #FF5A1F, iOS랑 안드로이드.',
       inputs: [
@@ -102,7 +102,7 @@ export const TOOLS: Tool[] = [
         issue: '카피를 쓰는 일도 매번 반복됐다',
         title: '빠진 정보는 먼저 묻고, 결과는 Figma로 만든다',
         problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했습니다.',
-        decision: 'Claude Code 스킬을 함께 만들어, 앱 이름이나 장별 문구처럼 빠진 정보는 먼저 묻고 결과를 Figma 페이지로 만들게 했습니다. 스킬은 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않는 약속으로 정했습니다.',
+        decision: 'Claude Code 스킬도 함께 만들었습니다. 스킬은 앱 이름이나 장별 문구처럼 빠진 정보를 먼저 묻고, 결과를 Figma 페이지로 만듭니다. 스킬은 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않는 약속으로 정했습니다.',
         why: '디자인 파일과 스킬이 같은 이름을 기준으로 움직여야 템플릿을 고쳐도 스킬이 그대로 동작합니다. 처음 쓰는 사람도 질문에 답하기만 하면 스크린샷을 만들 수 있습니다.',
         figure: {
           caption: '',
@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     },
     thumb: '/media/tool-gen-thumb.jpg',
     hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
-    overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 주고, 코드에 넣을 한 줄을 만듭니다. 색의 기준은 코드에 있어서 플러그인은 Figma 변수를 만들지 않습니다.',
+    overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 줍니다. 코드에 넣을 한 줄도 만들어 줍니다. 색의 기준은 코드에 있어서 플러그인은 Figma 변수를 만들지 않습니다.',
     io: {
       inputs: [
         { label: '브랜드 색', text: '색 하나면 돼요. 아직 없다면 업종을 골라 후보에서 시작해요' },
@@ -174,7 +174,7 @@ export const TOOLS: Tool[] = [
         issue: '어떤 색에서 시작할지부터 판단이 필요했다',
         title: '업종을 고르면 대비를 통과한 후보부터 보여 준다',
         problem: '개발자에게는 어떤 색이 업종에 맞는지, 그 색이 화면에서 읽히는지 판단할 기준이 없었습니다.',
-        decision: '업종을 고르면 어울리는 후보를 먼저 보여 주고, 후보마다 흰 글자 대비와 쓰이는 단계, 네 모드의 통과 여부를 함께 적었습니다. 마음에 드는 후보는 비교에 담아 같은 화면을 Light와 Dark로 나란히 봅니다.',
+        decision: '업종을 고르면 어울리는 후보를 먼저 보여 줍니다. 후보마다 흰 글자 대비, 쓰이는 단계, 네 모드의 통과 여부를 함께 적었습니다. 마음에 드는 후보는 비교에 담아 같은 화면을 Light와 Dark로 나란히 봅니다.',
         why: '다 고른 뒤에 검사하면 처음부터 다시 고르게 됩니다. 고르는 순간에 읽히는 색인지 보이면, 통과하는 색에서 바로 시작할 수 있습니다.',
         figure: { caption: '', images: [
           { src: '/media/tool-gen-industry.jpg', alt: '업종 추천 목록. 교육, 의료, 금융, 커머스, 식음료 등 13개 업종' },
