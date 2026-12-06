@@ -1283,3 +1283,5 @@
 .about-line { display: block; text-wrap: balance; }
 /* Principles를 뺀 자리: 앞 섹션 아래 여백과 겹치지 않게 */
 .tools + .contact, .about-block + .contact { padding-top: 0; }
+/* Overview와 Problem 사이를 다른 섹션 간격처럼 넓게 */
+.case-page .overview { padding-bottom: var(--space-section); }
