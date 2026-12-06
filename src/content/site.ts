@@ -48,7 +48,7 @@ export const TOOLS: Tool[] = [
     description:
       '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 가지 스토어 규격을 한 번에 만듭니다.',
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
-    overview: 'Figma 키트와 Claude Code 스킬입니다. 앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만듭니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
+    overview: 'Figma 키트와 Claude Code 스킬입니다. 앱 화면과 브랜드 색만 주면 App Store, Google Play, Microsoft Store 규격의 스크린샷을 Figma에 만들어 줍니다. 앱 이름이나 문구처럼 빠진 정보는 Claude가 먼저 묻습니다.',
     io: {
       prompt: '보따리 앱 스토어 스크린샷 만들어줘. 브랜드 색은 #FF5A1F, iOS랑 안드로이드.',
       inputs: [
@@ -64,7 +64,7 @@ export const TOOLS: Tool[] = [
     },
     context: {
       heading: '앱을 낼 때마다 ==스토어 스크린샷을 처음부터== 다시 만드는 일',
-      body: '스토어 스크린샷은 앱마다 다시 만드는 일이었지만, 들여다보면 매번 같은 판단의 반복이었습니다. 규격 확인, 화면 배치, 카피 작성을 정해진 구조로 묶어, 누가 만들어도 같은 규격의 결과가 나오도록 했습니다.',
+      body: '스토어 스크린샷은 앱을 낼 때마다 새로 만들었지만, 실제로는 규격 찾기, 화면 배치, 문구 쓰기의 반복이었습니다. 이 과정을 정해진 틀로 묶어, 누가 만들어도 같은 결과가 나오게 했습니다.',
       pain: { cause: '출시하는 앱마다 같은 작업을 반복', effect: '규격을 다시 찾고, 화면을 넣고, 카피를 새로 씀' },
       hypothesis: '앱 화면과 브랜드 색만 있으면, 디자이너가 아니어도 같은 규격의 스토어 이미지를 만들 수 있게 합니다.',
       constraints: [
@@ -78,7 +78,7 @@ export const TOOLS: Tool[] = [
         issue: '스토어와 기기마다 다른데 매번 새로 찾던 규격',
         title: '한 키트에 모은 규격, 두 가지로 줄인 모양',
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
-        decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄습니다.',
+        decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 색 배경의 Hero와 밝은 배경의 Feature 두 가지로 줄이고, 제목 두 줄과 설명 한 줄을 가운데에 두었습니다.',
         why: '규격과 구조를 한곳에 고정해 두면, 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지킵니다.',
         figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
       },
@@ -86,7 +86,7 @@ export const TOOLS: Tool[] = [
         issue: '규격마다 따로 있으면 고칠 곳도 그만큼 늘어나는 기기 프레임',
         title: '한 번 고치면 모든 규격에 반영되는 기기 목업 컴포넌트',
         problem: 'iPhone, iPad 세로와 가로, Android, iPhone Duo까지 규격마다 다른 기기 프레임이 필요했습니다.',
-        decision: '기기 목업을 컴포넌트로 만들고 모든 템플릿이 이를 가져다 쓰게 했습니다. 목업 모양을 고치면 모든 템플릿에 바로 반영되고, 브랜드 색은 앱마다 변수 모드를 하나씩 더하는 방식으로 관리합니다.',
+        decision: '기기 프레임을 하나의 컴포넌트로 만들어 모든 템플릿이 함께 쓰게 했습니다. 프레임을 한 번 고치면 모든 규격에 반영됩니다. 브랜드 색은 앱마다 색 설정(변수 모드)을 하나씩 더해 관리합니다.',
         why: '규격이 늘어나도 고칠 곳은 한 곳뿐이라, 키트를 오래 같은 기준으로 유지할 수 있습니다.',
         figure: { caption: '', images: [{ src: '/media/tool-kit-devices.jpg', alt: '키트의 기기 목업 컴포넌트 여섯 개. iPhone, iPad 세로, iPad 가로, Android 휴대전화, iPhone Duo 안쪽 가로, iPhone Duo 바깥쪽' }] },
       },
@@ -102,8 +102,8 @@ export const TOOLS: Tool[] = [
         issue: '매번 반복되던 카피 작성',
         title: '빠진 정보는 먼저 묻고, 결과는 Figma로 만드는 흐름',
         problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했습니다.',
-        decision: 'Claude Code 스킬도 함께 만들었습니다. 스킬은 앱 이름이나 장별 문구처럼 빠진 정보를 먼저 묻고, 결과를 Figma 페이지로 만듭니다. 스킬은 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않는 약속으로 정했습니다.',
-        why: '디자인 파일과 스킬이 같은 이름을 기준으로 움직여야 템플릿을 고쳐도 스킬이 그대로 동작합니다. 처음 쓰는 사람도 질문에 답하기만 하면 스크린샷을 만들 수 있습니다.',
+        decision: 'Claude Code 스킬도 함께 만들었습니다. 스킬은 앱 이름이나 장별 문구처럼 빠진 정보를 먼저 묻고, 결과를 Figma 페이지로 만듭니다. 스킬이 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않기로 했습니다.',
+        why: '처음 쓰는 사람도 질문에 답하기만 하면 스크린샷을 만들 수 있습니다.',
         figure: {
           caption: '',
           images: [],
@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     },
     thumb: '/media/tool-gen-thumb.jpg',
     hero: { src: '/media/tool-gen-palette.jpg', alt: 'CoUI Brand Color Generator 팔레트 탭. 브랜드 색 #1352AA를 700 단계에 두고 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' },
-    overview: 'CoUI 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나로 10단계 팔레트, 시맨틱 73슬롯, 4모드 미리보기와 대비 검사를 보여 줍니다. 코드에 넣을 한 줄도 만들어 줍니다. 색의 기준은 코드에 있어서 플러그인은 Figma 변수를 만들지 않습니다.',
+    overview: 'CoUI에서 브랜드 색을 정하는 Figma 플러그인입니다. 브랜드 색 하나를 넣으면 10단계 팔레트와 용도별 색 73개를 만들고, 네 가지 화면 모드에서 글자가 읽히는지 바로 보여 줍니다. 코드에 붙여 넣을 한 줄도 만들어 줍니다.',
     io: {
       inputs: [
         { label: '브랜드 색', text: '색 하나면 됩니다. 아직 없다면 업종을 골라 후보에서 시작합니다' },
@@ -166,7 +166,7 @@ export const TOOLS: Tool[] = [
         issue: '색을 정한 뒤에도 남는 체계 맞추기',
         title: '메인 색 하나로 만드는 체계 전체',
         problem: '브랜드 색을 정한 뒤에도 단계별 팔레트와 시맨틱 색을 CoUI 체계에 맞게 다시 맞춰야 했습니다.',
-        decision: '브랜드 색 하나만 넣으면 10단계 팔레트와 시맨틱 73슬롯이 CoUI 규칙대로 채워집니다. 브랜드 색이 정보나 성공 색과 겹치면, 색상각을 옮겨 서로 구분되게 보정합니다.',
+        decision: '브랜드 색 하나만 넣으면 10단계 팔레트와 용도별 색 73개가 CoUI 규칙대로 채워집니다. 브랜드 색이 정보나 성공 색과 비슷하면, 색상을 조금 옮겨 서로 구분되게 합니다.',
         why: '체계를 아는 사람의 판단을 도구에 넣어 두면, 누가 색을 골라도 CoUI와 같은 구조가 나옵니다.',
         figure: { caption: '', images: [{ src: '/media/tool-gen-palette.jpg', alt: '팔레트 탭. 브랜드 색으로 만든 primary 10단계, CoUI 공유 success, 브랜드와 겹쳐 색상각을 보정한 info 팔레트' }] },
       },
@@ -174,8 +174,8 @@ export const TOOLS: Tool[] = [
         issue: '어떤 색에서 시작할지부터 정해야 함',
         title: '업종을 고르면 먼저 보이는 대비 통과 후보',
         problem: '개발자에게는 어떤 색이 업종에 맞는지, 그 색이 화면에서 읽히는지 판단할 기준이 없었습니다.',
-        decision: '업종을 고르면 어울리는 후보를 먼저 보여 줍니다. 후보마다 흰 글자 대비, 쓰이는 단계, 네 모드의 통과 여부를 함께 적었습니다. 마음에 드는 후보는 비교에 담아 같은 화면을 Light와 Dark로 나란히 봅니다.',
-        why: '다 고른 뒤에 검사하면 처음부터 다시 고르게 됩니다. 고르는 순간에 읽히는 색인지 보이면, 통과하는 색에서 바로 시작할 수 있습니다.',
+        decision: '업종을 고르면 어울리는 색 후보를 먼저 보여 주고, 후보마다 네 가지 모드에서 읽히는지 함께 표시합니다. 마음에 드는 후보는 같은 화면을 Light와 Dark로 나란히 비교합니다.',
+        why: '다 고른 뒤에 검사하면 처음부터 다시 골라야 합니다. 고르는 순간 읽히는지 보이면, 통과한 색에서 바로 시작할 수 있습니다.',
         figure: { caption: '', images: [
           { src: '/media/tool-gen-industry.jpg', alt: '업종 추천 목록. 교육, 의료, 금융, 커머스, 식음료 등 13개 업종' },
           { src: '/media/tool-gen-compare.jpg', alt: '비교 탭. 두 브랜드 색의 흰 글자 대비와 단계, 같은 예약 화면 미리보기가 나란히 있다' },
