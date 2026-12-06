@@ -111,7 +111,7 @@ export const TOOLS: Tool[] = [
         },
       },
     ],
-    result: '보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 이 키트로 만들었고, 사내 개발자도 직접 썼습니다.',
+    result: '키트는 디자이너 한 사람의 작업 파일을 넘어 팀의 도구가 됐습니다. 보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 개발자도 같은 기준으로 직접 만들었습니다.',
     specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'] },
     checklist: {
       title: '올리기 전 확인',
