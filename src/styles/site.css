@@ -214,7 +214,7 @@
 .work-cell__top h2 { margin: 0; }
 .work-cell__top > span { text-align: right; }
 .work-cell__link { color: inherit; text-decoration: none; }
-.work-cell__link::after { content: ''; position: absolute; inset: 0; }
+.work-cell__link::after { content: ''; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 .work-cell__link:focus-visible { outline: none; }
 
 /* 커버: 홈 메인 케이스 썸네일처럼 배경 없이 기기 목업만 */
