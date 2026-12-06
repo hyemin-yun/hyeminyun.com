@@ -470,7 +470,7 @@ export function CasePage() {
   const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
   const sections =
     item.kind === 'main'
-      ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : n === 'Interactive demo' && !item.demo && !item.radiusDemo ? [] : n === 'Results' && !item.compare ? [] : [n]))
+      ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : n === 'Interactive demo' && !item.demo && !item.radiusDemo ? [] : n === 'Results' && !item.compare ? [] : n === 'Validation' && !item.validation ? [] : [n]))
       : SHORT_SECTIONS.filter(
           (n) =>
             (n === 'Visual' && item.steps) ||

@@ -154,9 +154,6 @@ export const WORK: WorkCase[] = [
           images: [
             { src: '/media/coui-copy.jpg', alt: 'Figma 캔버스에 FormattedInput 원본과 FormattedInput (리디자인) 사본이 나란히 있고, 아래에 코드 경로와 시맨틱 토큰을 적은 Properties 표가 있다', caption: '사본 규약: 원본 옆 (리디자인) 사본에서 코드 결과와 대조' },
           ],
-          cards: [
-            { title: '반영 5조건', items: ['코드 머지', '캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시'], caption: '반영: 다섯 조건을 다 채워야 반영', check: '하나라도 빠지면 프리뷰' },
-          ],
           after: [
             { src: '/media/coui-flow-changelog.jpg', alt: 'Changelog의 v1.3.0 FAB 리디자인 항목. variant 27개에서 42개로 확장, mini 크기 40에서 48로 조정, Extended 축 신설', caption: '게시: 리디자인은 버전 단위로 웹과 Flutter에 함께 배포' },
           ],
@@ -174,9 +171,6 @@ export const WORK: WorkCase[] = [
             { src: '/media/coui-order.jpg', aspect: '1600 / 475', alt: '노션 CoUI 컴포넌트 인벤토리의 진행 순서 표. 0 시험 운영부터 6 레이아웃과 창까지 단계별 개수, 계열, 이유', caption: '진행 순서: 단계마다 개수와 이유 기록' },
             { src: '/media/coui-inventory.jpg', alt: '노션 컴포넌트 전체 목록. 컴포넌트마다 상태, 순서, 계열, 분류, 변형 수, 축, 안에 쓰는 부품, 메모 열이 있다', caption: '전체 목록: 컴포넌트마다 안에 쓰는 부품과 변형 수 기록' },
           ],
-          cards: [
-            { title: '단계별 개수', items: ['시험 운영 · 1', '부품 · 21', '입력 · 23', '메뉴와 내비게이션 · 16', '오버레이 · 7', '표시와 컨테이너 · 27', '레이아웃과 창 · 14'], caption: '시험 1개로 흐름 확인, 나머지는 6단계로', stack: true },
-          ],
         },
       },
       {
@@ -187,9 +181,6 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 03  규칙을 두는 세 곳',
           images: [],
-          cards: [
-            { title: 'cc-coui-sync', items: ['absorb: 변경을 이슈로', 'status: 반영 상태 표', 'absorb-apply: 코드에 반영'], caption: 'Figma의 변경을 이슈로 받아 사람이 동의한 뒤 반영', stack: true },
-          ],
           after: [
             { src: '/media/coui-rules.jpg', alt: '기여 가이드의 규칙 섹션. 브랜치, 네이밍, 토큰, API 대칭, 검증, deprecation 규칙은 엔지니어링 규칙 인덱스 .claude/rules/README.md에 있습니다', caption: '강제 규칙: 사람과 에이전트가 함께 보는 규칙 인덱스' },
             { src: '/media/coui-radius-size.jpg', alt: '크기별 반경 표. xs radius6부터 xl2 radius16까지', caption: '코드 상수: 컨트롤 반경은 높이의 25%로 고정' },
@@ -219,10 +210,6 @@ export const WORK: WorkCase[] = [
       { src: '/media/coui-flow-figma.jpg', alt: 'CoUI 기여 가이드의 기여 절차 5단계. 4단계 Figma 확인이 강조되어 있다', caption: '기여 가이드: 이슈 작성부터 Figma 확인, PR까지 같은 절차로 정리' },
     ],
     radiusDemo: { note: 'Decision 03의 코드 상수 규칙입니다. 컨트롤 높이와 패널 여백을 바꾸면 반경이 규칙대로 따라 바뀝니다.' },
-    validation: {
-      checked: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 자동 대비 검사로 새 대비 위반 0건을 확인했습니다. 리디자인 GitHub 이슈는 디자이너가 캔버스에서 결과를 확인한 뒤에만 닫았습니다.',
-      limits: '코드 결과와 Figma를 자동으로 대조하는 기능은 그림자, 정렬, 그라디언트를 읽지 못해서, 이 부분은 사람이 확인합니다.',
-    },
     retro: {
       points: [
         { label: '배운 점', text: '디자인과 코드가 함께 움직이는 시스템에서는 감각보다 기준이 먼저라는 것을 배웠습니다. 반영 조건 같은 기본 규칙을 먼저 정하니, 플랫폼이 달라도 같은 결정이 나왔습니다.' },
@@ -354,10 +341,6 @@ export const WORK: WorkCase[] = [
         { label: '다음에 하고 싶은 일', text: '출시 뒤 사용자가 허락 요청을 실제로 얼마나 읽고 누르는지 보고, 묻는 시점과 방식을 다듬고 싶습니다.' },
       ],
     },
-    validation: {
-      checked: '화면마다 Free, Pro, Admin 중 어디에서 보이는지 표시한 지도를 만들어, 권한마다 빠진 화면이 없는지 확인했습니다.',
-      limits: '출시 후 실제 사용자가 허락 요청과 에이전트 넘기기를 어떻게 쓰는지는 아직 확인하지 못했습니다.',
-    },
     kind: 'main',
     number: '02',
     title: 'Cocode IDE',
@@ -466,16 +449,9 @@ export const WORK: WorkCase[] = [
             { src: '/media/bottari-logo.jpg', alt: 'Bottari FX 브랜드 가이드의 로고 구성. 가로형 기본, 세로형, 심볼, 타입 로고 네 가지와 쓰이는 곳', caption: '로고 구성: 가로형, 세로형, 심볼, 타입 로고' },
             { src: '/media/bottari-brand-color.jpg', alt: 'Bottari FX 브랜드 가이드의 브랜드 컬러. Bottari Purple #564DEA 흰 배경 대비 5.8:1, Black, White와 허용 배경색', caption: '브랜드 컬러: 보라는 심볼과 강조에만' },
           ],
-          cards: [
-            { title: '로고 색 규칙', items: ['보라는 심볼, FX, 강조에만', '어두운 배경에는 흰 로고', '테마마다 같은 토큰 이름, 값만 교체'], caption: '보라를 아껴 써서 강조가 강조로 보이게', stack: true },
-          ],
         },
       },
     ],
-    validation: {
-      checked: '회의에서 정한 서비스 원칙(줄 돈과 받을 돈을 한 번에 등록, 직접 만남 중심, 채팅 위 안전 안내)이 앱 52개, 콘솔 6개 화면에 빠짐없이 들어갔는지 확인했습니다.',
-      limits: '출시 전이라, 실제 사용자가 안전 장소와 경고, 후기를 어떻게 쓰는지는 아직 확인하지 못했습니다. CCTV 위치 데이터 연동이 정해지지 않아, 안전 장소는 지구대, 역 출구, 은행 앞 같은 공공장소 기준으로 추천합니다.',
-    },
     retro: {
       points: [
         { label: '배운 점', text: '사람끼리 거래하는 서비스에서는 화면이 매끄러운 것보다, 불안한 순간마다 할\u00a0수 있는 행동을 보여 줘야 한다는 것을 배웠습니다.' },
