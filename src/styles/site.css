@@ -1129,3 +1129,4 @@
 .steps-cmp__row--after .steps-cmp__list li { font-weight: 500; }
 .points__basis { margin: 8px 0 0; display: inline-flex; gap: 6px; padding: 4px 10px; border: var(--hair); border-radius: 999px; width: fit-content; }
 @media (max-width: 900px) { .steps-cmp { grid-template-columns: 1fr; } }
+.points__cell dd.body-m { white-space: pre-line; }
