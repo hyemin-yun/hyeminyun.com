@@ -75,7 +75,7 @@ export const TOOLS: Tool[] = [
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
         decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄습니다.',
         why: '규격은 2026년 10월 21일 기준으로 한 번에 확인해 두고, 구조를 고정하면 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
-        figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: 'Google Play 템플릿. 브랜드 배경 Hero 한 장, 밝은 배경 Feature 두 장, 그래픽 이미지 한 장' }] },
+        figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
       },
       {
         issue: '앱마다 색과 화면 상태가 달라, 손으로 맞춰야 했다',
