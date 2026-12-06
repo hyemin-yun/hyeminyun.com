@@ -12,6 +12,8 @@ export type WorkCase = {
   slug: string
   /** 레퍼런스식 강조(굵은 제목, 회색 본문 속 **핵심 구절**, 그림 속 강조 영역)를 켜요. 한 케이스에서 먼저 확인하고 넓혀요 */
   annotated?: boolean
+  /** 그림을 연회색 판 위에 올려요. 이미지에 자체 배경이 있으면 두 겹이 되니 켜지 않아요 */
+  figurePanel?: boolean
   /** 케이스 상세 페이지 강조색 (프로젝트 대표 색). 연하게 섞어서 배경과 강조에 써요 */
   brand?: string
   /** 실제 사이트로 가는 버튼 */
@@ -258,6 +260,7 @@ export const WORK: WorkCase[] = [
   {
     slug: 'cocode-ide',
     annotated: true,
+    figurePanel: true,
     brand: '#1fa971',
     thumb: { src: '/media/cocode-ide-thumb.jpg', frame: 'app' },
     heroVideo: {

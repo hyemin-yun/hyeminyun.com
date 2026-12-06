@@ -391,7 +391,7 @@ export function CasePage() {
   return (
     <PageShell>
       <article
-        className={`case-page${item.annotated ? ' case-page--annotated' : ''}`}
+        className={`case-page${item.annotated ? ' case-page--annotated' : ''}${item.figurePanel ? ' case-page--panel' : ''}`}
         key={item.slug}
         style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}
       >
