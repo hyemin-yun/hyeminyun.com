@@ -259,7 +259,6 @@ export function ContactSection() {
       <footer className="site-footer mono-s muted">
         <span>© 2026 Hyemin Yun</span>
         <span>Seoul, KR</span>
-        <Link to="/colophon">Built with Figma tokens + Claude Code</Link>
         <button type="button" className="link-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top ↑
         </button>

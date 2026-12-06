@@ -260,14 +260,6 @@ export const ABOUT = {
   ] as { label: string; items: { org: string; title: string; sub?: string; year: string }[] }[],
 }
 
-export const COLOPHON_STEPS = [
-  { n: '01', title: 'References & structure', text: '레퍼런스와 페이지 구조' },
-  { n: '02', title: 'Wireframe in Figma', text: '피그마 와이어프레임' },
-  { n: '03', title: 'Tokens', text: '색 · 타이포 · 간격 토큰' },
-  { n: '04', title: 'Build with AI', text: 'AI로 구현하고 검수' },
-  { n: '05', title: 'Deploy & QA', text: '배포와 점검' },
-]
-
 // 연락처. href가 null이면 '링크 확인 필요'로 보여요 (Resume는 파일이 생기면 채우기).
 // display = 화면에 보일 글자 (예: 메일 주소). 없으면 label을 보여 줘요.
 export const RESUME_PDF = '/hyemin-yun-resume-2027.pdf'

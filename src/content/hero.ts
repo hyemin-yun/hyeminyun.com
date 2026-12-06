@@ -89,7 +89,7 @@ export const WORDS: CrosswordWord[] = [
     col: 3,
     clue: '화면을 직접 만들어 돌아가게 하는 일',
     kind: 'trait',
-    link: { label: 'Colophon', to: '/colophon', hidden: true },
+    link: { label: 'Tools', to: '/tools', hidden: true },
   },
 ]
 

@@ -5,7 +5,7 @@ import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
-import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
+import { ABOUT, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
@@ -1034,49 +1034,6 @@ export function AboutPage() {
       </section>
 
       <Principles />
-      <ContactSection />
-    </PageShell>
-  )
-}
-
-/* ── /colophon : 이 사이트를 만든 과정 ── */
-export function ColophonPage() {
-  usePageTitle('Colophon')
-  return (
-    <PageShell>
-      <section className="colophon-strip page-pad">
-        <h1 className="mono-l">
-          (00)
-          <br />
-          How this site was built:
-          <br />
-          Figma tokens to code, with AI.
-          <br />© 2026
-        </h1>
-        <Placeholder label="(04) Token pipeline: Figma variables → JSON → CSS" className="colophon-strip__visual" />
-      </section>
-
-      <section className="page-pad about-block">
-        <SectionHead title="Process" aside={<p className="mono-l muted">(0{COLOPHON_STEPS.length})</p>} />
-        <ol className="step-list">
-          {COLOPHON_STEPS.map((s) => (
-            <li key={s.n} className="step-row">
-              <span className="mono-l muted">({s.n})</span>
-              <span className="h2">{s.title}</span>
-              <span className="body-m muted">{s.text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="page-pad about-block">
-        <p className="mono-l muted">(06) Where AI was wrong, and how I fixed it</p>
-        <div className="two-up">
-          <Placeholder label="AI output" className="two-up__item" />
-          <Placeholder label="My fix · why" className="two-up__item" />
-        </div>
-      </section>
-
       <ContactSection />
     </PageShell>
   )

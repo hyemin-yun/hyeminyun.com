@@ -4,7 +4,6 @@ import { HomePage } from './pages/HomePage'
 import {
   AboutPage,
   CasePage,
-  ColophonPage,
   ContactPage,
   NotFoundPage,
   ToolPage,
@@ -36,7 +35,7 @@ function App() {
         <Route path="/tools/playground" element={<Navigate to="/tools/brand-color-generator" replace />} />
         <Route path="/tools/:slug" element={<ToolPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/colophon" element={<ColophonPage />} />
+        <Route path="/colophon" element={<Navigate to="/" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
