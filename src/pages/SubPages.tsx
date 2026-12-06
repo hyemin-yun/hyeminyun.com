@@ -4,7 +4,7 @@ import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
 import { BrandPlayground } from '../components/BrandPlayground'
-import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
+import { ContactSection, Principles, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, TOOLS } from '../content/site'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
@@ -953,10 +953,6 @@ export function AboutPage() {
   return (
     <PageShell>
       <section className="about-intro page-pad">
-        <figure className="about-intro__portrait">
-          <ProfilePhoto className="about-intro__photo" sizes="(max-width: 1100px) 100vw, 456px" eager />
-          <figcaption className="mono-s muted">(Fig.) Hyemin, 2026</figcaption>
-        </figure>
         <div className="about-intro__text">
           <p className="mono-l muted caps">(About)</p>
           <h1 className="h1">{ABOUT.headline}</h1>
