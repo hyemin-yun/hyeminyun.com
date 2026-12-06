@@ -1273,3 +1273,10 @@
 .points__item--text .points__title { max-width: 34ch; }
 .points__item--text .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 900px) { .points__item--text .points__cells { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+/* 돌아보기 · 개선 방안 두 칸뿐이면 전체 폭을 1:2로 (세 칸은 1:1:1 그대로) */
+@media (min-width: 901px) {
+  .dp:not(.dp--side) .points__cells:not(:has(> :nth-child(3))),
+  .points__item--wide .points__cells:not(:has(> :nth-child(3))),
+  .points__item--number .points__cells:not(:has(> :nth-child(3))),
+  .points__item--center .points__cells:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
