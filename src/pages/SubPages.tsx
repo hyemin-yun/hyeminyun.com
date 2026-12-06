@@ -344,6 +344,7 @@ export function CasePage() {
             (n === 'Visual' && item.results) ||
             (n === 'Context' && item.context) ||
             (n === 'Points' && item.points) ||
+            (n === 'Outputs' && item.outputs) ||
             (n === 'Retrospective' && item.retro),
         )
 

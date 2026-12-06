@@ -558,13 +558,12 @@ export const WORK: WorkCase[] = [
           alt: 'cocode.im 첫 화면 왼쪽의 도트 매트릭스 위로 마우스를 움직이면 커서 주변의 점들이 밝게 반응하는 모습',
         },
       },
-      {
-        title: '상자 대신 선으로 그린 다이어그램',
-        issue: '넘겨드리는 것과 재사용하는 기능이 상자 안 목록이었다',
-        problem: '처음 시안에서는 계약이 끝나면 넘겨드리는 여섯 가지와 프로젝트끼리 재사용하는 기능을 상자 안 목록으로 보여 줬습니다. 무엇이 누구에게 가는지는 글을 끝까지 읽어야 알 수 있었습니다.',
-        decision: '검은 바탕을 1px 선으로 나누는 사이트 전체의 방향에 맞춰, 설명 그래픽도 선 다이어그램으로 다시 그렸습니다. 인계는 코코드에서 고객사로 여섯 가지가 건너가는 선으로, 재사용은 로그인, 결제, 알림, 어드민이 여러 서비스를 가로지르는 선으로 보여 줍니다.',
-        image: { src: '/media/cocodeim-lines-diagram.jpg', alt: '왼쪽은 넘겨드리는 여섯 가지를 상자 안 목록으로 보여 준 처음 시안, 오른쪽은 같은 여섯 가지가 코코드에서 고객사로 선을 따라 건너가는 다이어그램. 아래는 로그인, 결제, 알림, 어드민 선이 쇼핑몰, 병원, 학원 서비스를 가로지르는 재사용 다이어그램' },
-      },
+    ],
+    outputs: [
+      { src: '/media/cocodeim-structure-poster.jpg', video: '/media/cocodeim-structure.mp4', videoHevc: '/media/cocodeim-structure-hevc.mp4', alt: '하나의 코드 저장소에서 나온 신호가 웹, iOS, Android, macOS, Windows 다섯 플랫폼으로 갈라졌다가 공통 서버와 데이터로 다시 모이는 구조 다이어그램', caption: '구조 다이어그램: 코드 하나가 다섯 플랫폼과 공통 서버로 이어지는 흐름' },
+      { src: '/media/cocodeim-reuse-poster.jpg', video: '/media/cocodeim-reuse.mp4', videoHevc: '/media/cocodeim-reuse-hevc.mp4', alt: '로그인, 결제, 알림, 어드민 점이 선을 따라 쇼핑몰, 병원, 학원 서비스를 가로지르고, 그 기능을 쓰는 서비스의 교차점이 켜지는 재사용 그래픽', caption: '재사용 그래픽: 공통 기능이 여러 서비스를 가로지르고, 서비스마다 필요한 부분만 새로 만들어요' },
+      { src: '/media/cocodeim-out-screens.jpg', alt: '학원 수강 신청과 병원 진료 예약 예시 화면을 데스크톱, 태블릿, 모바일 목업에 각각 얹은 모습', caption: '예시 화면: 다섯 서비스를 데스크톱, 태블릿, 모바일 세 벌로 만들었어요' },
+      { src: '/media/cocodeim-out-mobile.jpg', alt: '모바일 홈 화면 전체를 네 줄로 나눠 나란히 놓은 모습. 히어로, 빌드 무대, 맡기실 수 있는 일, 구조 다이어그램, 넘겨받는 것, FAQ, 상담 문의 순서', caption: '모바일 홈: 데스크톱의 가로 구조를 세로 흐름으로 다시 배치했어요' },
     ],
     kind: 'short',
     number: '04',
@@ -773,6 +772,6 @@ export const MAIN_SECTIONS = [
   'Validation',
   'Retrospective',
 ]
-export const SHORT_SECTIONS = ['Visual', 'Context', 'Points', 'Retrospective']
+export const SHORT_SECTIONS = ['Visual', 'Context', 'Points', 'Outputs', 'Retrospective']
 
 export const findCase = (slug?: string) => WORK.find((w) => w.slug === slug)
