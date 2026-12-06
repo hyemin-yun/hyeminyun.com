@@ -1190,3 +1190,6 @@
 .case-page--annotated .points__cell .body-m { color: #6b6b70; line-height: 1.78; }
 .case-page--annotated .points__cell .em { color: var(--ink); font-weight: 600; }
 .case-page--annotated .points__issue { font-weight: 600; letter-spacing: -0.03em; }
+
+/* 데모 안내는 한 줄로 (넓은 화면의 본문 32em 제한을 받지 않게) */
+.case-page p.radius-demo__note { max-width: none; }

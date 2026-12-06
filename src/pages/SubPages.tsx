@@ -137,7 +137,7 @@ function RadiusDemo({ note }: { note: string }) {
   const inner = Math.max(0, outer - pad)
   return (
     <div className="radius-demo">
-      <p className="body-m muted">{note}</p>
+      <p className="body-m muted radius-demo__note">{note}</p>
       <div className="radius-demo__grid">
         <figure className="radius-demo__stage">
           <div className="radius-demo__btn" style={{ height: h, borderRadius: r, paddingInline: h * 0.5 }}>저장하기</div>
