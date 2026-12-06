@@ -292,23 +292,23 @@ export const WORK: WorkCase[] = [
           caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
           images: [
             { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용받기' },
-            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기', focus: { x: 29.5, y: 35, w: 41, h: 40 } },
-            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기', focus: { x: 11, y: 39.5, w: 78, h: 32 } },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기', focus: { x: 29.6, y: 36, w: 40.8, h: 38.6 } },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기', focus: { x: 11.2, y: 39.6, w: 77.6, h: 30 } },
           ],
         },
       },
       {
         title: '막히는 순간에 보이는 업그레이드 안내',
-        issue: '있는 줄 모르면 결제할 이유도 없는 기능',
+        issue: 'Free 사용자에게 보이지 않던 Pro 기능',
         problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 모릅니다.',
         decision: '쓸 수 없는 기능은 메뉴에서 숨기고, **막히는 흐름 안에서만 업그레이드를 안내합니다**. 안내에는 잠금 표시와 이유, 다음 행동을 함께 보여 줍니다.',
         why: '고객 두 권한은 같은 화면 구조에서 메뉴만 줄어들고, Admin은 IDE 전체를 씁니다.',
         figure: {
           caption: 'Fig. 02  흐름 안의 업그레이드 안내',
           images: [
-            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.5, y: 14.5, w: 78, h: 71 } },
-            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: { x: 17.5, y: 42, w: 81, h: 17 } },
-            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 11, y: 26, w: 78, h: 48 } },
+            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.9, y: 23.3, w: 77.7, h: 53.4 } },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: { x: 18.2, y: 47.4, w: 79.7, h: 11 } },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 11.2, y: 26.9, w: 77.6, h: 46.2 } },
           ],
         },
         table: {
@@ -337,9 +337,9 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 03  창 폭에 따라 바뀌는 작업 공간',
           images: [
-            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400', focus: { x: 72.5, y: 10.5, w: 27, h: 86.5 } },
+            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400', focus: { x: 72.4, y: 10.8, w: 27.4, h: 86 } },
             { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기는 전체 폭으로' },
-            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: { x: 27.5, y: 12, w: 45.5, h: 20 } },
+            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: { x: 27.4, y: 11.8, w: 45.1, h: 19.6 } },
           ],
         },
       },

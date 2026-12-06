@@ -230,7 +230,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
             {d.why && (
               <p className="body-s story__why">
                 <span className="mono-l">이유</span>
-                {nb(d.why)}
+                <span>{nb(d.why)}</span>
               </p>
             )}
           </div>
