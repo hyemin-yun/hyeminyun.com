@@ -1248,3 +1248,15 @@
   .dp--lead .dp__media--side { grid-template-columns: minmax(0, 1fr); }
   .dp--lead .dp__media--side .dp__rest { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 }
+
+/* 모바일: 목업과 직접 그린 도식이 화면을 꽉 채우지 않게 (데스크톱은 그대로) */
+@media (max-width: 760px) {
+  .figure-card { width: min(100%, 280px); margin-inline: auto; }
+  .dp__rest, .dp--lead .dp__media--side .dp__rest { grid-template-columns: minmax(0, 1fr); }
+  .dp__media .fig-img, .dp__media > .dp__main > video { width: min(100%, 320px); margin-inline: auto; }
+  .dp__main figcaption, .dp__rest > li > p { width: min(100%, 320px); margin-inline: auto; }
+  .work-cell__cover--browser .work-thumb, .work-cell__cover--app .work-thumb { width: 72%; }
+  .work-cell__cover--phone .work-thumb { height: 170px; }
+  .work-cell__cover { height: 190px; }
+  .compare__shots { width: min(100%, 320px); margin-inline: auto; }
+}
