@@ -5,8 +5,13 @@ export const TBD = '(확인 필요)'
 
 export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 
+/** 이미지 속 강조 영역 (이미지 크기 대비 %). 이 밖은 어둡게, 안쪽은 라임 선으로 묶고 a, b, c 표시를 달아요 */
+export type Focus = { x: number; y: number; w: number; h: number }
+
 export type WorkCase = {
   slug: string
+  /** 레퍼런스식 강조(굵은 제목, 회색 본문 속 **핵심 구절**, 이미지 a·b·c 표시)를 켜요. 한 케이스에서 먼저 확인하고 넓혀요 */
+  annotated?: boolean
   /** 케이스 상세 페이지 강조색 (프로젝트 대표 색). 연하게 섞어서 배경과 강조에 써요 */
   brand?: string
   /** 실제 사이트로 가는 버튼 */
@@ -56,7 +61,7 @@ export type WorkCase = {
     why?: string
     figure: {
       caption: string
-      images: { src: string; alt: string; caption?: string; aspect?: string }[]
+      images: { src: string; alt: string; caption?: string; aspect?: string; focus?: Focus }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
       cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean; stat?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
@@ -251,6 +256,7 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
+    annotated: true,
     brand: '#1fa971',
     thumb: { src: '/media/cocode-ide-thumb.jpg', frame: 'app' },
     heroVideo: {
@@ -278,30 +284,30 @@ export const WORK: WorkCase[] = [
       {
         title: '에이전트를 몰래 바꾸지 않았어요',
         issue: '누가 코드를 고치는지 보이지 않는 화면',
-        problem: '한도나 오류가 날 때 자동으로 다른 에이전트로 바꾸면, 지금 누가 코드를 고치는지 알 수 없어요.',
-        decision: '현재 에이전트를 항상 보여 주고, 파일 쓰기와 명령 실행은 승인 카드로 물어요. 넘길 때는 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않아요.',
+        problem: '한도나 오류가 날 때 자동으로 다른 에이전트로 바꾸면, 지금 **누가 코드를 고치는지 알 수 없어요**.',
+        decision: '현재 에이전트를 항상 보여 주고, **파일 쓰기와 명령 실행은 승인 카드로 물어요**. 넘길 때는 **넘길 내용을 먼저 보여 주고**, 비밀값은 넘기지 않아요.',
         why: '사용자가 모르는 사이 에이전트가 바뀌면, 결과가 왜 달라졌는지 알 수 없어요.',
         figure: {
           caption: 'Fig. 01  승인 카드 · 넘길 내용 확인 · 이어받은 세션',
           images: [
             { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용받기' },
-            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기' },
-            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기' },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기', focus: { x: 29.5, y: 35, w: 41, h: 40 } },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기', focus: { x: 11, y: 39.5, w: 78, h: 32 } },
           ],
         },
       },
       {
         title: '업그레이드 안내는 막히는 순간에 보여 줬어요',
         issue: '있는 줄 모르면 결제할 이유도 없는 기능',
-        problem: 'Free 사용자가 Pro 기능이 있는지 모르면 결제할 이유도 몰라요.',
-        decision: '쓸 수 없는 기능은 메뉴에서 숨기고, 막히는 흐름 안에서만 업그레이드를 안내해요. 안내에는 잠금 표시와 이유, 다음 행동을 함께 보여 줘요.',
+        problem: 'Free 사용자가 Pro 기능이 있는지 모르면 **결제할 이유도 몰라요**.',
+        decision: '쓸 수 없는 기능은 메뉴에서 숨기고, **막히는 흐름 안에서만 업그레이드를 안내해요**. 안내에는 잠금 표시와 이유, 다음 행동을 함께 보여 줘요.',
         why: '고객 두 권한은 같은 화면 구조에서 메뉴만 줄어들고, Admin은 IDE 전체를 써요.',
         figure: {
           caption: 'Fig. 02  흐름 안의 업그레이드 안내',
           images: [
-            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유' },
-            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능' },
-            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동' },
+            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.5, y: 14.5, w: 78, h: 71 } },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: { x: 17.5, y: 42, w: 81, h: 17 } },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 11, y: 26, w: 78, h: 48 } },
           ],
         },
         table: {
@@ -324,15 +330,15 @@ export const WORK: WorkCase[] = [
       {
         title: '창 폭에 따라 패널이 알아서 접히게 했어요',
         issue: '패널을 다 열면 너무 좁아지는 편집기',
-        problem: '편집기, 미리보기, 대화, 사이드바를 다 열면 작은 창에서 편집기가 너무 좁아져요.',
-        decision: '모드와 창 폭마다 열리는 패널과 최소 폭을 정했어요. 편집기와 대화 본문은 최소 560, 최소 창 크기는 1024×700이에요. 1280 미만에서는 분할 대신 탭으로 바꾸고, 1024 코드 화면에서는 사이드바를 접어요.',
+        problem: '편집기, 미리보기, 대화, 사이드바를 다 열면 작은 창에서 **편집기가 너무 좁아져요**.',
+        decision: '**모드와 창 폭마다 열리는 패널과 최소 폭을 정했어요**. 편집기와 대화 본문은 최소 560, 최소 창 크기는 1024×700이에요. 1280 미만에서는 분할 대신 탭으로 바꾸고, 1024 코드 화면에서는 사이드바를 접어요.',
         why: '노트북처럼 좁은 창에서도 편집기가 쓸 수 없을 만큼 좁아지지 않아야 해요.',
         figure: {
           caption: 'Fig. 03  창 폭에 따라 바뀌는 작업 공간',
           images: [
-            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400' },
+            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400', focus: { x: 72.5, y: 10.5, w: 27, h: 86.5 } },
             { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기는 전체 폭으로' },
-            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율' },
+            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: { x: 27.5, y: 12, w: 45.5, h: 20 } },
           ],
         },
       },

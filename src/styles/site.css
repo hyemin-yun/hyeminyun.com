@@ -1162,3 +1162,37 @@
 @media (min-width: 1600px) {
   .case-page p.body-m, .case-page dd.body-m, .case-page .story__why { max-width: 32em; }
 }
+
+/* ── 레퍼런스식 강조 (case-page--annotated). IDE에서 먼저 확인하고 넓혀요 ──
+   위계: 작은 라벨 → 굵은 제목 → 회색 본문 속 검정 핵심 구절 → 그림 속 a·b·c 표시와 캡션 연결 */
+.case-page--annotated .story__title { font-weight: 600; letter-spacing: -0.035em; line-height: 1.26; }
+.case-page--annotated .story__step--before .story__title { color: #8a8a8f; font-weight: 500; }
+.case-page--annotated .story__step .body-m { color: #6b6b70; line-height: 1.78; }
+.case-page--annotated .story__step .em { color: var(--ink); font-weight: 600; }
+.case-page--annotated .story__eyebrow { letter-spacing: 0.02em; }
+.case-page--annotated .story__why { color: #6b6b70; }
+
+/* 그림은 연한 판 위에 올려서 글과 덩어리를 나눠요 (테두리 없음) */
+.case-page--annotated .decision__figure { padding: clamp(16px, 2.2vw, 32px); border-radius: 24px; background: var(--surface); gap: 16px; }
+.case-page--annotated .wire-section--panel .decision__figure { background: #f2f2ef; }
+.case-page--annotated .decision__images { gap: clamp(16px, 1.6vw, 24px); }
+.case-page--annotated .decision__images img { border-radius: 10px; box-shadow: 0 10px 28px -18px rgba(20, 20, 22, 0.5); }
+
+.fig-img { position: relative; border-radius: 10px; }
+.fig-img--focus { overflow: hidden; }
+/* 강조 영역 밖은 어둡게, 안은 라임 선 */
+.fig-img__focus { position: absolute; border-radius: 8px; outline: 2px solid #d4ff3a; outline-offset: 0; box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.5); pointer-events: none; }
+.fig-mark {
+  display: inline-grid; place-items: center; flex: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #d4ff3a; color: #141416;
+  font-family: var(--font-helvetica); font-size: 12px; font-weight: 500; line-height: 1;
+}
+.fig-img__mark { position: absolute; left: 12px; top: 12px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(20, 20, 22, 0.85); }
+.fig-img--focus .fig-img__mark { transform: translate(-50%, -50%); }
+.fig-img:not(.fig-img--focus) .fig-img__mark { transform: none; }
+.fig-cap { display: flex; gap: 10px; align-items: baseline; }
+.fig-cap .fig-mark { transform: translateY(-1px); align-self: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig-img__focus { transition: box-shadow 0.3s ease; }
+}

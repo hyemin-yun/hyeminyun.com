@@ -6,7 +6,7 @@ import { CaseVideo } from '../components/CaseVideo'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Principles, Placeholder, ProfilePhoto, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, COLOPHON_STEPS, TOOLS } from '../content/site'
-import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type WorkCase } from '../content/work'
+import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
 /* 섹션 머리 이름. 맥락은 레퍼런스처럼 문제 정의로 읽히게 해요 */
@@ -43,6 +43,31 @@ function nb(text: string): ReactNode {
   const parts = text.split(NOBR)
   if (parts.length === 1) return text
   return parts.map((p, i) => (i % 2 ? <span key={i} className="nobr">{p}</span> : p))
+}
+
+/** **핵심 구절** 만 검정 굵게. 회색 본문 안에서 눈이 먼저 가는 곳을 하나둘 만들어요 */
+function rich(text: string): ReactNode {
+  const parts = text.split(/\*\*(.+?)\*\*/)
+  if (parts.length === 1) return nb(text)
+  return parts.map((p, i) => (i % 2 ? <strong key={i} className="em">{nb(p)}</strong> : <Fragment key={i}>{nb(p)}</Fragment>))
+}
+
+const MARKS = 'abcdefgh'
+
+/** 그림 한 장: focus가 있으면 그 영역만 밝게 두고 라임 선과 a·b·c 표시를 달아요 */
+function FigImg({ img, mark }: { img: { src: string; alt: string; aspect?: string; focus?: Focus }; mark?: string }) {
+  const f = img.focus
+  return (
+    <div className={`fig-img${f ? ' fig-img--focus' : ''}`}>
+      <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
+      {f && <span className="fig-img__focus" aria-hidden="true" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}%`, height: `${f.h}%` }} />}
+      {mark && (
+        <span className="fig-mark fig-img__mark" aria-hidden="true" style={f ? { left: `${f.x}%`, top: `${f.y}%` } : undefined}>
+          {mark}
+        </span>
+      )}
+    </div>
+  )
 }
 
 function PageShell({ children }: { children: ReactNode }) {
@@ -184,7 +209,18 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
   )
 }
 
-function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number] }) {
+function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number]; annotated?: boolean; n?: number }) {
+  const ord = annotated && n ? ` ${String(n).padStart(2, '0')}` : ''
+  const text = annotated ? rich : nb
+  let m = 0
+  const nextMark = () => (annotated ? MARKS[m++] : undefined)
+  const cap = (c: string | undefined, mark?: string) =>
+    c && (
+      <p className="body-s fig-cap">
+        {mark && <span className="fig-mark" aria-hidden="true">{mark}</span>}
+        {nb(c)}
+      </p>
+    )
   const cells = [
     ['Problem', '문제', d.problem],
     ['Decision', '결정', d.decision],
@@ -197,14 +233,14 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
         // 레퍼런스처럼 "돌아보기 → 개선 방안" 두 단계로 읽히게: 문제를 주장하는 제목, 그다음 해결 제목
         <Wrap when={layout === 'side'} className="story__col">
           <div className="story__step story__step--before">
-            <p className="mono-l story__eyebrow">돌아보기</p>
+            <p className="mono-l story__eyebrow">돌아보기{ord}</p>
             <h3 className="h2 story__title">{d.issue}</h3>
-            <p className="body-m">{nb(d.problem)}</p>
+            <p className="body-m">{text(d.problem)}</p>
           </div>
           <div className="story__step story__step--after">
-            <p className="mono-l story__eyebrow">개선 방안</p>
+            <p className="mono-l story__eyebrow">개선 방안{ord}</p>
             <h3 className="h2 story__title">{d.title}</h3>
-            <p className="body-m">{nb(d.decision)}</p>
+            <p className="body-m">{text(d.decision)}</p>
             {d.why && (
               <p className="body-s story__why">
                 <span className="mono-l">이유</span>
@@ -233,8 +269,22 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           <ul className="decision__images">
             {d.figure.images.map((img) => (
               <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
-                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
+                {annotated ? (
+                  (() => {
+                    const mk = nextMark()
+                    return (
+                      <>
+                        <FigImg img={img} mark={mk} />
+                        {cap(img.caption, mk)}
+                      </>
+                    )
+                  })()
+                ) : (
+                  <>
+                    <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
+                    {img.caption && <p className="body-s">{nb(img.caption)}</p>}
+                  </>
+                )}
               </li>
             ))}
             {d.figure.cards.map((c) => (
@@ -277,8 +327,22 @@ function DecisionBlock({ d, layout = 'split' }: { d: NonNullable<WorkCase['decis
           <ul className="decision__images">
             {d.figure.images.map((img) => (
               <li key={img.src}>
-                <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
-                {img.caption && <p className="body-s">{nb(img.caption)}</p>}
+                {annotated ? (
+                  (() => {
+                    const mk = nextMark()
+                    return (
+                      <>
+                        <FigImg img={img} mark={mk} />
+                        {cap(img.caption, mk)}
+                      </>
+                    )
+                  })()
+                ) : (
+                  <>
+                    <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
+                    {img.caption && <p className="body-s">{nb(img.caption)}</p>}
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -351,7 +415,7 @@ export function CasePage() {
   return (
     <PageShell>
       <article
-        className="case-page"
+        className={`case-page${item.annotated ? ' case-page--annotated' : ''}`}
         key={item.slug}
         style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}
       >
@@ -421,7 +485,7 @@ export function CasePage() {
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
-              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} />
+              <DecisionBlock d={item.decisions[Number(name.slice(-2)) - 1]} layout={DECISION_LAYOUTS[(index + Number(name.slice(-2)) - 1) % DECISION_LAYOUTS.length]} annotated={item.annotated} n={Number(name.slice(-2))} />
             ) : name === 'Context' && item.context ? (
               <ContextBlock ctx={item.context} layout={ctxLayout} />
             ) : name === 'Outputs' && item.outputs ? (
