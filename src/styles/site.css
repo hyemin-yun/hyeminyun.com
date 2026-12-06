@@ -1258,5 +1258,6 @@
   .work-cell__cover--browser .work-thumb, .work-cell__cover--app .work-thumb { width: 72%; }
   .work-cell__cover--phone .work-thumb { height: 170px; }
   .work-cell__cover { height: 190px; }
+  .work-grid .work-cell { min-height: 300px; }
   .compare__shots { width: min(100%, 320px); margin-inline: auto; }
 }
