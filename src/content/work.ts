@@ -551,8 +551,8 @@ export const WORK: WorkCase[] = [
     org: 'Cocode',
     highlight: '1px to Figma',
     overviewLead:
-      'cocode.im은 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사 코코드의 회사 사이트입니다. 비주얼과 모션 방향을 정하고, ==사이트 전체 15개 페이지를 기획하고 디자인==했습니다.',
-    overviewBody: '첫 화면 애니메이션은 Claude Code와 함께 코드로 구현했습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
+      'cocode.im은 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사 코코드의 회사 사이트입니다. 비주얼과 모션 방향을 정하고, ==사이트 전체를 기획하고 디자인==했습니다.',
+    overviewBody: '15개 페이지 프로토타입과 첫 화면 애니메이션은 Claude Code와 함께 코드로 만들었습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.09' },
       { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
