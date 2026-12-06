@@ -297,7 +297,7 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 02  흐름 안의 업그레이드 안내',
           images: [
-            { src: '/media/ide-lock-apps.jpg', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.9, y: 23.3, w: 77.7, h: 53.4 } },
+            { src: '/media/ide-lock-apps-wide.jpg', aspect: '1600 / 640', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.9, y: 8.3, w: 77.7, h: 83.4 } },
             { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: { x: 18.2, y: 47.4, w: 79.7, h: 11 } },
             { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 11.2, y: 26.9, w: 77.6, h: 46.2 } },
           ],
