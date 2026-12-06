@@ -610,6 +610,12 @@ export function ToolPage() {
           <section className="page-pad tool-io" aria-label="넣는 것과 나오는 것">
             <div className="tool-io__in">
               <p className="mono-l muted">Input · 넣는 것</p>
+              {tool.io.prompt && (
+                <p className="body-m tool-io__prompt">
+                  <span className="sr-only">요청 예시: </span>
+                  {tool.io.prompt}
+                </p>
+              )}
               <ol className="tool-io__inputs">
                 {tool.io.inputs.map((it) => (
                   <li key={it.label}>

@@ -36,7 +36,7 @@ export type Tool = {
   /** 결과 옆 체크리스트 */
   checklist?: { title: string; items: string[] }
   /** 맨 위 입력 → 출력 한 장. output이 'demo'면 직접 써 보기 데모가 들어가요 */
-  io?: { inputs: { label: string; text: string }[]; output: { label: string; text: string; image?: { src: string; alt: string } } }
+  io?: { prompt?: string; inputs: { label: string; text: string }[]; output: { label: string; text: string; image?: { src: string; alt: string } } }
   retro?: { label: string; text: string }[]
 }
 
@@ -50,6 +50,7 @@ export const TOOLS: Tool[] = [
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
     overview: '앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만드는 Figma 키트와 Claude Code 스킬입니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
     io: {
+      prompt: '보따리 앱 스토어 스크린샷 만들어줘. 브랜드 색은 #FF5A1F, iOS랑 안드로이드.',
       inputs: [
         { label: '앱 화면', text: '스토어에 올릴 화면 캡처' },
         { label: '브랜드 색', text: '색 하나. 그라디언트 끝 색은 키트가 계산해요' },
