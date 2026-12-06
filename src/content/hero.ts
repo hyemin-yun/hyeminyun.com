@@ -27,7 +27,7 @@ export const WORDS: CrosswordWord[] = [
     direction: 'down',
     row: 0,
     col: 9,
-    clue: '코드를 정본 삼아 디자인과 같은 값을 맞추는 태도',
+    clue: '코드를 기준 삼아 디자인과 같은 값을 맞추는 태도',
     kind: 'trait',
     link: { label: 'CoUI', to: '/work/coui' },
   },
