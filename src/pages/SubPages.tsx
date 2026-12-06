@@ -287,9 +287,10 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
     const [main, ...rest] = items
     const figCaption = d.figure.caption.replace(/^Fig\.\s*\d+\s+/, '')
     // 변주: 위 그림(lead) → 왼쪽 글·오른쪽 그림(side) → 그림 나란히(row)
-    const variant = (['lead', 'side', 'row'] as const)[((n ?? 1) - 1) % 3]
-    const shown = variant === 'row' && rest.length > 0 && rest.length < 3 ? [] : rest
-    const rowItems = variant === 'row' && rest.length > 0 && rest.length < 3 ? items : null
+    const variant = d.layout ?? (['lead', 'side', 'row'] as const)[((n ?? 1) - 1) % 3]
+    const asRow = variant === 'row' && rest.length > 0 && (rest.length < 3 || d.layout === 'row')
+    const shown = asRow ? [] : rest
+    const rowItems = asRow ? items : null
     // lead: 대표 그림 옆에 나머지를 세로로 쌓되, 양쪽 아래 끝이 같은 높이에서 끝나도록 오른쪽 폭을 계산
     const restR = rest.reduce((a, it) => a + it.r, 0)
     const leadSide = variant === 'lead' && rest.length > 0 && main.r / (main.r + restR) >= 0.28

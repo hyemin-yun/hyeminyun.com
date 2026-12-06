@@ -57,6 +57,8 @@ export type WorkCase = {
     title: string
     /** 돌아보기 제목: 문제를 주장하는 한 문장 */
     issue?: string
+    /** 'row': 그림을 모두 같은 크기로 한 줄에 나란히 */
+    layout?: 'row'
     problem: string
     options?: string
     decision: string
@@ -287,6 +289,7 @@ export const WORK: WorkCase[] = [
     decisions: [
       {
         title: '몰래 바뀌지 않는 에이전트',
+        layout: 'row',
         issue: '지금 누가 코드를 고치는지 알 수 없는 화면',
         problem: '사용 한도나 오류 때문에 다른 에이전트로 자동으로 넘어가면, 사용자는 지금 누가 코드를 고치는지 알 수 없습니다.',
         decision: '지금 일하는 에이전트를 항상 화면에 보여 줍니다. **파일을 바꾸거나 명령을 실행하기 전에는 바뀔 내용을 보여 주고 허락을 받습니다**. 다른 에이전트로 넘길 때도 **넘길 내용을 먼저 보여 주고**, 비밀값은 넘기지 않습니다.',
