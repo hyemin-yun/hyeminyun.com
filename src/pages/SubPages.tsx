@@ -283,7 +283,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
     const figCaption = d.figure.caption.replace(/^Fig\.\s*\d+\s+/, '')
     return (
       <div className="decision decision--point">
-        <div className="points__item points__item--center">
+        <div className="points__item points__item--lead">
           <div className="points__head">
             <p className="mono-l points__no">개선 방안{ord}</p>
             <h3 className="h1 points__title">{d.title}</h3>
