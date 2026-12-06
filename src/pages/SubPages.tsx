@@ -686,12 +686,46 @@ export function ToolPage() {
                       </p>
                     )}
                   </div>
-                  {d.figure.images.length > 0 && (
+                  {(d.figure.images.length > 0 || d.figure.cards?.length) && (
                   <div className="tool-step__media">
                     {d.figure.images.map((img) => (
                       <img key={img.src} src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
                     ))}
+                    {d.figure.cards?.map((c) => (
+                      <div key={c.title} className="tool-tree">
+                        <p className="mono-l muted">{c.title}</p>
+                        <ul className="tool-tree__list mono-l">
+                          {c.items.map((it, ii) => (
+                            <li key={ii} style={{ paddingLeft: `${(it.length - it.trimStart().length) * 8}px` }}>{it.trim()}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
+                  )}
+                  {di === 0 && tool.specs && (
+                    <div className="tool-specs">
+                      <table className="tool-specs__table">
+                        <caption className="body-s muted">{nb(tool.specs.note)}</caption>
+                        <thead>
+                          <tr>
+                            {['스토어', '항목', '크기(px)', '조건'].map((h) => (
+                              <th key={h} scope="col" className="mono-l">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {tool.specs.rows.map((r) => (
+                            <tr key={r.store + r.item}>
+                              <td className="body-s">{r.store}</td>
+                              <th scope="row" className="body-s">{r.item}</th>
+                              <td className="body-s tool-specs__num">{r.size}</td>
+                              <td className="body-s">{r.need}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   )}
                 </li>
               ))}
@@ -704,6 +738,16 @@ export function ToolPage() {
               <div className="tool-end__result">
                 <p className="mono-l muted">Result · 결과</p>
                 <p className="h1">{nb(tool.result)}</p>
+              </div>
+            )}
+            {tool.checklist && (
+              <div className="tool-end__check">
+                <p className="mono-l muted">{tool.checklist.title}</p>
+                <ul className="tool-check">
+                  {tool.checklist.items.map((it) => (
+                    <li key={it} className="body-s">{nb(it)}</li>
+                  ))}
+                </ul>
               </div>
             )}
             {tool.retro?.map((pt) => (

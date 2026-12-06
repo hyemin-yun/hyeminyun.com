@@ -31,6 +31,10 @@ export type Tool = {
   context?: WorkCase['context']
   decisions?: WorkCase['decisions']
   result?: string
+  /** 첫 결정 아래 스토어 규격 표 (글로 된 표) */
+  specs?: { note: string; rows: { store: string; item: string; size: string; need: string }[] }
+  /** 결과 옆 체크리스트 */
+  checklist?: { title: string; items: string[] }
   /** 맨 위 입력 → 출력 한 장. output이 'demo'면 직접 써 보기 데모가 들어가요 */
   io?: { inputs: { label: string; text: string }[]; output: { label: string; text: string; image?: { src: string; alt: string } } }
   retro?: { label: string; text: string }[]
@@ -74,8 +78,16 @@ export const TOOLS: Tool[] = [
         title: '규격은 한 키트에, 모양은 두 가지로 줄였다',
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
         decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄습니다.',
-        why: '규격은 2026년 10월 21일 기준으로 한 번에 확인해 두고, 구조를 고정하면 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
+        why: '규격은 날짜를 적어 한 번에 확인해 두고, 구조를 고정하면 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
         figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
+      },
+      {
+        issue: '규격마다 기기 프레임이 따로 있으면, 고칠 곳도 그만큼 늘어난다',
+        title: '기기 목업은 컴포넌트로, 한 번 고치면 모든 규격에 반영된다',
+        problem: 'iPhone, iPad 세로와 가로, Android, iPhone Duo까지 규격마다 다른 기기 프레임이 필요했습니다.',
+        decision: '기기 목업을 컴포넌트로 만들고 모든 템플릿이 이를 가져다 쓰게 했습니다. 목업 모양을 고치면 모든 템플릿에 바로 반영되고, 브랜드 색은 앱마다 변수 모드를 하나씩 더하는 방식으로 관리합니다.',
+        why: '규격이 늘어나도 고칠 곳은 한 곳뿐이라, 키트를 오래 같은 기준으로 유지할 수 있기 때문입니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-kit-devices.jpg', alt: '키트의 기기 목업 컴포넌트 여섯 개. iPhone, iPad 세로, iPad 가로, Android 휴대전화, iPhone Duo 안쪽 가로, iPhone Duo 바깥쪽' }] },
       },
       {
         issue: '앱마다 색과 화면 상태가 달라, 손으로 맞춰야 했다',
@@ -89,12 +101,38 @@ export const TOOLS: Tool[] = [
         issue: '카피를 쓰는 일도 매번 반복됐다',
         title: '빠진 정보는 먼저 묻고, 결과는 Figma로 만든다',
         problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했습니다.',
-        decision: 'Claude Code 스킬을 함께 만들어, 앱 이름이나 장별 문구처럼 빠진 정보는 먼저 묻고 결과를 Figma 페이지로 만들게 했습니다.',
-        why: '무엇을 채워야 하는지 몰라도 질문에 답하다 보면 스크린샷이 완성되도록, 처음 쓰는 사람의 부담을 줄이기 위해서입니다.',
-        figure: { caption: '', images: [] }, // 결과 그림은 맨 위 Output에 있어서 겹치지 않게 비워요
+        decision: 'Claude Code 스킬을 함께 만들어, 앱 이름이나 장별 문구처럼 빠진 정보는 먼저 묻고 결과를 Figma 페이지로 만들게 했습니다. 스킬은 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름은 바꾸지 않는 약속으로 정했습니다.',
+        why: '디자인 파일과 도구가 같은 이름을 기준으로 움직여야, 템플릿을 고쳐도 스킬이 그대로 동작하고 처음 쓰는 사람도 질문에 답하는 것만으로 스크린샷을 완성할 수 있기 때문입니다.',
+        figure: {
+          caption: '',
+          images: [],
+          cards: [{ title: '스킬이 찾는 이름', caption: '', items: ['Android/Phone 9:16/Hero', '  header', '    headline', '    subhead', '  device', '    Screen', '  Logo'] }],
+        },
       },
     ],
     result: '보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 이 키트로 만들었고, 사내 개발자도 직접 썼습니다.',
+    specs: {
+      note: '규격은 2026년 10월 21일에, iPhone Duo와 크리에이티브 자산은 11월 18일에 확인했습니다.',
+      rows: [
+        { store: 'App Store', item: 'iPhone 6.9"', size: '1320 × 2868', need: '필수' },
+        { store: 'App Store', item: 'iPad 13"', size: '2064 × 2752', need: 'iPad 지원 시 필수' },
+        { store: 'App Store', item: 'iPhone Duo', size: '2853 × 2007', need: '선택' },
+        { store: 'App Store', item: '크리에이티브 자산', size: '5244 × 2950', need: '선택' },
+        { store: 'Google Play', item: '휴대전화', size: '1080 × 1920', need: '필수, 2장 이상' },
+        { store: 'Google Play', item: '그래픽 이미지', size: '1024 × 500', need: '필수' },
+        { store: 'Microsoft Store', item: '데스크톱', size: '3840 × 2160', need: '4장 이상 권장' },
+        { store: 'Microsoft Store', item: '로고', size: '300 · 150 · 71', need: '정사각 PNG' },
+      ],
+    },
+    checklist: {
+      title: '올리기 전 확인',
+      items: [
+        '문구가 프레임 양옆이나 기기와 겹치지 않는다',
+        '화면에 개인정보, 테스트\u00a0데이터, 다른 브랜드 로고가 없다',
+        'App Store용 iPhone\u00a06.9"가 있고, iPad를 지원하면 iPad\u00a013"도 있다',
+        'Google Play용 휴대전화 2장\u00a0이상과 그래픽 이미지가 있다',
+      ],
+    },
     retro: [
       { label: '배운 점', text: '반복을 줄이는 도구는 기능을 늘리는 것보다, 처음 쓰는 사람이 무엇을 넣어야 하는지 알게 만드는 것이 먼저라는 것을 배웠습니다.' },
     ],

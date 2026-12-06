@@ -1055,3 +1055,20 @@
 }
 .tool-step__why, .tool-step__text .body-m { max-width: none; text-wrap: pretty; }
 .tool-problem__heading { line-height: 1.32; }
+/* Tools: 레이어 이름 카드, 규격 표, 올리기 전 체크리스트 */
+.tool-tree { display: grid; gap: 12px; padding: 24px 28px; border-radius: 16px; background: var(--surface); }
+.tool-tree__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tool-tree__list li::before { content: '▸ '; color: var(--text-muted); }
+.tool-specs { grid-column: 1 / -1; margin-top: 8px; overflow-x: auto; }
+.tool-specs__table { width: 100%; border-collapse: collapse; }
+.tool-specs__table caption { caption-side: bottom; text-align: left; padding-top: 12px; }
+.tool-specs__table th, .tool-specs__table td { padding: 10px 12px 10px 0; border-bottom: 0.5px solid var(--line-subtle); text-align: left; font-weight: 400; vertical-align: top; white-space: nowrap; }
+.tool-specs__table thead th { color: var(--text-muted); border-bottom: 0.5px solid var(--line); }
+.tool-specs__num { font-variant-numeric: tabular-nums; }
+.tool-end__check { display: grid; gap: 12px; padding-top: 16px; border-top: 0.5px solid var(--line); }
+.tool-check { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tool-check li { display: flex; gap: 10px; }
+.tool-check li::before { content: '✓'; color: var(--text-muted); }
+@media (min-width: 901px) { .tool-step { grid-template-rows: auto auto; } .tool-specs { grid-column: 2 / -1; } }
+.case-page .tool-specs__table .body-s { text-wrap: nowrap; }
+.case-page .tool-specs__table caption.body-s { text-wrap: balance; position: sticky; left: 0; max-width: calc(100vw - 48px); }
