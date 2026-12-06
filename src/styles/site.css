@@ -1054,3 +1054,4 @@
   .tool-step:not(:has(.tool-step__media)) .tool-step__why { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin-top: 0; }
 }
 .tool-step__why, .tool-step__text .body-m { max-width: none; text-wrap: pretty; }
+.tool-problem__heading { line-height: 1.32; }
