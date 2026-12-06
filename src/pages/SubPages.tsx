@@ -1039,7 +1039,7 @@ export function NotFoundPage() {
     <PageShell>
       <section className="not-found page-pad">
         <p className="mono-l muted caps">(404)</p>
-        <h1 className="h1">이 칸은 아직 비어 있어요.</h1>
+        <h1 className="h1">이 칸은 아직 비어 있습니다.</h1>
         <div className="link-row mono-l">
           <Link to="/">← Home</Link>
           <Link to="/work">Work</Link>
