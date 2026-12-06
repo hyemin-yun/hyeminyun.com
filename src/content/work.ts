@@ -540,7 +540,7 @@ export const WORK: WorkCase[] = [
       rate: 1,
       label: 'cocode.im 첫 화면에서 아래로 스크롤해 서비스가 만들어지는 과정 데모가 구조, 컴포넌트, 검증, 배포 순서로 완성되는 화면 (다크 모드)',
     },
-    results: [{ value: '1px', label: 'About, Careers, Privacy를 섹션마다 Figma 프레임과 맞춘 오차' }],
+    results: [{ value: '1px', label: 'Figma 시안과 실제 페이지 사이의 차이' }],
     context: {
       heading: '==보여 줄 고객 사례가 거의 없는== 개발사를 어떻게 소개할까',
       pain: { cause: '공개할 수 있는 운영 중인 고객 사례가 거의 없음', effect: '한 팀이 만들고 넘긴다는 말을 뒷받침할 근거가 부족함' },
