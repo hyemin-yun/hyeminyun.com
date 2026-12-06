@@ -274,10 +274,15 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
   if (annotated) {
     // 짧은 케이스와 같은 틀: 큰 제목 하나 → 대표 그림 한 장 → 돌아보기 · 개선 방안 · 이유 세 칸.
     // 나머지 그림은 대표 그림 아래 작은 줄에 둬요
-    const items: { key: string; node: ReactNode; caption?: string }[] = [
-      ...d.figure.images.map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption })),
-      ...(d.figure.cards ?? []).map((c) => ({ key: c.title, node: <FigCard c={c} />, caption: c.caption })),
-      ...(d.figure.after ?? []).map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption })),
+    // r: 그림의 높이/너비 비율. 아래 끝을 맞추는 계산에 씀
+    const ratio = (aspect?: string) => {
+      const m = aspect?.match(/([\d.]+)\s*\/\s*([\d.]+)/)
+      return m ? Number(m[2]) / Number(m[1]) : 0.625
+    }
+    const items: { key: string; node: ReactNode; caption?: string; r: number }[] = [
+      ...d.figure.images.map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption, r: ratio(img.aspect) })),
+      ...(d.figure.cards ?? []).map((c) => ({ key: c.title, node: <FigCard c={c} />, caption: c.caption, r: 0.625 })),
+      ...(d.figure.after ?? []).map((img) => ({ key: img.src, node: <FigImg img={img} />, caption: img.caption, r: 0.625 })),
     ]
     const [main, ...rest] = items
     const figCaption = d.figure.caption.replace(/^Fig\.\s*\d+\s+/, '')
@@ -285,6 +290,12 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
     const variant = (['lead', 'side', 'row'] as const)[((n ?? 1) - 1) % 3]
     const shown = variant === 'row' && rest.length > 0 && rest.length < 3 ? [] : rest
     const rowItems = variant === 'row' && rest.length > 0 && rest.length < 3 ? items : null
+    // lead: 대표 그림 옆에 나머지를 세로로 쌓되, 양쪽 아래 끝이 같은 높이에서 끝나도록 오른쪽 폭을 계산
+    const restR = rest.reduce((a, it) => a + it.r, 0)
+    const leadSide = variant === 'lead' && rest.length > 0 && main.r / (main.r + restR) >= 0.28
+    const mediaStyle = leadSide
+      ? ({ '--r0': main.r, '--R': restR, '--n': rest.length, '--m0': main.caption || figCaption ? 1 : 0, '--k': rest.filter((it) => it.caption).length } as React.CSSProperties)
+      : undefined
     return (
       <div className="decision decision--point">
         <div className={`points__item dp dp--${variant}`}>
@@ -292,7 +303,7 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
             <p className="mono-l points__no">개선 방안{ord}</p>
             <h3 className="h1 points__title">{d.title}</h3>
           </div>
-          <div className="points__media dp__media">
+          <div className={`points__media dp__media${leadSide ? ' dp__media--side' : ''}`} style={mediaStyle}>
             {rowItems ? (
               <ul className="dp__rest dp__rest--all" style={{ '--n': rowItems.length } as React.CSSProperties}>
                 {rowItems.map((it, k) => (

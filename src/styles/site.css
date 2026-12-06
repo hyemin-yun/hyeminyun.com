@@ -1218,7 +1218,7 @@
 .dp__media { display: flex; flex-direction: column; gap: 32px; margin: 0; }
 .dp__main { margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; }
 .dp__rest { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; text-align: left; }
-.dp__rest li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dp__rest > li { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .dp__rest img, .dp__rest video { aspect-ratio: 16 / 10; border-radius: 8px; }
 @media (max-width: 760px) { .dp__rest { grid-template-columns: minmax(0, 1fr); } }
 /* 메인 케이스 Decision: 구분선 하나, 왼쪽 정렬 (짧은 케이스와 같게) */
@@ -1228,10 +1228,10 @@
 .dp .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 /* lead: 그림 위, 본문 폭보다 좁게 */
 .dp--lead .points__media { width: 100%; }
-/* 대표 그림 2 : 나머지 그림 1 으로 본문 폭을 채움 (한쪽 쏠림 없이) */
-.dp--lead .dp__media:has(.dp__rest) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.dp--lead .dp__media:has(.dp__rest) .dp__rest { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-/* 그림이 한 장뿐이면 가운데 두고 크기만 제한 */
+/* 대표 그림 옆에 나머지를 세로로: 오른쪽 폭은 양쪽 아래 끝이 맞도록 계산 (캡션 38px, 간격 24px) */
+.dp--lead { container-type: inline-size; }
+.dp--lead .dp__media--side { display: grid; gap: 24px; align-items: start; grid-template-columns: minmax(0, 1fr) calc((var(--r0) * (100cqw - 24px) + 38px * (var(--m0) - var(--k)) - (var(--n) - 1) * 24px) / (var(--r0) + var(--R))); }
+.dp--lead .dp__media--side .dp__rest { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .dp--lead .dp__media:not(:has(.dp__rest)) .dp__main { width: min(100%, 880px); margin-inline: auto; }
 /* side: 왼쪽 제목과 글, 오른쪽 그림 */
 .dp--side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "head media" "cells media"; align-content: start; }
@@ -1243,5 +1243,6 @@
 @media (max-width: 900px) {
   .dp .points__cells { grid-template-columns: minmax(0, 1fr); }
   .dp--side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "cells"; }
-  .dp--lead .dp__media:has(.dp__rest) { grid-template-columns: minmax(0, 1fr); }
+  .dp--lead .dp__media--side { grid-template-columns: minmax(0, 1fr); }
+  .dp--lead .dp__media--side .dp__rest { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 }
