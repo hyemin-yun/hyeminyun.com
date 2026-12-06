@@ -540,7 +540,12 @@ export const WORK: WorkCase[] = [
         problem: '고객 사례 없이 만들고 넘기는 팀이라는 말을 믿게 해야 했습니다.',
         decision: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 첫 화면 데모로 만들었습니다. 대기, 재생 중, 완료 세 상태와 상태가 바뀌는 조건을 함께 정했습니다.',
         why: '설명보다 실제로 만들어지는 모습을 보는 편이 이 회사가 하는 일을 더 빨리 이해시킨다고 봤습니다.',
-        image: { src: '/media/cocodeim-build.jpg', alt: '빌드 무대의 대기, 재생 중, 완료 세 상태를 겹쳐 놓은 화면' },
+        image: {
+          src: '/media/cocodeim-build-poster.jpg',
+          video: '/media/cocodeim-build.mp4',
+          videoHevc: '/media/cocodeim-build-hevc.mp4',
+          alt: '빌드 무대가 대기에서 재생 중, 완료로 바뀌는 과정. 네 단계가 차례로 완료되고 오른쪽 미리보기가 빈 뼈대에서 수강 신청 화면으로 채워진다',
+        },
       },
       {
         title: '코드로 그린 아스키 히어로',
