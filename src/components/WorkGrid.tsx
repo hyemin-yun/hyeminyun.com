@@ -22,7 +22,7 @@ const CELLS: Cell[] = [
     kind: w.kind,
   })),
   // 마지막 칸: 직접 만든 도구 모음
-  { key: 'tools', to: '/tools', title: 'Tools', label: 'Kit · Plugin', number: '08', year: '2026', kind: 'tools' },
+  { key: 'tools', to: '/tools', title: 'Tools', label: 'Kit · Plugin', number: '07', year: '2026', kind: 'tools' },
 ]
 
 export function WorkGrid() {
