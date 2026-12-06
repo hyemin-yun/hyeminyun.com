@@ -495,23 +495,23 @@ export const WORK: WorkCase[] = [
       poster: '/media/cocodeim-home-poster.jpg',
       url: 'cocode.im',
       rate: 1,
-      label: 'cocode.im 첫 화면에서 아래로 스크롤해 서비스가 만들어지는 과정 데모가 구조, 컴포넌트, 검증, 배포 순서로 완성되는 화면 (다크 모드)',
+      label: 'cocode.im 히어로에서 아래로 스크롤해 서비스가 만들어지는 과정 데모가 구조, 컴포넌트, 검증, 배포 순서로 완성되는 화면 (다크 모드)',
     },
     results: [{ value: '1px', label: 'Figma 시안과 실제 페이지 사이의 차이' }],
     context: {
       heading: '==보여 줄 고객 사례가 거의 없는== 개발사를 어떻게 소개할까',
       pain: { cause: '공개할 수 있는 운영 중인 고객 사례가 거의 없음', effect: '한 팀이 만들고 넘긴다는 말을 뒷받침할 근거가 부족함' },
-      body: '한 팀이 만들어 넘겨 준다는 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 첫 화면에서 직접 보여 주기로 했습니다.',
+      body: '한 팀이 만들어 넘겨 준다는 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 히어로에서 직접 보여 주기로 했습니다.',
       constraints: [
         { id: 'C01', text: '디자인한 화면과 구현된 화면이 섹션마다 조금씩 다름' },
       ],
     },
     points: [
       {
-        title: '숫자 대신 과정을 보여 주는 첫 화면',
+        title: '숫자 대신 과정을 보여 주는 히어로',
         issue: '보여 줄 고객 사례가 거의 없음',
         problem: '고객 사례 없이도 "만들어서 넘겨 주는 팀"이라는 말을 믿게 해야 했습니다.',
-        decision: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 **첫 화면 데모로 만들었습니다**. 대기, 재생 중, 완료 세 상태와 상태가 바뀌는 조건도 정했습니다.',
+        decision: '한 줄 요청이 구조, 화면, 검증, 배포로 이어지는 과정을 **히어로 데모로 만들었습니다**. 대기, 재생 중, 완료 세 상태와 상태가 바뀌는 조건도 정했습니다.',
         why: '설명을 읽는 것보다 만들어지는 모습을 보는 편이 회사가 하는 일을 더 빨리 이해할 수 있습니다.',
         image: {
           src: '/media/cocodeim-build-poster.jpg',
@@ -521,15 +521,15 @@ export const WORK: WorkCase[] = [
         },
       },
       {
-        title: '문자와 점으로 그린 첫 화면',
-        issue: '페이지를 무겁게 만드는 3D 첫 화면',
-        problem: '처음 구상한 3D 첫 화면은 브라우저에 부담이 커서, 메인 스레드 부하가 초당 약 215ms였습니다.',
+        title: '문자와 점으로 그린 히어로',
+        issue: '페이지를 무겁게 만드는 3D 히어로',
+        problem: '처음 구상한 3D 히어로은 브라우저에 부담이 커서, 메인 스레드 부하가 초당 약 215ms였습니다.',
         decision: '3D 대신 문자와 점으로 그리는 애니메이션으로 바꿨습니다. 움직임 규칙을 설계하고 Claude Code와 함께 구현해 **부하를 초당 약 125~175ms로 줄였습니다**. 모션 줄이기를 켠 사람에게는 정지 화면을 보여 줍니다.',
         image: {
           src: '/media/cocodeim-ascii.jpg',
           video: '/media/cocodeim-ascii-hover.mp4',
           videoHevc: '/media/cocodeim-ascii-hover-hevc.mp4',
-          alt: 'cocode.im 첫 화면 왼쪽의 도트 매트릭스 위로 마우스를 움직이면 커서 주변의 점들이 밝게 반응하는 모습',
+          alt: 'cocode.im 히어로 왼쪽의 도트 매트릭스 위로 마우스를 움직이면 커서 주변의 점들이 밝게 반응하는 모습',
         },
       },
     ],
@@ -552,7 +552,7 @@ export const WORK: WorkCase[] = [
     highlight: '1px to Figma',
     overviewLead:
       'cocode.im은 앱, 웹, 서버를 한 팀이 만들어 넘겨 주는 개발사 코코드의 회사 사이트입니다. 비주얼과 모션 방향을 정하고, ==사이트 전체를 기획하고 디자인==했습니다.',
-    overviewBody: '15개 페이지 프로토타입과 첫 화면 애니메이션은 Claude Code와 함께 코드로 만들었습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
+    overviewBody: '15개 페이지 프로토타입과 히어로 애니메이션은 Claude Code와 함께 코드로 만들었습니다. About, Careers, Privacy 페이지는 Figma 시안과 1px 이내로 맞췄고, 라벨 글자 대비도 3.3:1에서 4.5:1로 높였습니다. 개편한 사이트는 cocode.im에 출시했습니다.',
     meta: [
       { label: 'Period', value: '2026.09' },
       { label: 'Role', value: '기획 · 디자인 · 프로토타입' },
