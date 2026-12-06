@@ -46,7 +46,7 @@ export const TOOLS: Tool[] = [
     name: 'Store Screenshot Kit',
     type: 'Figma kit · Plugin',
     description:
-      '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 스토어 규격을 한 번에 만듭니다.',
+      '스토어마다 스크린샷을 다시 만들지 않도록, 앱 화면과 브랜드 색 하나로 세 가지 스토어 규격을 한 번에 만듭니다.',
     hero: { src: '/media/tool-kit-cover.jpg', alt: 'Store Screenshot Kit. 뒤에는 키트의 iPhone, iPad 템플릿(제목 두 줄, 설명 한 줄, 화면 자리), 앞에는 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
     overview: 'Figma 키트와 Claude Code 스킬입니다. 앱 화면과 브랜드 색 하나만 주면 App Store, Google Play, Microsoft Store 규격에 맞는 스크린샷을 만듭니다. 앱 이름이나 장별 문구처럼 빠진 정보는 Claude가 묻고, 결과는 Figma 페이지로 만들어집니다.',
     io: {
@@ -57,7 +57,7 @@ export const TOOLS: Tool[] = [
         { label: '앱 이름과 문구', text: '빠진 것은 Claude가 먼저 묻습니다' },
       ],
       output: {
-        label: '세 스토어 규격 스크린샷',
+        label: '세 가지 스토어 규격 스크린샷',
         text: 'App\u00a0Store, Google\u00a0Play, Microsoft\u00a0Store 규격으로 Figma 페이지가 만들어집니다',
         image: { src: '/media/tool-kit-cover.jpg', alt: '키트의 iPhone, iPad 템플릿 위에 그 템플릿으로 만든 보따리 iPhone 스크린샷 4장' },
       },
