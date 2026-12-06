@@ -32,7 +32,7 @@ export type Tool = {
   decisions?: WorkCase['decisions']
   result?: string
   /** 첫 결정 아래 스토어 규격 표 (글로 된 표) */
-  specs?: { stores: string[]; checked: string }
+  specs?: { stores: string[] }
   /** 결과 옆 체크리스트 */
   checklist?: { title: string; items: string[] }
   /** 맨 위 입력 → 출력 한 장. output이 'demo'면 직접 써 보기 데모가 들어가요 */
@@ -79,7 +79,7 @@ export const TOOLS: Tool[] = [
         title: '규격은 한 키트에, 모양은 두 가지로 줄였다',
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
         decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 배경의 Hero와 밝은 배경의 Feature 두 가지로 정하고, 제목 두 줄과 설명 한 줄을 가운데 맞췄습니다.',
-        why: '규격은 날짜를 적어 한 번에 확인해 두고, 구조를 고정하면 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
+        why: '규격과 구조를 한곳에 고정해 두면, 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지키기 때문입니다.',
         figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
       },
       {
@@ -112,7 +112,7 @@ export const TOOLS: Tool[] = [
       },
     ],
     result: '보따리와 미라클 알람을 비롯한 여러 사내 앱의 스토어 이미지를 이 키트로 만들었고, 사내 개발자도 직접 썼습니다.',
-    specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'], checked: '규격 확인 2026.10 ~ 11' },
+    specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'] },
     checklist: {
       title: '올리기 전 확인',
       items: [

@@ -714,7 +714,6 @@ export function ToolPage() {
                       {tool.specs.stores.map((st) => (
                         <li key={st} className="mono-l tool-specs__store">{st}</li>
                       ))}
-                      <li className="mono-l muted tool-specs__date">{tool.specs.checked}</li>
                     </ul>
                   )}
                 </li>
