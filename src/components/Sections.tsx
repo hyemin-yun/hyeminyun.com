@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
-import { CONTACT_LINE, CONTACT_LINKS, PRINCIPLES, STATEMENT, TOOLS } from '../content/site'
+import { CONTACT_LINE, CONTACT_LINKS, PRINCIPLES, RESUME_PDF, STATEMENT, TOOLS } from '../content/site'
 
 /* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
 
@@ -59,9 +59,9 @@ export function Statement() {
         <p className="h1">{STATEMENT}</p>
         <div className="link-row mono-l">
           <Link to="/about">More about me →</Link>
-          <span className="todo-link" title="이력서 파일이 아직 없어요">
-            Resume (PDF) ↓
-          </span>
+          <a href={RESUME_PDF} target="_blank" rel="noreferrer">
+            Resume (PDF) ↗
+          </a>
         </div>
       </div>
     </section>
@@ -245,7 +245,7 @@ export function ContactSection() {
               <a
                 className="contact__link body-m"
                 href={l.href}
-                {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                {...(l.href.startsWith('http') || l.href.endsWith('.pdf') ? { target: '_blank', rel: 'noreferrer' } : {})}
               >
                 {l.display ?? l.label} <span aria-hidden="true">↗</span>
               </a>
