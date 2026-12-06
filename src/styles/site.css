@@ -1164,7 +1164,7 @@
 }
 
 /* ── 레퍼런스식 강조 (case-page--annotated). IDE에서 먼저 확인하고 넓혀요 ──
-   위계: 작은 라벨 → 굵은 제목 → 회색 본문 속 검정 핵심 구절 → 그림 속 a·b·c 표시와 캡션 연결 */
+   위계: 작은 라벨 → 굵은 제목 → 회색 본문 속 검정 핵심 구절 → 그림 속 강조 영역 */
 .case-page--annotated .story__title { font-weight: 600; letter-spacing: -0.035em; line-height: 1.26; }
 .case-page--annotated .story__step--before .story__title { color: #8a8a8f; font-weight: 500; }
 .case-page--annotated .story__step .body-m { color: #6b6b70; line-height: 1.78; }
@@ -1180,19 +1180,8 @@
 
 .fig-img { position: relative; border-radius: 10px; }
 .fig-img--focus { overflow: hidden; }
-/* 강조 영역 밖은 어둡게, 안은 라임 선 */
+/* 강조 영역 밖은 어둡게, 안은 케이스 색 선 */
 .fig-img__focus { position: absolute; border-radius: 8px; outline: 2px solid var(--brand); outline-offset: 0; box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.5); pointer-events: none; }
-.fig-mark {
-  display: inline-grid; place-items: center; flex: none;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--brand-ink, var(--brand)); color: #fff;
-  font-family: var(--font-helvetica); font-size: 12px; font-weight: 500; line-height: 1;
-}
-.fig-img__mark { position: absolute; left: 12px; top: 12px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff; }
-.fig-img--focus .fig-img__mark { transform: translate(-50%, -50%); }
-.fig-img:not(.fig-img--focus) .fig-img__mark { transform: none; }
-.fig-cap { display: flex; gap: 10px; align-items: baseline; }
-.fig-cap .fig-mark { transform: translateY(-1px); align-self: center; }
 @media (prefers-reduced-motion: no-preference) {
   .fig-img__focus { transition: box-shadow 0.3s ease; }
 }
@@ -1201,4 +1190,3 @@
 .case-page--annotated .points__cell .body-m { color: #6b6b70; line-height: 1.78; }
 .case-page--annotated .points__cell .em { color: var(--ink); font-weight: 600; }
 .case-page--annotated .points__issue { font-weight: 600; letter-spacing: -0.03em; }
-.decision__images li.has-mark { position: relative; }

@@ -52,20 +52,13 @@ function rich(text: string): ReactNode {
   return parts.map((p, i) => (i % 2 ? <strong key={i} className="em">{nb(p)}</strong> : <Fragment key={i}>{nb(p)}</Fragment>))
 }
 
-const MARKS = 'abcdefgh'
-
-/** 그림 한 장: focus가 있으면 그 영역만 밝게 두고 라임 선과 a·b·c 표시를 달아요 */
-function FigImg({ img, mark }: { img: { src: string; alt: string; aspect?: string; focus?: Focus }; mark?: string }) {
+/** 그림 한 장: focus가 있으면 그 영역만 밝게 두고 케이스 색 선으로 묶어요 */
+function FigImg({ img }: { img: { src: string; alt: string; aspect?: string; focus?: Focus } }) {
   const f = img.focus
   return (
     <div className={`fig-img${f ? ' fig-img--focus' : ''}`}>
       <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
       {f && <span className="fig-img__focus" aria-hidden="true" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}%`, height: `${f.h}%` }} />}
-      {mark && (
-        <span className="fig-mark fig-img__mark" aria-hidden="true" style={f ? { left: `${f.x}%`, top: `${f.y}%` } : undefined}>
-          {mark}
-        </span>
-      )}
     </div>
   )
 }
@@ -212,17 +205,8 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
 function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNullable<WorkCase['decisions']>[number]; layout?: (typeof DECISION_LAYOUTS)[number]; annotated?: boolean; n?: number }) {
   const ord = annotated && n ? ` ${String(n).padStart(2, '0')}` : ''
   const text = annotated ? rich : nb
-  let m = 0
-  // 그림이 두 장 이상일 때만 a·b·c를 달아요. 한 장이면 표시가 오히려 군더더기예요
-  const figCount = d.figure.images.length + (d.figure.cards?.length ?? 0) + (d.figure.after?.length ?? 0)
-  const nextMark = () => (annotated && figCount > 1 ? MARKS[m++] : undefined)
-  const cap = (c: string | undefined, mark?: string) =>
-    c && (
-      <p className="body-s fig-cap">
-        {mark && <span className="fig-mark" aria-hidden="true">{mark}</span>}
-        <span>{nb(c)}</span>
-      </p>
-    )
+  // 그림과 캡션에는 a·b·c 같은 순번 표시를 달지 않아요
+  const cap = (c: string | undefined) => c && <p className="body-s">{nb(c)}</p>
   const cells = [
     ['Problem', '문제', d.problem],
     ['Decision', '결정', d.decision],
@@ -272,15 +256,10 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
             {d.figure.images.map((img) => (
               <li key={img.src}>
                 {annotated ? (
-                  (() => {
-                    const mk = nextMark()
-                    return (
-                      <>
-                        <FigImg img={img} mark={mk} />
-                        {cap(img.caption, mk)}
-                      </>
-                    )
-                  })()
+                  <>
+                    <FigImg img={img} />
+                    {cap(img.caption)}
+                  </>
                 ) : (
                   <>
                     <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
@@ -289,9 +268,8 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
                 )}
               </li>
             ))}
-            {d.figure.cards.map((c) => { const mk = nextMark(); return (
-              <li key={c.title} className={mk ? 'has-mark' : undefined}>
-                {mk && <span className="fig-mark fig-img__mark" aria-hidden="true">{mk}</span>}
+            {d.figure.cards.map((c) => (
+              <li key={c.title}>
                 <div className={`figure-card${c.flow ? ' figure-card--flow' : ''}${c.check ? ' figure-card--check' : ''}${c.stack ? ' figure-card--stack' : ''}${c.items.length > 5 ? ' figure-card--dense' : ''}`}>
                   <p className="mono-l muted">{c.title}</p>
                   {c.stat ? (
@@ -315,18 +293,15 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
                   )}
                   {c.check && <p className="figure-card__note">{c.check}</p>}
                 </div>
-                {annotated ? cap(c.caption, mk) : <p className="body-s">{nb(c.caption)}</p>}
+                {cap(c.caption)}
               </li>
-            )})}
-            {d.figure.after?.map((img) => {
-              const mk = nextMark()
-              return (
-                <li key={img.src}>
-                  {annotated ? <FigImg img={img} mark={mk} /> : <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />}
-                  {annotated ? cap(img.caption, mk) : img.caption && <p className="body-s">{nb(img.caption)}</p>}
-                </li>
-              )
-            })}
+            ))}
+            {d.figure.after?.map((img) => (
+              <li key={img.src}>
+                {annotated ? <FigImg img={img} /> : <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />}
+                {cap(img.caption)}
+              </li>
+            ))}
           </ul>
         ) : d.figure.images.length ? (
           // 같은 크기 프레임 3개를 나란히. 프레임마다 해당 기능 쪽으로 확대하고 나머지는 어둡게 처리한 이미지예요
@@ -334,15 +309,10 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
             {d.figure.images.map((img) => (
               <li key={img.src}>
                 {annotated ? (
-                  (() => {
-                    const mk = nextMark()
-                    return (
-                      <>
-                        <FigImg img={img} mark={mk} />
-                        {cap(img.caption, mk)}
-                      </>
-                    )
-                  })()
+                  <>
+                    <FigImg img={img} />
+                    {cap(img.caption)}
+                  </>
                 ) : (
                   <>
                     <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
