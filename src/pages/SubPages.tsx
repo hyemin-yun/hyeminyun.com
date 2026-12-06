@@ -469,10 +469,10 @@ export function CasePage() {
   const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
   const sections =
     item.kind === 'main'
-      ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : n === 'Interactive demo' && !item.demo && !item.radiusDemo ? [] : [n]))
+      ? MAIN_SECTIONS.flatMap((n) => (n === 'Decision 01' ? decisionNames : n.startsWith('Decision') ? [] : n === 'Interactive demo' && !item.demo && !item.radiusDemo ? [] : n === 'Results' && !item.compare ? [] : [n]))
       : SHORT_SECTIONS.filter(
           (n) =>
-            (n === 'Visual' && item.results) ||
+            (n === 'Visual' && item.steps) ||
             (n === 'Context' && item.context) ||
             (n === 'Points' && item.points) ||
             (n === 'Outputs' && item.outputs) ||
@@ -548,7 +548,7 @@ export function CasePage() {
             }`}
           >
             <SectionHead
-              title={SECTION_LABELS[name] ?? name}
+              title={(name === 'Results' && item.compare) || name === 'Visual' ? 'Before · After' : SECTION_LABELS[name] ?? name}
               aside={<p className="mono-l muted">({String(i + 1).padStart(2, '0')})</p>}
             />
             {name.startsWith('Decision') && item.decisions?.[Number(name.slice(-2)) - 1] ? (
@@ -696,12 +696,8 @@ export function CasePage() {
                   </li>
                 ))}
               </ul>
-            ) : name === 'Visual' && item.results && item.steps ? (
-              <div className="steps-cmp">
-                <div className="steps-cmp__num">
-                  <p className="results__value">{item.results[0].value}</p>
-                  <p className="body-m muted">{nb(item.results[0].label)}</p>
-                </div>
+            ) : name === 'Visual' && item.steps ? (
+              <div className="steps-cmp steps-cmp--only">
                 <dl className="steps-cmp__rows">
                   {([['Before', '기존', item.steps.before], ['After', '개선', item.steps.after]] as const).map(([en, ko, list]) => (
                     <div key={en} className={`steps-cmp__row steps-cmp__row--${en.toLowerCase()}`}>
