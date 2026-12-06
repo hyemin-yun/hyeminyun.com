@@ -473,11 +473,27 @@ export function CasePage() {
                         {pt.body && <p className="body-m">{nb(pt.body)}</p>}
                       </div>
                       <div className="points__media">
-                        {pt.image.video ? (
+                        {pt.table ? (
+                          <figure className="pt-table">
+                            <div className="pt-table__scroll">
+                              <table>
+                                <thead><tr>{pt.table.columns.map((c) => <th key={c} scope="col" className="mono-s">{c}</th>)}</tr></thead>
+                                <tbody>
+                                  {pt.table.rows.map((r, ri) => (
+                                    <tr key={ri} className={r[0] && ri > 0 && pt.table!.rows.some((x) => !x[0]) ? 'is-group' : undefined}>
+                                      {r.map((c, ci) => (ci === 0 ? <th key={ci} scope="row" className="body-s">{c}</th> : <td key={ci} className="body-s">{c}</td>))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                            <figcaption className="mono-s muted">{pt.table.caption}</figcaption>
+                          </figure>
+                        ) : pt.image?.video ? (
                           <PointVideo src={pt.image.video} srcHevc={pt.image.videoHevc} poster={pt.image.src} label={pt.image.alt} />
-                        ) : (
-                          <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} />
-                        )}
+                        ) : pt.image ? (
+                          <img src={pt.image.src} alt={pt.image.alt} loading="lazy" width={1600} height={1000} style={pt.image.aspect ? { aspectRatio: pt.image.aspect } : undefined} />
+                        ) : null}
                       </div>
                       {cells.length > 0 && (
                         <dl className="points__cells">

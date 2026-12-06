@@ -85,7 +85,9 @@ export type WorkCase = {
     decision?: string
     why?: string
     /** video가 있으면 src는 첫 장면(poster)으로 쓰고 영상을 반복 재생해요 */
-    image: { src: string; alt: string; video?: string; videoHevc?: string }
+    image?: { src: string; alt: string; video?: string; videoHevc?: string; /** 16 / 10 대신 쓰는 비율 */ aspect?: string }
+    /** 이미지 대신 실제 표로 보여 줄 때 (첫 칸이 빈 행은 위 행과 같은 묶음) */
+    table?: { caption: string; columns: string[]; rows: string[][] }
     /** 이 결정의 근거가 된 이야기 (작은 태그) */
     basis?: string
   }[]
@@ -692,15 +694,13 @@ export const WORK: WorkCase[] = [
     },
     results: [
       { value: '10', label: '대응이 필요한지 기준으로 다시 정의한 알림 Trigger' },
-      { value: 'P1 ~ P3', label: 'Action, System, Workflow로 나눈 알림 우선순위' },
+      { value: '5', label: '편집 기록을 읽을 수 있게 나눈 기록 행동' },
     ],
     context: {
-      heading: '사용자가 놓친 것은 알림이 아니라 ==다음에 할 일==이었습니다',
-      pain: { cause: '사용자는 프로젝트를 열어 두고 일하지 않음', effect: '자기 업무의 변경을 놓치거나 프로젝트를 수시로 열어 확인함' },
-      hypothesis: '사용자가 프로젝트를 열어 두지 않아도 자기 다음 할 일을 놓치지 않도록 한다.',
-      body: 'Norric은 여러 사람이 DDQ 프로젝트 하나를 함께 작성하는 SaaS입니다. 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만 사용자는 프로젝트를 열어 두고 일하지 않습니다. 그래서 자기 업무의 변경을 놓치거나 프로젝트를 수시로 열어 확인해야 했습니다. 저는 이것을 알림 UI가 아니라 규칙의 문제로 보고, 무엇을 누구에게 언제 보낼지부터 정했습니다.',
+      heading: '프로젝트를 열지 않아도 ==내\u00a0다음 할\u00a0일==을 알 수 있을까',
+      hypothesis: '알림과 기록만 보고도 자기 다음 할 일과 바뀐 내용을 알 수 있도록 한다.',
+      body: 'Norric은 여러 사람이 DDQ 프로젝트 하나를 함께 작성하는 SaaS입니다. 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만 사용자는 프로젝트를 열어 두고 일하지 않습니다. 그래서 자기 업무의 변경을 놓치거나 프로젝트를 수시로 열어 확인해야 했습니다. 저는 화면을 그리기 전에 무엇을 누구에게 어떤 단위로 보여 줄지부터 정했습니다.',
       constraints: [
-        { id: 'Q', text: '모든 변경을 알릴 것인가, 지금 대응해야 할 변경만 알릴 것인가' },
         { id: 'C01', text: '출시 전 제품이라 실제 사용 데이터가 없음' },
         { id: 'C02', text: '미국 오피스의 Founder, 개발팀과 원격으로 리뷰' },
       ],
@@ -712,34 +712,71 @@ export const WORK: WorkCase[] = [
         problem: '모든 협업 이벤트를 같은 알림으로 다루면 중요한 업무가 정보성 알림에 묻혔습니다.',
         decision: '발생할 수 있는 이벤트 10가지를 모두 적고, 사용자의 행동이 필요한지, 단순 정보인지, 진행 관리인지로 다시 나눴습니다. 그 결과 Action(P1), System(P2), Workflow(P3) 세 우선순위가 생겼습니다.',
         why: '모든 변경은 중요하지만 모두 같은 우선순위는 아닙니다. 무엇을 먼저 봐야 하는지 사용자가 바로 판단할 수 있어야 했습니다.',
-        image: { src: '/media/norric-trigger.jpg', alt: 'Trigger 표. P1 Action은 배정, 배정 해제, 댓글, 제안, 멘션, 답글, P2 System은 파싱 완료와 분석 완료, P3 Workflow는 마감 임박과 상태 변경이며 각 행에 받는 조건이 있다' },
+        table: {
+          caption: '알림 Trigger 10가지와 우선순위',
+          columns: ['Priority', 'Event', 'What happened'],
+          rows: [
+            ['P1 Action', 'Assigned', 'A question is assigned to you'],
+            ['', 'Unassigned', 'A question is unassigned from you'],
+            ['', 'New comment', 'Someone leaves a comment on a question'],
+            ['', 'New suggestion', 'Someone makes a suggestion on a question'],
+            ['', 'Mentioned', 'You were mentioned in a comment'],
+            ['', 'New reply', 'Someone replied in a thread you joined'],
+            ['P2 System', 'Parsing completed', 'Parsing finished for your project'],
+            ['', 'Analysis completed', 'Analysis finished for your project'],
+            ['P3 Workflow', 'Due soon', 'The project deadline is approaching'],
+            ['', 'Status changed', 'A question status was updated'],
+          ],
+        },
       },
       {
-        title: '관련된 사람이 아니라 대응할 사람에게',
+        title: '대응할 사람에게만 가는 알림',
         issue: '같은 댓글이 모두에게 의미 있지는 않았다',
         problem: '처음에는 프로젝트 참여자 모두를 받는 사람으로 생각했습니다. 하지만 같은 댓글이라도 모두에게 의미가 있지는 않았습니다.',
         decision: '받는 사람을 다음 행동이 필요한 사람으로 정의했습니다. 댓글은 그 질문의 담당자에게, 멘션은 멘션된 사람에게, 답글은 그 스레드에 참여한 사람에게만 갑니다.',
         why: '불필요한 알림이 줄어야 정말 중요한 변경을 빨리 알아챌 수 있습니다.',
-        image: { src: '/media/norric-recipient.jpg', alt: '받는 사람 유형 표(원래 작성자, 이전 답글 작성자, 멘션된 사용자)와 이벤트별로 알림이 가는 대상을 정리한 표' },
+        table: {
+          caption: '이벤트마다 알림을 받는 사람',
+          columns: ['Event', 'Who receives it'],
+          rows: [
+            ['Assigned', 'Assigned user only'],
+            ['Unassigned', 'Previously assigned user only'],
+            ['New comment', 'All assignees of the question'],
+            ['New suggestion', 'All assignees of the question'],
+            ['Mentioned', 'Mentioned user only'],
+            ['New reply', 'Original author, previous repliers, mentioned users'],
+            ['Parsing, Analysis', 'Project creator only'],
+            ['Due soon', 'Assignees of questions in the project'],
+            ['Status changed', 'All assignees of the question'],
+          ],
+        },
       },
       {
         title: '알림에서 바로 업무로',
         issue: '알림을 보고도 질문을 다시 찾아야 했다',
         problem: '알림에 정보가 적으면 사용자는 다시 프로젝트를 열고, 질문을 찾고, 댓글을 찾아야 했습니다.',
         decision: '알림 안에 무슨 일이 있었는지와 어디로 가야 하는지를 함께 담았습니다. 알림을 누르면 해당 질문의 미리보기가 뜨고, Go to Question으로 바로 이동합니다.',
-        why: '알림은 읽고 끝나는 화면이 아니라 사용자를 다시 업무로 데려가는 입구라고 정의했습니다.',
+        why: '알림은 읽고 닫는 데서 끝나지 않고 사용자를 다시 업무로 데려가야 한다고 봤습니다.',
         image: { src: '/media/norric-preview.jpg', alt: '알림 패널과 질문 미리보기 모달. 배정 해제, 멘션, 상태 변경, 답글 알림이 있고 모달에 Go to Question 버튼이 있다 (문서 이름은 가림)' },
       },
       {
         title: '어떤 알림이든 같은 문장 구조로',
         issue: '10가지 Trigger가 섞여도 같은 방식으로 읽혀야 했다',
         decision: '알림 문장을 누가, 어떤 행동으로, 누구에게, 몇 개를, 어떤 항목에 순서로 쓰는 규칙을 만들었습니다. 예를 들어 Joshua assigned you to 5 questions 아래에 Q1.1부터 Q1.5까지 칩으로 보여 줍니다.',
-        why: 'Trigger 10가지와 단건, 여러 건, 호버 상태가 섞여도 같은 패턴으로 읽혀야 했습니다. 이벤트마다 필요한 정보가 달라서 미리보기와 버튼도 이벤트에 맞게 정했습니다.',
-        image: { src: '/media/norric-writing.jpg', alt: 'UX Writing 규칙. Who, Trigger type, What, How, What 순서로 Joshua, Assigned, you, 5 questions, Q1.1부터 Q1.5까지를 채운 예시와 실제 알림 카드' },
+        why: '단건, 여러 건, 호버 상태까지 같은 순서로 읽히면 처음 보는 알림도 바로 이해할 수 있습니다. 이벤트마다 필요한 정보는 달라서 미리보기와 버튼은 이벤트에 맞게 따로 정했습니다.',
+        image: { aspect: '1480 / 440', src: '/media/norric-writing-wide.jpg', alt: 'UX Writing 규칙. Who, Trigger type, What, How, What 순서로 Joshua, Assigned, you, 5 questions, Q1.1부터 Q1.5까지를 채운 예시와 실제 알림 카드' },
+      },
+      {
+        title: '편집 기록을 사람이 읽는 단위로',
+        issue: '글자를 고칠 때마다 기록이 쌓이면 무엇이 바뀌었는지 읽을 수 없다',
+        problem: '여러 사람이 같은 답변을 고치는 DDQ에서는 누가 무엇을 바꿨는지 확인할 기록이 필요했습니다. 하지만 수정 하나하나를 그대로 남기면 기록이 너무 잘게 쪼개졌습니다.',
+        decision: '기록을 텍스트 수정, 추가, 삭제, 소스 적용, 소스 해제 다섯 가지 행동으로 정의하고, 각 행동을 이전과 이후 상태로 구분했습니다. 같은 사람이 같은 질문을 60초 안에 이어서 고치면 한 카드로 묶고, 카드를 펼치면 수정 전후 문장을 비교해 보여 줍니다.',
+        why: '사람, 질문, 시간 중 하나라도 바뀌면 새 카드로 나눠서, 카드 하나가 한 사람의 한 번의 작업으로 읽히게 했습니다. 소스 적용과 해제는 글이 바뀌어도 따로 남겨 출처의 변화를 놓치지 않게 했습니다.',
+        image: { src: '/media/norric-audit.jpg', alt: 'Audit log 화면. 날짜별로 묶인 기록 목록에 시간, 사용자, 행동 배지, 질문 번호, 미리보기가 있고, 펼친 카드에는 이 세션의 수정 5건과 수정 전후 문장 비교가 보인다 (로고와 문서 이름은 가림)' },
       },
     ],
     retro: {
-      body: '가장 어려웠던 것은 알림 UI가 아니라 어떤 이벤트를 누구에게 언제 보낼지 정하는 일이었습니다. Founder, 개발팀과 리뷰하며 Trigger 범위, 받는 사람 규칙, 미리보기와 버튼을 차례로 다듬었고, ==알림의 완성도는 UI보다 규칙에서 결정된다==는 것을 배웠습니다.',
+      body: '알림과 기록 모두 가장 오래 걸린 일은 화면보다 규칙이었습니다. 무엇을 누구에게 어떤 단위로 보여 줄지 정하고, Founder, 개발팀과 리뷰하며 Trigger 범위, 받는 사람, 기록을 묶는 기준을 차례로 다듬었습니다. 그 과정에서 ==협업 도구의 완성도는 규칙에서 결정된다==는 것을 배웠습니다.',
       next: [
         '어떤 Trigger가 가장 많이 확인되는지',
         '불필요하게 자주 오는 알림은 없는지',
@@ -752,16 +789,16 @@ export const WORK: WorkCase[] = [
     number: '06',
     title: 'Notification Rules',
     heroTitle: 'Notification Rules',
-    heroLabel: 'Audit log · UX writing',
+    heroLabel: 'Notification · Audit log',
     heroPill: '알림이 다음 할 일이 되도록',
     dates: ['2026.02 ~ 04'], // 연도.월 한 줄. 케이스 Period와 같은 표기
-    tags: ['Audit log', 'UX writing'],
-    summary: '기관투자자용 SaaS의 협업 알림과 기록 규칙',
+    tags: ['Notification', 'Audit log'],
+    summary: '기관투자자용 SaaS의 협업 알림과 편집 기록 규칙',
     org: 'Norric',
     highlight: '10 triggers',
     overviewLead:
-      '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 ==협업 알림 규칙==을 설계했습니다.',
-    overviewBody: '알림을 화면이 아니라 규칙으로 보고, 어떤 이벤트를 누구에게 어떤 우선순위로 보낼지, 알림 하나로 어디까지 갈 수 있게 할지를 정했습니다.',
+      '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 ==협업 알림과 편집 기록 규칙==을 설계했습니다.',
+    overviewBody: '어떤 이벤트를 누구에게 어떤 우선순위로 보낼지, 알림 하나로 어디까지 갈 수 있게 할지를 정했습니다. 함께 쓰는 답변의 편집 기록을 읽기 쉬운 단위로 묶는 Audit log도 설계했습니다.',
     meta: [
       { label: 'Period', value: '2026.02 ~ 2026.04' },
       { label: 'Team', value: 'Product Designer 2 · Frontend 2' },
