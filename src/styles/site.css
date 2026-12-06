@@ -1280,3 +1280,6 @@
   .points__item--number .points__cells:not(:has(> :nth-child(3))),
   .points__item--center .points__cells:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
+.about-line { display: block; text-wrap: balance; }
+/* Principles를 뺀 자리: 앞 섹션 아래 여백과 겹치지 않게 */
+.tools + .contact, .about-block + .contact { padding-top: 0; }

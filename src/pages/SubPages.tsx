@@ -927,7 +927,7 @@ export function AboutPage() {
       <section className="about-intro page-pad">
         <div className="about-intro__text">
           <p className="mono-l muted caps">(About)</p>
-          <h1 className="h1">{ABOUT.headline}</h1>
+          <h1 className="h1">{ABOUT.headline.split('\n').map((line, i) => <span key={i} className="about-line">{i > 0 ? ' ' : ''}{line}</span>)}</h1>
           <div className="about-intro__cols">
             {ABOUT.paragraphs.map((p) => (
               <p key={p} className="body-m">
