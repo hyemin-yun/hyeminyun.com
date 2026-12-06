@@ -1207,3 +1207,8 @@
 .case-page--annotated .decision--contrast .story__step--before { padding: 0; border-left: 0; background: none; gap: 14px; max-width: 760px; }
 .case-page--annotated .decision--contrast .story__step--before .story__title { font-size: clamp(20px, 1.75vw, 26px); color: var(--ink); max-width: none; }
 .case-page--annotated .decision--contrast .story__step--before > .body-m { font-size: var(--fs-body); color: #6b6b70; }
+
+/* Decision 글은 큰 화면에서도 칸 폭을 끝까지 써요 (본문 32em 제한보다 우선) */
+.case-page--annotated .story__step p.body-m,
+.case-page--annotated .story__step .story__why,
+.case-page--annotated .points__cell dd.body-m { max-width: none; }
