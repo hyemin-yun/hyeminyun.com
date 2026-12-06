@@ -1224,10 +1224,15 @@
 /* 메인 케이스 Decision: 구분선 하나, 왼쪽 정렬 (짧은 케이스와 같게) */
 .decision--point { padding-top: 0; border-top: 0; }
 .dp { grid-template-columns: minmax(0, 1fr); }
-.dp .points__title { max-width: 26ch; }
+.dp .points__title { max-width: 34ch; }
 .dp .points__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 /* lead: 그림 위, 본문 폭보다 좁게 */
-.dp--lead .points__media { width: min(100%, 800px); }
+.dp--lead .points__media { width: 100%; }
+/* 대표 그림 2 : 나머지 그림 1 으로 본문 폭을 채움 (한쪽 쏠림 없이) */
+.dp--lead .dp__media:has(.dp__rest) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.dp--lead .dp__media:has(.dp__rest) .dp__rest { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+/* 그림이 한 장뿐이면 가운데 두고 크기만 제한 */
+.dp--lead .dp__media:not(:has(.dp__rest)) .dp__main { width: min(100%, 880px); margin-inline: auto; }
 /* side: 왼쪽 제목과 글, 오른쪽 그림 */
 .dp--side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "head media" "cells media"; align-content: start; }
 .dp--side .points__head { grid-area: head; }
@@ -1238,5 +1243,5 @@
 @media (max-width: 900px) {
   .dp .points__cells { grid-template-columns: minmax(0, 1fr); }
   .dp--side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "cells"; }
-  .dp--lead .points__media { width: 100%; }
+  .dp--lead .dp__media:has(.dp__rest) { grid-template-columns: minmax(0, 1fr); }
 }
