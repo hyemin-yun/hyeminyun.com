@@ -1165,7 +1165,7 @@
 /* ── 레퍼런스식 강조 (case-page--annotated). IDE에서 먼저 확인하고 넓혀요 ──
    위계: 작은 라벨 → 굵은 제목 → 회색 본문 속 검정 핵심 구절 → 그림 속 강조 영역 */
 .case-page--annotated .story__title { font-weight: 600; letter-spacing: -0.035em; line-height: 1.26; }
-.case-page--annotated .story__step--before .story__title { color: var(--ink); font-weight: 600; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.32; }
+.case-page--annotated .story__step--before .story__title { color: var(--ink); font-weight: 500; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.32; }
 .case-page--annotated .story__step .body-m { color: #6b6b70; line-height: 1.78; }
 .case-page--annotated .story__step .em { color: var(--ink); font-weight: 600; }
 .case-page--annotated .story__eyebrow { letter-spacing: 0.02em; }
@@ -1189,7 +1189,7 @@
 /* Points (짧은 케이스)도 같은 위계 */
 .case-page--annotated .points__cell .body-m { color: #6b6b70; line-height: 1.78; }
 .case-page--annotated .points__cell .em { color: var(--ink); font-weight: 600; }
-.case-page--annotated .points__issue { font-weight: 600; letter-spacing: -0.03em; }
+.case-page--annotated .points__issue { font-weight: 500; letter-spacing: -0.03em; }
 
 /* 데모 안내는 한 줄로 (넓은 화면의 본문 32em 제한을 받지 않게) */
 .case-page p.radius-demo__note { max-width: none; }
@@ -1203,7 +1203,7 @@
 
 /* 돌아보기도 한눈에: 회색으로 흐리지 않고 검정, 강약은 크기와 굵기로만.
    돌아보기 제목 = 한 단계 작고 600, 개선 방안 제목 = 크고 700. 세로선·회색 판 없이 같은 모양으로 */
-.case-page--annotated .story__step--after .story__title { font-weight: 700; }
+.case-page--annotated .story__step--after .story__title { font-weight: 600; }
 .case-page--annotated .story__step--before .story__eyebrow { color: var(--muted); }
 .case-page--annotated .decision--contrast .story__step--before { padding: 0; border-left: 0; background: none; gap: 14px; max-width: 760px; }
 .case-page--annotated .decision--contrast .story__step--before .story__title { font-size: clamp(20px, 1.75vw, 26px); color: var(--ink); max-width: none; }
