@@ -763,7 +763,7 @@
 
 /* 회고 2가지 */
 .retro { display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); padding-top: 16px; border-top: 1px solid var(--line); }
-.retro__quote { max-width: 1000px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.3; }
+.retro__quote { max-width: 1000px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.55; word-break: keep-all; }
 .retro__next { display: flex; flex-direction: column; gap: 14px; }
 .retro__cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .retro__card { display: flex; flex-direction: column; gap: 28px; padding: 18px 20px 22px; border-radius: 16px; border: var(--hair); }
