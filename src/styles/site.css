@@ -1098,3 +1098,18 @@
 .tool-specs__store { padding: 6px 12px; border: 0.5px solid var(--line); border-radius: 999px; }
 .tool-specs__date { margin-left: 8px; }
 @media (max-width: 900px) { .tool-specs__date { margin-left: 0; width: 100%; } }
+
+/* 케이스 Context v2 (2026-12-06): 박스, 점, 세로선 없이 제목 왼쪽, 내용 오른쪽 */
+.ctx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+.case-page .ctx__heading.h1 { margin: 0; line-height: 1.32; word-break: keep-all; }
+.ctx__side { display: flex; flex-direction: column; gap: clamp(32px, 3vw, 44px); }
+.ctx__body { margin: 0; word-break: keep-all; }
+.ctx__row { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: var(--hairline) solid var(--line); }
+.ctx__row > p { margin: 0; }
+.ctx__goal { word-break: keep-all; }
+.ctx__list { margin: 0; }
+.ctx__list > div { display: grid; grid-template-columns: minmax(56px, auto) minmax(0, 1fr); gap: 16px; padding: 10px 0; }
+.ctx__list > div + div { border-top: var(--hairline) solid var(--line-subtle); }
+.ctx__list dt { padding-top: 0.2em; white-space: nowrap; }
+.ctx__list dd { margin: 0; word-break: keep-all; }
+@media (max-width: 900px) { .ctx { grid-template-columns: minmax(0, 1fr); } }

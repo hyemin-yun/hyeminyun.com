@@ -154,35 +154,33 @@ function Wrap({ when, className, children }: { when: boolean; className: string;
 /** 결정마다 배치를 바꿔 같은 틀이 반복되지 않게 (흐름은 항상 돌아보기 → 개선 방안) */
 const DECISION_LAYOUTS = ['split', 'around', 'side', 'contrast'] as const
 
-function ContextBlock({ ctx, layout }: { ctx: NonNullable<WorkCase['context']>; layout: string }) {
+function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?: string }) {
+  // 2026-12-06: 제목은 왼쪽, 본문과 목표, 조건은 오른쪽에 0.5px 선으로만 나눠요.
+  // pain은 본문과 같은 이야기라 화면에는 내지 않아요 (데이터는 남겨 둠).
   return (
-      <div className={`context context--band context--${layout}`}>
-        <h3 className="h1 context__heading"><Hl text={ctx.heading} /></h3>
-        <p className="body-l context__body"><Hl text={ctx.body} /></p>
-        {ctx.pain && (
-          <div className="pain">
-            <p className="mono-l pain__label">Pain point</p>
-            <p className="body-m pain__cause">{nb(ctx.pain.cause)}</p>
-            <span className="pain__arrow" aria-label="그래서">→</span>
-            <p className="body-m pain__effect">{nb(ctx.pain.effect)}</p>
-          </div>
-        )}
+    <div className="ctx">
+      <h3 className="h1 ctx__heading"><Hl text={ctx.heading} /></h3>
+      <div className="ctx__side">
+        <p className="body-l ctx__body"><Hl text={ctx.body} /></p>
         {ctx.hypothesis && (
-          <div className="hypo">
-            <p className="mono-l hypo__label">Project goal · 목표</p>
-            <p className="h3 hypo__text">{nb(ctx.hypothesis)}</p>
+          <div className="ctx__row">
+            <p className="mono-l muted">Goal · 목표</p>
+            <p className="body-m ctx__goal">{nb(ctx.hypothesis)}</p>
           </div>
         )}
-        <p className="mono-l context__cards-label">Constraints · 이 일을 어렵게 만든 조건</p>
-        <dl className="context__cards">
-          {ctx.constraints.map((c) => (
-            <div key={c.id} className="context__card">
-              <dt className="mono-s">{c.id}</dt>
-              <dd className="body-m">{nb(c.text)}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="ctx__row">
+          <p className="mono-l muted">Constraints · 조건</p>
+          <dl className="ctx__list">
+            {ctx.constraints.map((c) => (
+              <div key={c.id}>
+                <dt className="mono-s muted">{c.id}</dt>
+                <dd className="body-m">{nb(c.text)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
+    </div>
   )
 }
 
