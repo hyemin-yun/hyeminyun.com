@@ -169,7 +169,7 @@ function ContextBlock({ ctx }: { ctx: NonNullable<WorkCase['context']>; layout?:
           </div>
         )}
         <div className="ctx__row">
-          <p className="mono-l muted">Constraints · 조건</p>
+          <p className="mono-l muted">{ctx.constraintsLabel ?? 'Constraints · 조건'}</p>
           <dl className="ctx__list">
             {ctx.constraints.map((c) => (
               <div key={c.id}>
@@ -469,6 +469,7 @@ export function CasePage() {
                       <div className="points__head">
                         <p className="mono-l points__no">P{String(pi + 1).padStart(2, '0')}</p>
                         <h3 className="h1 points__title">{pt.title}</h3>
+                        {pt.basis && <p className="mono-s points__basis"><span className="muted">운영팀</span> {pt.basis}</p>}
                         {pt.body && <p className="body-m">{nb(pt.body)}</p>}
                       </div>
                       <div className="points__media">
@@ -542,6 +543,25 @@ export function CasePage() {
                   </li>
                 ))}
               </ul>
+            ) : name === 'Visual' && item.results && item.steps ? (
+              <div className="steps-cmp">
+                <div className="steps-cmp__num">
+                  <p className="results__value">{item.results[0].value}</p>
+                  <p className="body-m muted">{nb(item.results[0].label)}</p>
+                </div>
+                <dl className="steps-cmp__rows">
+                  {([['Before', '기존', item.steps.before], ['After', '개선', item.steps.after]] as const).map(([en, ko, list]) => (
+                    <div key={en} className={`steps-cmp__row steps-cmp__row--${en.toLowerCase()}`}>
+                      <dt className="mono-l muted">{en} · {ko} {list.length}단계</dt>
+                      <dd>
+                        <ol className="steps-cmp__list">
+                          {list.map((s) => <li key={s} className="body-s">{s}</li>)}
+                        </ol>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             ) : (name === 'Results' || name === 'Visual') && item.results ? (
               <ul className={`results results--${resLayout}`}>
                 {item.results.map((r) => (

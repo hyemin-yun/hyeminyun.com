@@ -1113,3 +1113,19 @@
 .ctx__list dt { padding-top: 0.2em; white-space: nowrap; }
 .ctx__list dd { margin: 0; word-break: keep-all; }
 @media (max-width: 900px) { .ctx { grid-template-columns: minmax(0, 1fr); } }
+
+/* Visual: 숫자 + 전후 단계 비교 */
+.steps-cmp { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(24px, 3vw, 40px); border: var(--hair); border-radius: 20px; }
+.steps-cmp__num { display: grid; gap: 12px; }
+.steps-cmp__num .results__value::after { content: ''; display: inline-block; width: 0.12em; height: 0.12em; margin-left: 0.06em; border-radius: 50%; background: var(--brand); vertical-align: baseline; }
+.steps-cmp__rows { display: grid; gap: 20px; margin: 0; }
+.steps-cmp__row { display: grid; gap: 10px; }
+.steps-cmp__row dd { margin: 0; }
+.steps-cmp__list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
+.steps-cmp__list li { display: flex; align-items: center; }
+.steps-cmp__list li:not(:last-child)::after { content: '→'; margin: 0 8px; color: var(--muted); }
+.steps-cmp__list li { white-space: nowrap; }
+.steps-cmp__row--before .steps-cmp__list li { color: var(--muted, #888); }
+.steps-cmp__row--after .steps-cmp__list li { font-weight: 500; }
+.points__basis { margin: 8px 0 0; display: inline-flex; gap: 6px; padding: 4px 10px; border: var(--hair); border-radius: 999px; width: fit-content; }
+@media (max-width: 900px) { .steps-cmp { grid-template-columns: 1fr; } }
