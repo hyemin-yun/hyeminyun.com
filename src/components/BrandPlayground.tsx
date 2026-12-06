@@ -23,10 +23,10 @@ export function BrandPlayground() {
 
   return (
     <div className="playground">
-      <div className="playground__input">
-        <label className="playground__field">
-          <span className="mono-l muted">브랜드 색</span>
-          <span className="playground__color">
+      <div className="playground__head">
+        <div className="playground__pick">
+          <span className="mono-l muted">Brand color · 브랜드 색</span>
+          <label className="playground__color">
             <input type="color" value={hex} onChange={(e) => apply(e.target.value)} aria-label="브랜드 색 고르기" />
             <input
               type="text"
@@ -34,25 +34,31 @@ export function BrandPlayground() {
               onChange={(e) => apply(e.target.value)}
               spellCheck={false}
               aria-label="브랜드 색 HEX 값"
-              className="mono-l"
             />
-          </span>
-        </label>
-        <div className="playground__presets" role="group" aria-label="예시 색">
-          {PRESETS.map((p) => (
-            <button key={p} type="button" style={{ background: p }} aria-label={`${p}로 바꾸기`} aria-pressed={p === hex} onClick={() => apply(p)} />
-          ))}
+          </label>
+          <div className="playground__presets" role="group" aria-label="예시 색">
+            {PRESETS.map((p) => (
+              <button key={p} type="button" style={{ background: p }} aria-label={`${p}로 바꾸기`} aria-pressed={p === hex} onClick={() => apply(p)} />
+            ))}
+          </div>
         </div>
-        <p className="body-s muted">
-          흰 바탕 대비 {brandOnWhite.toFixed(2)}:1 · 가장 가까운 단계 {nearest.step}
-        </p>
+        <dl className="playground__stats">
+          <div>
+            <dt className="mono-l muted">흰 바탕 대비</dt>
+            <dd>{brandOnWhite.toFixed(2)}:1</dd>
+          </div>
+          <div>
+            <dt className="mono-l muted">가장 가까운 단계</dt>
+            <dd>{nearest.step}</dd>
+          </div>
+        </dl>
       </div>
 
       <ol className="playground__ramp" aria-label="10단계 팔레트">
         {ramp.map((r) => (
-          <li key={r.step}>
+          <li key={r.step} aria-current={r.step === nearest.step ? 'true' : undefined}>
             <span className="playground__swatch" style={{ background: r.hex }} />
-            <span className="mono-s">{r.step}</span>
+            <span className="mono-s playground__step">{r.step}</span>
             <span className="mono-s muted">{r.hex}</span>
             <span className="mono-s muted">{r.onWhite.toFixed(1)}:1</span>
           </li>
@@ -68,26 +74,31 @@ export function BrandPlayground() {
           const c1 = contrast(on, primary.rgb)
           const c2 = contrast(primary.rgb, bg)
           return (
-            <figure key={m.id} className="playground__mode" style={{ background: m.bg, color: m.text }}>
-              <figcaption className="mono-s">{m.name}</figcaption>
-              <p className="playground__title">10월 수강료 수납</p>
-              <p className="playground__sub">김서연 · 320,000원</p>
-              <span className="playground__btn" style={{ background: primary.hex, color: onHex }}>
-                수납 처리
-              </span>
-              <span className="playground__link" style={{ color: primary.hex }}>
-                영수증 보기
-              </span>
-              <dl className="playground__checks mono-s">
-                <div>
-                  <dt>버튼 글자</dt>
-                  <dd className={c1 >= m.min ? 'is-pass' : 'is-fail'}>{c1.toFixed(1)}:1</dd>
-                </div>
-                <div>
-                  <dt>링크</dt>
-                  <dd className={c2 >= m.min ? 'is-pass' : 'is-fail'}>{c2.toFixed(1)}:1</dd>
-                </div>
-              </dl>
+            <figure key={m.id} className="playground__mode">
+              <div className="playground__screen" style={{ background: m.bg, color: m.text }} aria-hidden="true">
+                <span className="playground__tag" style={{ color: primary.hex }}>●</span>
+                <p className="playground__title">오늘의 예약</p>
+                <p className="playground__sub">3건 · 오후 2시부터</p>
+                <span className="playground__btn" style={{ background: primary.hex, color: onHex }}>
+                  예약 확정
+                </span>
+                <span className="playground__link" style={{ color: primary.hex }}>
+                  자세히 보기
+                </span>
+              </div>
+              <figcaption>
+                <p className="mono-l">{m.name}</p>
+                <dl className="playground__checks mono-s">
+                  <div>
+                    <dt className="muted">버튼 글자</dt>
+                    <dd className={c1 >= m.min ? 'is-pass' : 'is-fail'}>{c1.toFixed(1)}:1</dd>
+                  </div>
+                  <div>
+                    <dt className="muted">링크</dt>
+                    <dd className={c2 >= m.min ? 'is-pass' : 'is-fail'}>{c2.toFixed(1)}:1</dd>
+                  </div>
+                </dl>
+              </figcaption>
             </figure>
           )
         })}
