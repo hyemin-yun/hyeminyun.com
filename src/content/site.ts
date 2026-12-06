@@ -118,8 +118,6 @@ export const TOOLS: Tool[] = [
       items: [
         '문구가 프레임 양옆이나 기기와 겹치지 않는다',
         '화면에 개인정보, 테스트\u00a0데이터, 다른 브랜드 로고가 없다',
-        'App Store용 iPhone\u00a06.9"가 있고, iPad를 지원하면 iPad\u00a013"도 있다',
-        'Google Play용 휴대전화 2장\u00a0이상과 그래픽 이미지가 있다',
       ],
     },
     retro: [
