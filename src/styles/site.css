@@ -1324,26 +1324,9 @@
 .wk-tool .body-s { max-width: 520px; }
 .wk-tool__go { position: absolute; right: 16px; top: 20px; }
 
-/* 시안 b: 메인을 가로로 크게, 짧은 케이스는 카드 */
-.wk--b .wk-main { grid-template-columns: minmax(0, 1fr); }
-.wk--b .wk-main__cell { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 48px; border-right: 0; padding: 32px 0; }
-.wk--b .wk-main__cover { height: 460px; }
-.wk--b .wk-main__cover.work-cell__cover--phone .work-thumb { height: 440px; }
-.wk--b .wk-short, .wk--c .wk-short { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.wk--b .wk-short__row, .wk--c .wk-short__row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 16px; border-right: 1px solid var(--line); }
-.wk--b .wk-short__row:last-child, .wk--c .wk-short__row:last-child { border-right: 0; }
-.wk--b .wk-short__thumb, .wk--c .wk-short__thumb { order: -1; height: 220px; justify-content: center; margin-bottom: 8px; }
-.wk--b .wk-short__thumb.work-cell__cover--browser .work-thumb, .wk--b .wk-short__thumb.work-cell__cover--app .work-thumb,
-.wk--c .wk-short__thumb.work-cell__cover--browser .work-thumb, .wk--c .wk-short__thumb.work-cell__cover--app .work-thumb { width: 86%; }
-.wk--b .wk-short__thumb.work-cell__cover--phone .work-thumb, .wk--c .wk-short__thumb.work-cell__cover--phone .work-thumb { height: 200px; }
-/* 시안 c: 짧은 케이스 카드를 더 작게, 글 줄이기 */
-.wk--c .wk-short__thumb { height: 160px; }
-.wk--c .wk-short__thumb.work-cell__cover--phone .work-thumb { height: 150px; }
-.wk--c .wk-short__sum { display: none; }
-
 @media (max-width: 960px) {
-  .wk-main, .wk--b .wk-short, .wk--c .wk-short { grid-template-columns: minmax(0, 1fr); }
-  .wk-main__cell, .wk--b .wk-main__cell { display: flex; border-right: 0; }
+  .wk-main { grid-template-columns: minmax(0, 1fr); }
+  .wk-main__cell { border-right: 0; }
   .wk-short__row { grid-template-columns: 48px 1fr; }
   .wk-short__sum, .wk-short__meta { grid-column: 2; }
   .wk-short__thumb { display: none; }

@@ -1,10 +1,10 @@
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
 import { TOOLS } from '../content/site'
 import { DeviceThumb } from './Sections'
 
 /* /work 페이지. 메인 케이스, 짧은 케이스, Tools가 한눈에 구분되도록 무게를 다르게 줘요.
-   시안 비교용 ?v=a|b|c (a 기본): a 메인 큰 칸 + 짧은 케이스 한 줄 목록, b 메인 가로로 크게 + 짧은 케이스 카드, c 메인 큰 칸 + 짧은 케이스 작은 카드. Tools는 셋 다 글 칸. */
+   메인은 큰 썸네일 칸, 짧은 케이스는 한 줄 목록, Tools는 글 칸. */
 
 const MAIN = WORK.filter((w) => w.kind === 'main')
 const SHORT = WORK.filter((w) => w.kind === 'short')
@@ -55,10 +55,8 @@ function ShortRow({ w }: { w: WorkCase }) {
 }
 
 export function WorkGrid() {
-  const [params] = useSearchParams()
-  const v = params.get('v') ?? 'a'
   return (
-    <div className={`wk wk--${v} page-pad`}>
+    <div className="wk page-pad">
       <h1 className="sr-only">Work</h1>
 
       <section className="wk-sec" aria-labelledby="wk-main">
