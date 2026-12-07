@@ -8,8 +8,25 @@ export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 /** 이미지 속 강조 영역 (이미지 크기 대비 %). 이 밖은 어둡게, 안쪽은 라임 선으로 묶고 a, b, c 표시를 달아요 */
 export type Focus = { x: number; y: number; w: number; h: number }
 
+/** 이야기형 케이스 레이아웃 (가운데 한 줄 흐름). 있으면 케이스 페이지를 이 구성으로 그려요 */
+export type CaseStory = {
+  /** 제목 위 작은 글: 제품 · 종류 */
+  eyebrow: string
+  /** 상태 배지 (예: 2026.10 출시) */
+  status: string
+  /** 무엇을 했는지 말하는 문장형 제목. \n 에서 줄바꿈 */
+  headline: string
+  /** 개요 카드 (라벨 · 값 여러 줄) */
+  facts: { label: string; lines: string[]; wide?: boolean }[]
+  problem: { title: string; body: string; cause: string; effect: string; conditions: string[] }
+  /** 기준 한 문장과 개선 방안 지도 */
+  principle: { title: string; body: string }
+  impact: { title: string; body: string; numbers: { value: string; label: string }[] }
+}
+
 export type WorkCase = {
   slug: string
+  story?: CaseStory
   /** 레퍼런스식 강조(굵은 제목, 회색 본문 속 **핵심 구절**, 그림 속 강조 영역)를 켜요. 한 케이스에서 먼저 확인하고 넓혀요 */
   annotated?: boolean
   /** 그림을 연회색 판 위에 올려요. 이미지에 자체 배경이 있으면 두 겹이 되니 켜지 않아요 */
@@ -247,6 +264,37 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-ide',
+    story: {
+      eyebrow: 'Cocode IDE · 데스크톱 앱',
+      status: '2026.10 출시',
+      headline: '코드를 몰라도\nAI에게 앱을 맡길 수 있는 IDE',
+      facts: [
+        { label: 'Role', lines: ['서비스 기획', 'UX·UI 디자인'] },
+        { label: 'Team', lines: ['Product Designer 1', 'Software Engineer 1'] },
+        { label: 'Period', lines: ['2026.10 출시'] },
+        { label: 'Scope', lines: ['권한별 화면 185개', '예외 상태 40여 개'] },
+      ],
+      problem: {
+        title: '에이전트가 무엇을 바꾸는지\n보이지 않는 화면',
+        body: '코드를 모르는 사업자는 AI 에이전트가 파일을 고쳐도 무엇이 바뀌었는지 알 수 없습니다. 결과를 확인할 방법이 없으니 앱 수정을 믿고 맡기기 어려웠습니다.',
+        cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음',
+        effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움',
+        conditions: ['기존 기능은 유지', '외부 에이전트 4종과 모델 공급자 연결', '가격이 정해지기 전에 결제 흐름 설계'],
+      },
+      principle: {
+        title: '바꾸기 전에 보여 주고 묻는다',
+        body: '이 기준 하나로 에이전트 작업, 업그레이드 안내, 작업 공간 배치를 다시 설계했습니다.',
+      },
+      impact: {
+        title: '세 권한을 하나의 구조로',
+        body: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계해 2026년 10월에 출시했습니다.',
+        numbers: [
+          { value: '185', label: '권한별 화면' },
+          { value: '3', label: '권한 Free · Pro · Admin' },
+          { value: '40+', label: '예외 상태' },
+        ],
+      },
+    },
     annotated: true,
     figurePanel: true,
     brand: '#1fa971',

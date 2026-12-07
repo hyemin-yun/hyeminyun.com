@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
+import { CaseStory } from '../components/CaseStory'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, TOOLS } from '../content/site'
@@ -483,6 +484,23 @@ export function CasePage() {
             (n === 'Outputs' && item.outputs) ||
             (n === 'Retrospective' && item.retro),
         )
+
+  // 이야기형 구성(story)이 있는 케이스는 가운데 한 줄 흐름으로 그려요
+  if (item.story)
+    return (
+      <PageShell>
+        <article className="case-page case-page--story" key={item.slug} style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}>
+          <CaseStory item={item} demo={item.demo ? <RoleDemo demo={item.demo} /> : undefined} />
+          <nav className="next-case page-pad" aria-label="다음 케이스" style={{ marginTop: 'var(--space-section)' }}>
+            <p className="mono-l muted caps">(Next)</p>
+            <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
+              {next.title} →
+            </Link>
+          </nav>
+        </article>
+        <ContactSection />
+      </PageShell>
+    )
 
   return (
     <PageShell>
