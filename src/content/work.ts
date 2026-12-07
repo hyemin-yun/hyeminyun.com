@@ -21,8 +21,8 @@ export type CaseStory = {
   problem: { title: string; body: string }
   principle: { title: string; body: string; diagram: DiagramKey }
   /** 개선 방안별 (decisions 순서). title은 ==핵심어== 표시용 */
-  solutions: { title: string; body: string; diagram: DiagramKey; layout: 'center' | 'side' }[]
-  impact: { title: string; body: string; diagram: DiagramKey }
+  solutions: { title: string; body: string; diagram?: DiagramKey; layout?: 'center' | 'side' }[]
+  impact: { title: string; body: string; diagram?: DiagramKey }
 }
 
 export type WorkCase = {
@@ -168,14 +168,13 @@ export const WORK: WorkCase[] = [
       },
       solutions: [
         { title: '하나라도 빠지면\n==반영이 아니다==', body: '다섯 가지가 모두 맞아야 반영으로 보고, 작업 이슈는 디자이너가 결과를 확인한 뒤에만 닫습니다.', diagram: 'coui-gate', layout: 'side' },
-        { title: '==안쪽 부품부터== 바꾸는 순서', body: 'EmptyState 하나로 작업 방식을 먼저 시험하고, 다른 컴포넌트 안에 많이 쓰이는 부품부터 6단계로 바꿨습니다.', diagram: 'coui-order', layout: 'center' },
+        { title: '==안쪽 부품부터== 바꾸는 순서', body: 'EmptyState 하나로 작업 방식을 먼저 시험하고, 다른 컴포넌트 안에 많이 쓰이는 부품부터 6단계로 바꿨습니다.' },
         { title: '사람, 코드, 에이전트가\n==같은 규칙==을 본다', body: '같은 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 두고, Figma에서 바뀐 값은 직접 만든 스킬이 이슈로 만듭니다.', diagram: 'coui-rules', layout: 'center' },
-        { title: '목표 대비에서 ==거꾸로 계산한== 색', body: '같은 단계면 어떤 색이든 흰 바탕 대비가 같도록 상태색 10단계를 계산했고, 브랜드 색 하나로 팔레트를 만드는 플러그인도 만들었습니다.', diagram: 'coui-contrast', layout: 'center' },
+        { title: '목표 대비에서 ==거꾸로 계산한== 색', body: '같은 단계면 어떤 색이든 흰 바탕 대비가 같도록 상태색 10단계를 계산했고, 브랜드 색 하나로 팔레트를 만드는 플러그인도 만들었습니다.' },
       ],
       impact: {
         title: '네 가지 모드, ==새 대비 미달 0건==',
         body: 'Light, Dark, 고대비 Light, 고대비 Dark 어느 모드에서도 새로 생긴 접근성 기준 미달 색 대비가 없습니다.',
-        diagram: 'coui-modes',
       },
     },
     annotated: true,
@@ -330,14 +329,13 @@ export const WORK: WorkCase[] = [
         diagram: 'approval',
       },
       solutions: [
-        { title: '==몰래 바뀌지 않는== 에이전트', body: '다른 에이전트로 넘길 때도 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않습니다.', diagram: 'handoff', layout: 'center' },
-        { title: '==막히는 순간에== 보이는\n업그레이드 안내', body: '쓸 수 없는 기능은 메뉴에서 숨기고, 그 기능이 필요한 순간에만 이유와 다음 행동을 함께 보여 줍니다.', diagram: 'upgrade', layout: 'side' },
-        { title: '창 폭에 따라 ==알아서 접히는== 패널', body: '화면 모드와 창 너비마다 열리는 패널과 최소 너비를 정했습니다.', diagram: 'panels', layout: 'center' },
+        { title: '==몰래 바뀌지 않는== 에이전트', body: '다른 에이전트로 넘길 때도 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않습니다.' },
+        { title: '==막히는 순간에== 보이는\n업그레이드 안내', body: '쓸 수 없는 기능은 메뉴에서 숨기고, 그 기능이 필요한 순간에만 이유와 다음 행동을 함께 보여 줍니다.' },
+        { title: '창 폭에 따라 ==알아서 접히는== 패널', body: '화면 모드와 창 너비마다 열리는 패널과 최소 너비를 정했습니다.' },
       ],
       impact: {
         title: '하나의 홈 구조, ==세 가지 권한==',
         body: '같은 홈 화면이 권한에 따라 다른 카드와 메뉴를 보여 줍니다.',
-        diagram: 'roles',
       },
     },
     annotated: true,
@@ -482,15 +480,14 @@ export const WORK: WorkCase[] = [
         diagram: 'bottari-journey',
       },
       solutions: [
-        { title: '==안전한 곳부터== 보여 주는 만날 장소', body: '지도와 장소 보내기에서 지구대나 CCTV가 있는 곳을 먼저 추천하고, 보낸 장소는 CCTV 여부와 거리를 카드로 보여 줍니다.', diagram: 'bottari-place', layout: 'center' },
-        { title: '대화 안에서 ==먼저 알리는== 위험', body: '위험한 메시지에는 바로 경고를 띄우고, 위조지폐 확인과 신고까지 대화 흐름 안에 이어 두었습니다.', diagram: 'bottari-risk', layout: 'center' },
-        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰', body: '본인인증은 한 번만 받고 상대에게는 인증 배지만 보여 줍니다. 거래 후 고른 키워드 후기는 상대 프로필에 쌓입니다.', diagram: 'bottari-trust', layout: 'side' },
-        { title: '보라는 ==심볼과 강조에만==', body: '심볼과 글자 로고를 만들고, 배경 대비에 따라 로고 색을 정한 규칙을 앱과 콘솔, 네 가지 화면 모드에 똑같이 적용했습니다.', diagram: 'bottari-brand', layout: 'center' },
+        { title: '==안전한 곳부터== 보여 주는 만날 장소', body: '지도와 장소 보내기에서 지구대나 CCTV가 있는 곳을 먼저 추천하고, 보낸 장소는 CCTV 여부와 거리를 카드로 보여 줍니다.' },
+        { title: '대화 안에서 ==먼저 알리는== 위험', body: '위험한 메시지에는 바로 경고를 띄우고, 위조지폐 확인과 신고까지 대화 흐름 안에 이어 두었습니다.' },
+        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰', body: '본인인증은 한 번만 받고 상대에게는 인증 배지만 보여 줍니다. 거래 후 고른 키워드 후기는 상대 프로필에 쌓입니다.' },
+        { title: '보라는 ==심볼과 강조에만==', body: '심볼과 글자 로고를 만들고, 배경 대비에 따라 로고 색을 정한 규칙을 앱과 콘솔, 네 가지 화면 모드에 똑같이 적용했습니다.' },
       ],
       impact: {
         title: '화면 106개를 ==끊김 없이== 연결',
         body: '하나의 브랜드 규칙으로 앱과 운영 콘솔 화면 106개를 만들고 727개 연결로 이었습니다. 디자이너 없이 AI로만 만든 첫 화면도 다시 설계했습니다.',
-        diagram: 'bottari-map',
       },
     },
     annotated: true,

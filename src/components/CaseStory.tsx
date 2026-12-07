@@ -130,22 +130,19 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
         const sol = s.solutions[i]
         if (!sol) return null
         const id = `cs-d${i + 1}`
+        const shots = [...d.figure.images, ...(d.figure.after ?? [])]
+        const layout = sol.diagram ? (sol.layout ?? 'center') : 'center'
         return (
-          <section key={d.title} id={id} className={`cs-section page-pad cs-sol cs-sol--${sol.layout}`} aria-labelledby={`${id}-t`}>
+          <section key={d.title} id={id} className={`cs-section page-pad cs-sol cs-sol--${layout}${sol.diagram ? '' : ' cs-sol--shots'}`} aria-labelledby={`${id}-t`}>
             <div className="cs-sol__main">
-              <Head kicker={`Solution ${String(i + 1).padStart(2, '0')}`} title={sol.title} body={sol.body} id={`${id}-t`} center={sol.layout === 'center'} />
-              <Diagram k={sol.diagram} />
+              <Head kicker={`Solution ${String(i + 1).padStart(2, '0')}`} title={sol.title} body={sol.body} id={`${id}-t`} center={layout === 'center'} />
+              {sol.diagram && <Diagram k={sol.diagram} />}
             </div>
             <div className="cs-evidence">
-              <p className="cs-evidence__label">실제 화면</p>
-              {(() => {
-                const shots = [...d.figure.images, ...(d.figure.after ?? [])]
-                return (
-                  <div className={`cs-evidence__row${shots.length === 1 ? ' cs-evidence__row--one' : ''}`} style={{ '--cols': Math.min(shots.length, 3) } as CSSProperties}>
-                    {shots.map((img) => <Shot key={img.src} img={img} />)}
-                  </div>
-                )
-              })()}
+              {sol.diagram && <p className="cs-evidence__label">실제 화면</p>}
+              <div className={`cs-evidence__row${shots.length === 1 ? ' cs-evidence__row--one' : ''}`} style={{ '--cols': Math.min(shots.length, 3) } as CSSProperties}>
+                {shots.map((img) => <Shot key={img.src} img={img} />)}
+              </div>
             </div>
           </section>
         )
@@ -154,7 +151,7 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
       {/* 6. 결과: 트리 도식 + 권한 데모 */}
       <section className="cs-section page-pad" aria-labelledby="cs-impact">
         <Head kicker="Impact" title={s.impact.title} body={s.impact.body} id="cs-impact" center />
-        <Diagram k={s.impact.diagram} />
+        {s.impact.diagram && <Diagram k={s.impact.diagram} />}
         {item.compare && (
           <ul className="cs-compare">
             {item.compare.map((c) => (
