@@ -1,3 +1,4 @@
+import type { GraphicKey } from '../components/CaseGraphics'
 // 케이스(작업) 데이터. 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 그대로 옮겼어요.
 // 아직 확인이 안 된 값은 지어내지 않고 TBD(확인 필요)로 둬요. 화면에는 빨간 글씨로 보여요.
 
@@ -24,12 +25,12 @@ export type CaseStory = {
   /** 히어로 바로 아래 숫자 */
   stats: { value: string; label: string }[]
   facts: { label: string; value: string }[]
-  problem: { title: string; cause: string; effect: string }
+  problem: { title: string; cause: string; effect: string; graphic?: GraphicKey }
   /** 기준 한 문장과 그 흐름 (검정 띠) */
-  principle: { title: string; image: { src: string; alt: string }; steps: { title: string; text: string }[] }
+  principle: { title: string; image: { src: string; alt: string }; steps: { title: string; text: string }[]; graphic?: GraphicKey }
   /** 개선 방안 한 줄 요약 (decisions 순서). **굵게** */
-  solutions: { short: string; thumb: string }[]
-  impact: { title: string; body: string }
+  solutions: { short: string; thumb: string; graphic?: GraphicKey }[]
+  impact: { title: string; body: string; graphic?: GraphicKey }
 }
 
 export type WorkCase = {
@@ -295,6 +296,7 @@ export const WORK: WorkCase[] = [
         title: '에이전트가 무엇을 바꾸는지\n보이지 않는 화면',
         cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음',
         effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움',
+        graphic: 'unknown',
       },
       principle: {
         title: '바꾸기 전에\n보여 주고 묻는다',
@@ -304,15 +306,17 @@ export const WORK: WorkCase[] = [
           { title: '묻기', text: '허용 · 변경 보기 · 거절' },
           { title: '바꾸기', text: '허락받은 뒤에만' },
         ],
+        graphic: 'approval',
       },
       solutions: [
-        { short: '파일을 바꾸기 전에 **바뀔 내용을 보여 주고 허락을 받습니다**.', thumb: '/media/ide-float-resumed.jpg' },
-        { short: '쓸 수 없는 기능은 숨기고, **필요한 순간에만 업그레이드를 안내합니다**.', thumb: '/media/ide-float-limit.jpg' },
-        { short: '**창 너비마다 열리는 패널과 최소 너비를 정해** 편집기가 좁아지지 않게 했습니다.', thumb: '/media/ide-panel-preview.jpg' },
+        { short: '파일을 바꾸기 전에 **바뀔 내용을 보여 주고 허락을 받습니다**.', thumb: '/media/ide-float-resumed.jpg', graphic: 'handoff' },
+        { short: '쓸 수 없는 기능은 숨기고, **필요한 순간에만 업그레이드를 안내합니다**.', thumb: '/media/ide-float-limit.jpg', graphic: 'upgrade' },
+        { short: '**창 너비마다 열리는 패널과 최소 너비를 정해** 편집기가 좁아지지 않게 했습니다.', thumb: '/media/ide-panel-preview.jpg', graphic: 'panels' },
       ],
       impact: {
         title: '같은 홈, 세 권한',
         body: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계했습니다.',
+        graphic: 'roles',
       },
     },
     annotated: true,

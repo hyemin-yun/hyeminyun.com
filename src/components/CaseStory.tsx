@@ -1,6 +1,14 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import type { Focus, WorkCase } from '../content/work'
+import { GRAPHICS, type GraphicKey } from './CaseGraphics'
 import '../styles/case-story.css'
+import '../styles/case-graphics.css'
+
+function Gx({ k }: { k?: GraphicKey }) {
+  if (!k) return null
+  const C = GRAPHICS[k]
+  return <C />
+}
 
 /* 랜딩페이지형 케이스 페이지.
    채용 담당자가 몇 초만 훑어도 읽히게: 큰 제목 → 숫자 → 문제 한 줄 → 기준 → 방안 카드 → 방안별 큰 그림.
@@ -104,30 +112,31 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
       <section className="cs-dark" aria-labelledby="cs-principle">
         <div className="page-pad">
           <div className="cs-problem">
-            <p className="cs-label cs-label--dark">Problem</p>
-            <h2 className="cs-problem__title">{s.problem.title.replace('\n', ' ')}</h2>
-            <p className="cs-problem__chain">
-              <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H36 M31 1 L37 6 L31 11" fill="none" stroke="currentColor" strokeWidth="1" /></svg>
-              <span>{s.problem.effect}</span>
-            </p>
+            <div>
+              <p className="cs-label cs-label--dark">Problem</p>
+              <h2 className="cs-problem__title">{lines(s.problem.title)}</h2>
+              <p className="cs-problem__chain">
+                <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H36 M31 1 L37 6 L31 11" fill="none" stroke="currentColor" strokeWidth="1" /></svg>
+                <span>{s.problem.effect}</span>
+              </p>
+            </div>
+            <Gx k={s.problem.graphic} />
           </div>
           <div className="cs-dark__inner">
             <div>
               <p className="cs-label cs-label--dark">Principle</p>
               <h2 id="cs-principle" className="cs-title cs-title--xl">{lines(s.principle.title)}</h2>
-            </div>
-            <div className="cs-flow">
-              <img className="cs-flow__card" src={s.principle.image.src} alt={s.principle.image.alt} loading="lazy" width={1236} height={254} />
-              <ol className="cs-flow__steps">
+              <ol className="cs-steps">
                 {s.principle.steps.map((st, i) => (
                   <li key={st.title}>
-                    <span className="cs-flow__no">{i + 1}</span>
+                    <span>{i + 1}</span>
                     <strong>{st.title}</strong>
-                    <span>{st.text}</span>
+                    <small>{st.text}</small>
                   </li>
                 ))}
               </ol>
             </div>
+            <Gx k={s.principle.graphic} />
           </div>
         </div>
       </section>
@@ -143,11 +152,6 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
                 <p className="cs-step">{d.issue}</p>
                 <h2 id={`cs-d${i + 1}-t`} className="cs-title">{d.title}</h2>
                 <p className="cs-lead">{rich(s.solutions[i]?.short ?? d.decision)}</p>
-                {rest.length > 0 && (
-                  <div className="cs-alt__rest">
-                    {rest.map((img) => <Shot key={img.src} img={img} />)}
-                  </div>
-                )}
                 <details className="cs-more">
                   <summary>자세히</summary>
                   <p>{rich(d.decision)}</p>
@@ -155,7 +159,13 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
                 </details>
               </div>
               <div className="cs-alt__media">
-                {main && <Shot img={main} className="cs-shot--main" />}
+                {s.solutions[i]?.graphic ? <Gx k={s.solutions[i].graphic} /> : main && <Shot img={main} className="cs-shot--main" />}
+              </div>
+            </div>
+            <div className="cs-evidence">
+              <p className="cs-evidence__label">실제 화면</p>
+              <div className="cs-evidence__row">
+                {(s.solutions[i]?.graphic ? d.figure.images : rest).map((img) => <Shot key={img.src} img={img} />)}
               </div>
             </div>
           </section>
@@ -169,6 +179,7 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
           <h2 id="cs-impact" className="cs-title">{s.impact.title}</h2>
           <p className="cs-lead">{s.impact.body}</p>
         </div>
+        {s.impact.graphic && <div className="cs-impact-gx"><Gx k={s.impact.graphic} /></div>}
         {demo && <div className="cs-demo">{demo}</div>}
       </section>
 
