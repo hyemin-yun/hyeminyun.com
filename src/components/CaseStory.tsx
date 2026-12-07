@@ -67,14 +67,21 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
   const decisions = item.decisions ?? []
   return (
     <div className="cs">
-      {/* 1. 히어로: 색 판 위에 제목과 앱 화면, 화면 조각이 떠 있어요 */}
-      <header className="page-pad">
+      {/* 1. 히어로: 케이스 색 한 가지가 번지는 판 위에 제목 · 역할 · 앱 화면. 숫자 막대가 판 아래에 걸쳐요 */}
+      <header className="page-pad cs-top">
         <div className="cs-hero">
           <div className="cs-hero__text">
-            <p className="cs-badge"><i aria-hidden="true" />{s.status}</p>
-            <p className="cs-eyebrow">{s.eyebrow}</p>
+            <p className="cs-badge"><i aria-hidden="true" />{s.eyebrow} · {s.status}</p>
             <h1 className="cs-headline">{lines(s.headline)}</h1>
             <p className="cs-sub">{s.sub}</p>
+            <dl className="cs-chips">
+              {s.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="cs-hero__stage">
             {item.heroVideo && <HeroVideo v={item.heroVideo} />}
@@ -83,11 +90,7 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
             ))}
           </div>
         </div>
-      </header>
-
-      {/* 2. 숫자 + 역할: 첫 스크롤에서 규모와 내 몫이 보이게 */}
-      <section className="page-pad cs-glance" aria-label="한눈에 보기">
-        <ul className="cs-stats">
+        <ul className="cs-stats" aria-label="숫자로 보는 작업">
           {s.stats.map((n) => (
             <li key={n.label}>
               <p className="cs-stats__value">{n.value}</p>
@@ -95,93 +98,56 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
             </li>
           ))}
         </ul>
-        <dl className="cs-facts">
-          {s.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      </header>
 
-      {/* 3. 문제: 큰 한 문장 + 원인 → 결과 그래픽 */}
-      <section className="cs-section page-pad" aria-labelledby="cs-problem">
-        <div className="cs-split">
-          <div>
-            <p className="cs-label">Problem</p>
-            <h2 id="cs-problem" className="cs-title">{lines(s.problem.title)}</h2>
-          </div>
-          <div className="cs-pain" aria-label="원인과 결과">
-            <div className="cs-pain__node">
-              <span className="cs-pain__tag">원인</span>
-              <p>{s.problem.cause}</p>
-            </div>
-            <svg className="cs-pain__line" viewBox="0 0 24 64" aria-hidden="true">
-              <path d="M12 0 V56 M5 49 L12 56 L19 49" fill="none" stroke="currentColor" strokeWidth="1" />
-            </svg>
-            <div className="cs-pain__node cs-pain__node--dark">
-              <span className="cs-pain__tag">결과</span>
-              <p>{s.problem.effect}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. 기준: 검정 띠. 실제 승인 카드 위에 보여 주기 → 묻기 → 바꾸기 흐름 */}
+      {/* 2. 문제 → 기준: 한 띠 안에서 "왜"와 "그래서 무엇을 기준으로"가 이어져요 */}
       <section className="cs-dark" aria-labelledby="cs-principle">
-        <div className="page-pad cs-dark__inner">
-          <div className="cs-dark__text">
-            <p className="cs-label cs-label--dark">Principle</p>
-            <h2 id="cs-principle" className="cs-title cs-title--xl">{lines(s.principle.title)}</h2>
+        <div className="page-pad">
+          <div className="cs-problem">
+            <p className="cs-label cs-label--dark">Problem</p>
+            <h2 className="cs-problem__title">{s.problem.title.replace('\n', ' ')}</h2>
+            <p className="cs-problem__chain">
+              <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6 H36 M31 1 L37 6 L31 11" fill="none" stroke="currentColor" strokeWidth="1" /></svg>
+              <span>{s.problem.effect}</span>
+            </p>
           </div>
-          <div className="cs-flow">
-            <img className="cs-flow__card" src={s.principle.image.src} alt={s.principle.image.alt} loading="lazy" width={1236} height={254} />
-            <ol className="cs-flow__steps">
-              {s.principle.steps.map((st, i) => (
-                <li key={st.title}>
-                  <span className="cs-flow__no">{i + 1}</span>
-                  <strong>{st.title}</strong>
-                  <span>{st.text}</span>
-                </li>
-              ))}
-            </ol>
+          <div className="cs-dark__inner">
+            <div>
+              <p className="cs-label cs-label--dark">Principle</p>
+              <h2 id="cs-principle" className="cs-title cs-title--xl">{lines(s.principle.title)}</h2>
+            </div>
+            <div className="cs-flow">
+              <img className="cs-flow__card" src={s.principle.image.src} alt={s.principle.image.alt} loading="lazy" width={1236} height={254} />
+              <ol className="cs-flow__steps">
+                {s.principle.steps.map((st, i) => (
+                  <li key={st.title}>
+                    <span className="cs-flow__no">{i + 1}</span>
+                    <strong>{st.title}</strong>
+                    <span>{st.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. 개선 방안 카드: 그림 · 제목 · 한 줄. 누르면 해당 방안으로 */}
-      <section className="cs-section page-pad" aria-labelledby="cs-solutions">
-        <div className="cs-center">
-          <p className="cs-label">Solutions</p>
-          <h2 id="cs-solutions" className="cs-title">이 기준으로 바꾼 세 가지</h2>
-        </div>
-        <ol className="cs-cards">
-          {decisions.map((d, i) => (
-            <li key={d.title}>
-              <a href={`#cs-d${i + 1}`} className="cs-cards__item">
-                <span className="cs-cards__art">
-                  <img src={s.solutions[i]?.thumb} alt="" loading="lazy" width={1200} height={400} />
-                </span>
-                <span className="cs-cards__no">{String(i + 1).padStart(2, '0')}</span>
-                <span className="cs-cards__title">{d.title}</span>
-                <span className="cs-cards__issue">{d.issue}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 6. 방안별: 글은 한 줄, 그림은 크게. 좌우를 번갈아 배치 */}
+      {/* 3. 개선 방안: 큰 번호 · 한 줄 요약 · 큰 그림. 좌우를 번갈아 배치하고 보조 그림은 글 쪽에 */}
       {decisions.map((d, i) => {
         const [main, ...rest] = d.figure.images
         return (
-          <section key={d.title} id={`cs-d${i + 1}`} className="cs-section cs-section--tight page-pad" aria-labelledby={`cs-d${i + 1}-t`}>
+          <section key={d.title} id={`cs-d${i + 1}`} className="cs-section page-pad" aria-labelledby={`cs-d${i + 1}-t`}>
             <div className={`cs-alt${i % 2 ? ' cs-alt--flip' : ''}`}>
               <div className="cs-alt__text">
-                <p className="cs-step"><span>{String(i + 1).padStart(2, '0')}</span>{d.issue}</p>
+                <p className="cs-alt__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+                <p className="cs-step">{d.issue}</p>
                 <h2 id={`cs-d${i + 1}-t`} className="cs-title">{d.title}</h2>
                 <p className="cs-lead">{rich(s.solutions[i]?.short ?? d.decision)}</p>
+                {rest.length > 0 && (
+                  <div className="cs-alt__rest">
+                    {rest.map((img) => <Shot key={img.src} img={img} />)}
+                  </div>
+                )}
                 <details className="cs-more">
                   <summary>자세히</summary>
                   <p>{rich(d.decision)}</p>
@@ -190,11 +156,6 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
               </div>
               <div className="cs-alt__media">
                 {main && <Shot img={main} className="cs-shot--main" />}
-                {rest.length > 0 && (
-                  <div className="cs-alt__rest">
-                    {rest.map((img) => <Shot key={img.src} img={img} />)}
-                  </div>
-                )}
               </div>
             </div>
           </section>
