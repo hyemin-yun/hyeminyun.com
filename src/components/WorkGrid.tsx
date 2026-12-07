@@ -1,96 +1,91 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
-import { WORK } from '../content/work'
+import { Link, useSearchParams } from 'react-router'
+import { WORK, type WorkCase } from '../content/work'
+import { TOOLS } from '../content/site'
 import { DeviceThumb } from './Sections'
 
-/* /work 페이지의 그리드 보기 (Figma "Home · Gallery view 1440" 기준).
-   위쪽 줄에서 분류와 정렬을 고르면 카드가 바로 바뀌어요. */
+/* /work 페이지. 메인 케이스, 짧은 케이스, Tools가 한눈에 구분되도록 무게를 다르게 줘요.
+   시안 비교용 ?v=a|b|c (a 기본): a 메인 큰 칸 + 짧은 케이스 한 줄 목록, b 메인 가로로 크게 + 짧은 케이스 카드, c 메인 큰 칸 + 짧은 케이스 작은 카드. Tools는 셋 다 글 칸. */
 
-type Category = 'all' | 'main' | 'short'
-type Sort = 'number' | 'year'
+const MAIN = WORK.filter((w) => w.kind === 'main')
+const SHORT = WORK.filter((w) => w.kind === 'short')
 
-type Cell = { key: string; to: string; title: string; label: string; number: string; year: string; kind: string; thumb?: { src: string; frame: 'browser' | 'app' | 'phone' } }
+function Head({ title, count, note, id }: { title: string; count: number; note: string; id: string }) {
+  return (
+    <div className="wk-head">
+      <h2 id={id} className="h2">
+        {title} <span className="muted">({String(count).padStart(2, '0')})</span>
+      </h2>
+      <p className="body-s muted">{note}</p>
+    </div>
+  )
+}
 
-const CELLS: Cell[] = [
-  ...WORK.map((w) => ({
-    key: w.slug,
-    to: `/work/${w.slug}`,
-    title: w.title,
-    label: w.tags.slice(0, 2).join(' · '),
-    number: w.number,
-    year: w.dates[0].slice(0, 4),
-    kind: w.kind,
-    thumb: w.thumb,
-  })),
-  // 마지막 칸: 직접 만든 도구 모음
-  { key: 'tools', to: '/tools', title: 'Tools', label: 'Kit · Plugin', number: '07', year: '2026', kind: 'tools' },
-]
+function Cover({ w, className }: { w: WorkCase; className: string }) {
+  return <div className={`${className} work-cell__cover--${w.thumb?.frame}`}>{w.thumb && <DeviceThumb src={w.thumb.src} frame={w.thumb.frame} />}</div>
+}
+
+function MainCell({ w }: { w: WorkCase }) {
+  return (
+    <li className="wk-main__cell">
+      <Cover w={w} className="wk-main__cover" />
+      <div className="wk-main__text">
+        <p className="mono-l muted">({w.number}) {w.org} · {w.dates[0]}</p>
+        <h3 className="h1 wk-main__title">
+          <Link className="work-cell__link" to={`/work/${w.slug}`}>{w.title}</Link>
+        </h3>
+        <p className="body-m">{w.summary}</p>
+        {w.highlight && <p className="mono-l wk-main__hl">{w.highlight}</p>}
+      </div>
+    </li>
+  )
+}
+
+function ShortRow({ w }: { w: WorkCase }) {
+  return (
+    <li className="wk-short__row">
+      <p className="mono-l muted wk-short__no">({w.number})</p>
+      <h3 className="h2 wk-short__title">
+        <Link className="work-cell__link" to={`/work/${w.slug}`}>{w.title}</Link>
+      </h3>
+      <p className="body-m wk-short__sum">{w.summary}</p>
+      <p className="mono-l muted wk-short__meta">{w.org} · {w.dates[0]}</p>
+      <Cover w={w} className="wk-short__thumb" />
+    </li>
+  )
+}
 
 export function WorkGrid() {
-  const [category, setCategory] = useState<Category>('all')
-  const [sort, setSort] = useState<Sort>('number')
-
-  const cells = useMemo(() => {
-    const list = CELLS.filter((c) => category === 'all' || c.kind === category)
-    return sort === 'year'
-      ? [...list].sort((a, b) => b.year.localeCompare(a.year) || a.number.localeCompare(b.number))
-      : list
-  }, [category, sort])
-
+  const [params] = useSearchParams()
+  const v = params.get('v') ?? 'a'
   return (
-    <section className="work-grid page-pad" aria-labelledby="work-grid-title">
-      <h1 id="work-grid-title" className="sr-only">
-        Work
-      </h1>
+    <div className={`wk wk--${v} page-pad`}>
+      <h1 className="sr-only">Work</h1>
 
-      <div className="work-grid__filters mono-l">
-        <label className="work-grid__filter">
-          <span className="caps">Category</span>
-          <select value={category} onChange={(e) => setCategory(e.target.value as Category)}>
-            <option value="all">All</option>
-            <option value="main">Selected work</option>
-            <option value="short">Short cases</option>
-          </select>
-        </label>
-        <span className="work-grid__divider" aria-hidden="true" />
-        <label className="work-grid__filter">
-          <span>Sort by</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="number">Number</option>
-            <option value="year">Year</option>
-          </select>
-        </label>
-      </div>
+      <section className="wk-sec" aria-labelledby="wk-main">
+        <Head id="wk-main" title="Selected work" count={MAIN.length} note="가장 깊게 맡은 프로젝트" />
+        <ul className="wk-main">{MAIN.map((w) => <MainCell key={w.slug} w={w} />)}</ul>
+      </section>
 
-      <ul className="work-grid__cells">
-        {cells.map((c) => (
-          <li key={c.key} className="work-cell">
-            <div className="work-cell__top mono-l">
-              <h2 className="mono-l">
-                {/* 칸 전체가 링크 (::after) */}
-                <Link className="work-cell__link" to={c.to}>
-                  {c.title}
-                </Link>
-              </h2>
-              <span>{c.label}</span>
-            </div>
-            <div className={`work-cell__cover work-cell__cover--${c.thumb?.frame ?? c.kind}`}>
-              {c.thumb ? (
-                <DeviceThumb src={c.thumb.src} frame={c.thumb.frame} />
-              ) : (
-                // Tools: 컬러 제너레이터 플러그인 창 위에 키트로 만든 스토어 스크린샷 한 장
-                <>
-                  <DeviceThumb src="/media/tool-gen-thumb.jpg" frame="app" className="tools-thumb__back" />
-                  <img className="tools-thumb__front" src="/media/tool-kit-thumb.jpg" alt="" loading="lazy" />
-                </>
-              )}
-            </div>
-            <p className="mono-l">
-              ({c.number}) {c.year}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <section className="wk-sec" aria-labelledby="wk-short">
+        <Head id="wk-short" title="Short cases" count={SHORT.length} note="한 가지 문제에 집중한 작업" />
+        <ul className="wk-short">{SHORT.map((w) => <ShortRow key={w.slug} w={w} />)}</ul>
+      </section>
+
+      <section className="wk-sec" aria-labelledby="wk-tools">
+        <Head id="wk-tools" title="Tools" count={TOOLS.length} note="반복되는 일을 줄이려고 직접 만든 도구" />
+        <ul className="wk-tools">
+          {TOOLS.map((t) => (
+            <li key={t.slug} className="wk-tool">
+              <p className="mono-l muted">{t.type}</p>
+              <h3 className="h2">
+                <Link className="work-cell__link" to={`/tools/${t.slug}`}>{t.name}</Link>
+              </h3>
+              <p className="body-s">{t.description}</p>
+              <span className="mono-l wk-tool__go" aria-hidden="true">→</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

@@ -1285,3 +1285,68 @@
 .tools + .contact, .about-block + .contact { padding-top: 0; }
 /* Overview와 Problem 사이를 다른 섹션 간격처럼 넓게 */
 .case-page .overview { padding-bottom: var(--space-section); }
+
+/* ── /work: 메인 · 짧은 케이스 · Tools 구분 ── */
+.wk { padding-top: 48px; }
+.wk-sec + .wk-sec { margin-top: clamp(96px, 10vw, 160px); }
+.wk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.wk-head h2 { margin: 0; }
+.wk ul { list-style: none; margin: 0; padding: 0; }
+.wk li { position: relative; }
+.wk li:hover { background: var(--surface); }
+
+/* 메인: 큰 칸 3개 */
+.wk-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wk-main__cell { display: flex; flex-direction: column; gap: 24px; padding: 24px 16px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wk-main__cell:last-child { border-right: 0; }
+.wk-main__cover { height: 380px; display: flex; align-items: center; justify-content: center; }
+.wk-main__cover .work-thumb { margin: 0; }
+.wk-main__cover.work-cell__cover--browser .work-thumb, .wk-main__cover.work-cell__cover--app .work-thumb { width: 92%; }
+.wk-main__cover.work-cell__cover--phone .work-thumb { height: 360px; }
+.wk-main__text { display: flex; flex-direction: column; gap: 12px; }
+.wk .wk-main__title { margin: 4px 0 0; font-size: clamp(28px, 2.6vw, 40px); }
+.wk-main__hl { margin-top: 4px; }
+
+/* 짧은 케이스: 한 줄 목록 */
+.wk-short__row { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr) 180px 160px; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.wk-short__title { margin: 0; }
+.wk-short__sum { margin: 0; }
+.wk-short__thumb { height: 100px; display: flex; align-items: center; justify-content: flex-end; }
+.wk-short__thumb .work-thumb { margin: 0; }
+.wk-short__thumb.work-cell__cover--browser .work-thumb, .wk-short__thumb.work-cell__cover--app .work-thumb { width: 160px; }
+.wk-short__thumb.work-cell__cover--phone .work-thumb { height: 100px; }
+
+/* Tools: 작은 글 칸 */
+.wk-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wk-tool { display: flex; flex-direction: column; gap: 10px; padding: 20px 16px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wk-tool:last-child { border-right: 0; }
+.wk-tool h3 { margin: 0; }
+.wk-tool .body-s { max-width: 520px; }
+.wk-tool__go { position: absolute; right: 16px; top: 20px; }
+
+/* 시안 b: 메인을 가로로 크게, 짧은 케이스는 카드 */
+.wk--b .wk-main { grid-template-columns: minmax(0, 1fr); }
+.wk--b .wk-main__cell { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 48px; border-right: 0; padding: 32px 0; }
+.wk--b .wk-main__cover { height: 460px; }
+.wk--b .wk-main__cover.work-cell__cover--phone .work-thumb { height: 440px; }
+.wk--b .wk-short, .wk--c .wk-short { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wk--b .wk-short__row, .wk--c .wk-short__row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 16px; border-right: 1px solid var(--line); }
+.wk--b .wk-short__row:last-child, .wk--c .wk-short__row:last-child { border-right: 0; }
+.wk--b .wk-short__thumb, .wk--c .wk-short__thumb { order: -1; height: 220px; justify-content: center; margin-bottom: 8px; }
+.wk--b .wk-short__thumb.work-cell__cover--browser .work-thumb, .wk--b .wk-short__thumb.work-cell__cover--app .work-thumb,
+.wk--c .wk-short__thumb.work-cell__cover--browser .work-thumb, .wk--c .wk-short__thumb.work-cell__cover--app .work-thumb { width: 86%; }
+.wk--b .wk-short__thumb.work-cell__cover--phone .work-thumb, .wk--c .wk-short__thumb.work-cell__cover--phone .work-thumb { height: 200px; }
+/* 시안 c: 짧은 케이스 카드를 더 작게, 글 줄이기 */
+.wk--c .wk-short__thumb { height: 160px; }
+.wk--c .wk-short__thumb.work-cell__cover--phone .work-thumb { height: 150px; }
+.wk--c .wk-short__sum { display: none; }
+
+@media (max-width: 960px) {
+  .wk-main, .wk--b .wk-short, .wk--c .wk-short { grid-template-columns: minmax(0, 1fr); }
+  .wk-main__cell, .wk--b .wk-main__cell { display: flex; border-right: 0; }
+  .wk-short__row { grid-template-columns: 48px 1fr; }
+  .wk-short__sum, .wk-short__meta { grid-column: 2; }
+  .wk-short__thumb { display: none; }
+  .wk-tools { grid-template-columns: minmax(0, 1fr); }
+  .wk-tool { border-right: 0; }
+}
