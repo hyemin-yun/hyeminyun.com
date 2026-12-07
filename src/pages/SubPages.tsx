@@ -485,30 +485,9 @@ export function CasePage() {
             (n === 'Retrospective' && item.retro),
         )
 
-  // 이야기형 구성(story)이 있는 케이스는 가운데 한 줄 흐름으로 그려요
-  if (item.story)
-    return (
-      <PageShell>
-        <article className="case-page case-page--story" key={item.slug} style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}>
-          <CaseStory item={item} demo={item.demo ? <RoleDemo demo={item.demo} /> : item.radiusDemo ? <RadiusDemo note={item.radiusDemo.note.replace('Decision', 'Solution')} /> : undefined} />
-          <nav className="next-case page-pad" aria-label="다음 케이스" style={{ marginTop: 'var(--space-section)' }}>
-            <p className="mono-l muted caps">(Next)</p>
-            <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
-              {next.title} →
-            </Link>
-          </nav>
-        </article>
-        <ContactSection />
-      </PageShell>
-    )
-
-  return (
-    <PageShell>
-      <article
-        className={`case-page${item.annotated ? ' case-page--annotated' : ''}${item.figurePanel ? ' case-page--panel' : ''}`}
-        key={item.slug}
-        style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}
-      >
+  // 히어로와 개요는 배포 사이트 틀을 두 구성에서 같이 써요
+  const top = (
+    <>
         <header className="case-hero page-pad">
           <h1 className="display">{item.heroTitle}</h1>
           <div className="case-hero__strip">
@@ -561,6 +540,54 @@ export function CasePage() {
             ))}
           </dl>
         </section>
+
+    </>
+  )
+
+  // 이야기형 구성(story)이 있는 케이스는 가운데 한 줄 흐름으로 그려요
+  if (item.story)
+    return (
+      <PageShell>
+        <article className={`case-page case-page--story${item.annotated ? " case-page--annotated" : ""}`} key={item.slug} style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}>
+          {top}
+          <CaseStory
+            item={item}
+            demo={item.demo ? <RoleDemo demo={item.demo} /> : item.radiusDemo ? <RadiusDemo note={item.radiusDemo.note.replace('Decision', 'Solution')} /> : undefined}
+            outputs={
+              item.outputs && (
+                <section className="cs-section page-pad" aria-labelledby="cs-outputs">
+                  <p id="cs-outputs" className="mono-l muted caps cs-label">(Outputs)</p>
+                  <ul className="outputs">
+                    {item.outputs.map((o) => (
+                      <li key={o.src}>
+                        {o.video ? <PointVideo src={o.video} srcHevc={o.videoHevc} poster={o.src} label={o.alt} /> : <img src={o.src} alt={o.alt} loading="lazy" width={1600} height={1000} />}
+                        <p className="body-m">{nb(o.caption)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            }
+          />
+          <nav className="next-case page-pad" aria-label="다음 케이스" style={{ marginTop: 'var(--space-section)' }}>
+            <p className="mono-l muted caps">(Next)</p>
+            <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
+              {next.title} →
+            </Link>
+          </nav>
+        </article>
+        <ContactSection />
+      </PageShell>
+    )
+
+  return (
+    <PageShell>
+      <article
+        className={`case-page${item.annotated ? ' case-page--annotated' : ''}${item.figurePanel ? ' case-page--panel' : ''}`}
+        key={item.slug}
+        style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}
+      >
+        {top}
 
         {/* Figma 케이스 페이지와 같은 섹션 순서. 내용은 아직 자리표시 */}
         {sections.map((name, i) => (

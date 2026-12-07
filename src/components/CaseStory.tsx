@@ -1,19 +1,25 @@
-import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import type { Focus, WorkCase } from '../content/work'
 import { Diagram } from './CaseDiagrams'
 import '../styles/case-story.css'
 
-/* 랜딩페이지형 케이스 페이지.
-   섹션마다 같은 위계: 작은 색 라벨 → 굵은 제목(핵심어만 케이스 색) → 회색 설명 → 도식 → 실제 화면.
-   몇 초만 훑어도 제목과 도식만으로 이야기가 읽히게 해요. */
+/* 케이스 이야기 구간 (Problem 부터). 히어로와 개요는 배포 사이트와 같은 틀을 SubPages에서 그려요.
+   위계: (라벨) → 제목 → 본문. 흑백 위주, 케이스 색은 원칙 제목의 핵심어와 도식의 핵심 노드에만.
+   도식은 화면으로 안 보이는 흐름·규칙에만 쓰고, 나머지는 실제 화면을 크게 보여 줘요. */
 
-/** \n 줄바꿈, ==핵심어== 케이스 색, **굵게** */
-function rich(text: string): ReactNode {
+/** \n 줄바꿈, **굵게**, ==핵심어== (accent일 때만 케이스 색, 아니면 그냥 글자) */
+function rich(text: string, accent = false): ReactNode {
   return text.split('\n').map((line, li) => (
     <Fragment key={li}>
       {li > 0 && <br />}
       {line.split(/(\*\*.+?\*\*|==.+?==)/).map((p, i) =>
-        p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : p.startsWith('==') ? <em key={i} className="cs-key">{p.slice(2, -2)}</em> : <Fragment key={i}>{p}</Fragment>,
+        p.startsWith('**') ? (
+          <strong key={i}>{p.slice(2, -2)}</strong>
+        ) : p.startsWith('==') ? (
+          accent ? <em key={i} className="cs-key">{p.slice(2, -2)}</em> : <Fragment key={i}>{p.slice(2, -2)}</Fragment>
+        ) : (
+          <Fragment key={i}>{p}</Fragment>
+        ),
       )}
     </Fragment>
   ))
@@ -21,136 +27,123 @@ function rich(text: string): ReactNode {
 
 type Img = { src: string; alt: string; aspect?: string; focus?: Focus; caption?: string }
 
-function Shot({ img }: { img: Img }) {
+function Shot({ img, big }: { img: Img; big?: boolean }) {
   const f = img.focus
   return (
-    <figure className="cs-shot">
+    <figure className={`cs-shot${big ? ' cs-shot--big' : ''}`}>
       <div className="cs-shot__frame">
         <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
         {f && <span className="cs-shot__focus" aria-hidden="true" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}%`, height: `${f.h}%` }} />}
       </div>
-      {img.caption && <figcaption>{img.caption}</figcaption>}
+      {img.caption && <figcaption className="body-s muted">{img.caption}</figcaption>}
     </figure>
   )
 }
 
-function HeroVideo({ v }: { v: NonNullable<WorkCase['heroVideo']> }) {
-  const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  return (
-    <video
-      className="cs-hero__video"
-      poster={v.poster}
-      muted
-      loop
-      playsInline
-      autoPlay={!reduce}
-      controls={reduce}
-      preload="metadata"
-      aria-label={v.label}
-      width={1600}
-      height={1000}
-      ref={(el) => {
-        if (el) el.playbackRate = v.rate ?? 1.25
-      }}
-    >
-      {v.srcHevc && <source src={v.srcHevc} type='video/mp4; codecs="hvc1"' />}
-      <source src={v.src} type="video/mp4" />
-    </video>
-  )
+function Label({ children, id }: { children: ReactNode; id?: string }) {
+  return <p id={id} className="mono-l muted caps cs-label">({children})</p>
 }
 
-/** 라벨 · 제목 · 설명 묶음 */
-function Head({ kicker, title, body, id, center }: { kicker: string; title: string; body?: string; id: string; center?: boolean }) {
-  return (
-    <div className={`cs-head${center ? ' cs-head--center' : ''}`}>
-      <p className="cs-kicker">{kicker}</p>
-      <h2 id={id} className="cs-h2">{rich(title)}</h2>
-      {body && <p className="cs-desc">{rich(body)}</p>}
-    </div>
-  )
-}
-
-export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) {
+export function CaseStory({ item, demo, outputs }: { item: WorkCase; demo?: ReactNode; outputs?: ReactNode }) {
   const s = item.story!
-  const o = s.overview
   const decisions = item.decisions ?? []
+  const stats = s.overview.stats
+  const extraResults = (item.results ?? []).filter((r) => !stats.some((n) => n.value === r.value))
   return (
     <div className="cs">
-      {/* 1. 히어로: 배지 · 제목 · 앱 영상 */}
-      <header className="page-pad">
-        <div className="cs-hero">
-          <p className="cs-badge"><i aria-hidden="true" />{s.badge}</p>
-          <h1 className="cs-headline">{rich(s.headline)}</h1>
-          {item.heroVideo && (
-            <div className="cs-hero__stage">
-              <HeroVideo v={item.heroVideo} />
-            </div>
+      {/* 문제: 왼쪽 제목, 오른쪽 설명과 조건 */}
+      <section className="cs-section page-pad cs-problem" aria-labelledby="cs-problem">
+        <div>
+          <Label>Problem</Label>
+          <h2 id="cs-problem" className="h1 cs-title">{rich(s.problem.title)}</h2>
+        </div>
+        <div className="cs-problem__side">
+          <p className="body-l">{rich(s.problem.body)}</p>
+          {item.context && item.context.constraints.length > 0 && (
+            <dl className="cs-constraints">
+              {item.context.constraints.map((c) => (
+                <div key={c.id}>
+                  <dt className="mono-s muted">{c.id}</dt>
+                  <dd className="body-m">{c.text}</dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
-      </header>
-
-      {/* 2. 개요: 왼쪽 글 · 오른쪽 숫자 카드 */}
-      <section className="cs-section page-pad cs-overview" aria-labelledby="cs-overview">
-        <div>
-          <Head kicker="Overview" title={o.title} body={o.body} id="cs-overview" />
-          <dl className="cs-facts">
-            {o.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <ul className="cs-bento">
-          {o.stats.map((n) => (
-            <li key={n.label}>
-              <p className="cs-bento__label"><i aria-hidden="true" />{n.label}</p>
-              <p className="cs-bento__value">{n.value}</p>
-              <p className="cs-bento__note">{n.note}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      {/* 3. 문제: 왼쪽 제목 · 오른쪽 설명 */}
-      <section className="cs-section page-pad cs-problem" aria-labelledby="cs-problem">
-        <Head kicker="Problem" title={s.problem.title} id="cs-problem" />
-        <p className="cs-problem__body">{rich(s.problem.body)}</p>
-      </section>
-
-      {/* 4. 기준: 가운데 제목 + 프로세스 도식 */}
-      <section className="cs-section cs-section--tight page-pad" aria-labelledby="cs-principle">
-        <Head kicker="Principle" title={s.principle.title} body={s.principle.body} id="cs-principle" center />
+      {/* 원칙: 케이스 색은 여기 핵심어에만 */}
+      <section className="cs-section page-pad" aria-labelledby="cs-principle">
+        <Label>Principle</Label>
+        <h2 id="cs-principle" className="h1 cs-title">{rich(s.principle.title, true)}</h2>
+        <p className="body-m muted cs-lead">{rich(s.principle.body)}</p>
         <Diagram k={s.principle.diagram} />
       </section>
 
-      {/* 5. 개선 방안: 제목 + 도식 + 실제 화면 */}
+      {/* 개선 방안: 제목 → 돌아보기 · 개선 방안 · 이유 → (도식) → 큰 화면 1장 + 보조 */}
       {decisions.map((d, i) => {
         const sol = s.solutions[i]
         if (!sol) return null
         const id = `cs-d${i + 1}`
         const shots = [...d.figure.images, ...(d.figure.after ?? [])]
-        const layout = sol.diagram ? (sol.layout ?? 'center') : 'center'
+        const [main, ...rest] = shots
+        const cells = (
+          [
+            ['돌아보기', d.problem, false],
+            ['개선 방안', d.decision, true],
+            ['이유', d.why, false],
+          ] as const
+        ).filter(([, v]) => v)
         return (
-          <section key={d.title} id={id} className={`cs-section page-pad cs-sol cs-sol--${layout}${sol.diagram ? '' : ' cs-sol--shots'}`} aria-labelledby={`${id}-t`}>
-            <div className="cs-sol__main">
-              <Head kicker={`Solution ${String(i + 1).padStart(2, '0')}`} title={sol.title} body={sol.body} id={`${id}-t`} center={layout === 'center'} />
-              {sol.diagram && <Diagram k={sol.diagram} />}
-            </div>
-            <div className="cs-evidence">
-              {sol.diagram && <p className="cs-evidence__label">실제 화면</p>}
-              <div className={`cs-evidence__row${shots.length === 1 ? ' cs-evidence__row--one' : ''}`} style={{ '--cols': Math.min(shots.length, 3) } as CSSProperties}>
-                {shots.map((img) => <Shot key={img.src} img={img} />)}
+          <section key={d.title} id={id} className="cs-section page-pad cs-sol" aria-labelledby={`${id}-t`}>
+            <Label>Solution {String(i + 1).padStart(2, '0')}</Label>
+            <h2 id={`${id}-t`} className="h1 cs-title">{rich(sol.title)}</h2>
+            <dl className="decision__cells cs-cells" style={{ '--cols': cells.length } as CSSProperties}>
+              {cells.map(([label, v, key]) => (
+                <div key={label} className={`decision__cell${key ? ' is-key' : ''}`}>
+                  <dt className="mono-l">{label}</dt>
+                  <dd className="body-m">{rich(v!)}</dd>
+                </div>
+              ))}
+            </dl>
+            {sol.diagram && <Diagram k={sol.diagram} />}
+            {main && (
+              <div className="cs-shots">
+                <Shot img={main} big />
+                {rest.length > 0 && (
+                  <div className="cs-shots__rest" style={{ '--cols': 3 } as CSSProperties}>
+                    {rest.map((img) => <Shot key={img.src} img={img} />)}
+                  </div>
+                )}
               </div>
-            </div>
+            )}
           </section>
         )
       })}
 
-      {/* 6. 결과: 트리 도식 + 권한 데모 */}
+      {outputs}
+
+      {/* 결과: 숫자 줄 → 결과 문장 → 비교·데모 */}
       <section className="cs-section page-pad" aria-labelledby="cs-impact">
-        <Head kicker="Impact" title={s.impact.title} body={s.impact.body} id="cs-impact" center />
+        <Label>Impact</Label>
+        <h2 id="cs-impact" className="h1 cs-title">{rich(s.impact.title)}</h2>
+        <p className="body-m muted cs-lead">{rich(s.impact.body)}</p>
+        <dl className="cs-nums">
+          {stats.map((n) => (
+            <div key={n.label}>
+              <dt className="mono-l muted">{n.label}</dt>
+              <dd className="cs-nums__value">{n.value}</dd>
+              <dd className="body-s muted">{n.note}</dd>
+            </div>
+          ))}
+        </dl>
+        {extraResults.length > 0 && (
+          <ul className="cs-results">
+            {extraResults.map((r) => (
+              <li key={r.label} className="body-m"><strong>{r.value}</strong> {r.label}</li>
+            ))}
+          </ul>
+        )}
         {s.impact.diagram && <Diagram k={s.impact.diagram} />}
         {item.compare && (
           <ul className="cs-compare">
@@ -175,15 +168,14 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
         {demo && <div className="cs-demo">{demo}</div>}
       </section>
 
-      {/* 7. 회고 */}
       {item.retro?.points && (
-        <section className="cs-section cs-section--tight page-pad" aria-labelledby="cs-retro">
-          <p className="cs-kicker" id="cs-retro">Retrospective</p>
-          <ol className="cs-retro">
+        <section className="cs-section page-pad" aria-labelledby="cs-retro">
+          <Label id="cs-retro">Retrospective</Label>
+          <ol className="retro-points">
             {item.retro.points.map((p) => (
-              <li key={p.label}>
-                <p className="cs-retro__label">{p.label}</p>
-                <p>{p.text}</p>
+              <li key={p.label} className="retro-points__item">
+                <p className="mono-l muted">{p.label}</p>
+                <p className="body-l">{p.text}</p>
               </li>
             ))}
           </ol>
