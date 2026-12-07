@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { WorkGrid } from '../components/WorkGrid'
 import { CaseVideo } from '../components/CaseVideo'
-import { CaseStory } from '../components/CaseStory'
+import { CaseStory, StoryProblem, StorySolution } from '../components/CaseStory'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, TOOLS } from '../content/site'
@@ -817,7 +817,7 @@ export function ToolPage() {
   if (!tool) return <NotFoundPage />
   return (
     <PageShell>
-      <article className="case-page tool-page">
+      <article className="case-page tool-page cs">
         <header className="case-hero page-pad">
           <h1 className="display">{tool.name}</h1>
           <div className="case-hero__strip">
@@ -841,23 +841,7 @@ export function ToolPage() {
             </div>
           </div>
         )}
-        {tool.context && (
-          <section className="page-pad tool-problem">
-            <p className="mono-l muted">Problem · 왜 만들었나</p>
-            <h2 className="h1 tool-problem__heading"><Hl text={tool.context.heading} /></h2>
-            <div className="tool-problem__side">
-            <p className="body-l">{nb(tool.context.body)}</p>
-            <ul className="tool-problem__constraints">
-              {tool.context.constraints.map((c) => (
-                <li key={c.id} className="body-s">
-                  <span className="mono-s muted">{c.id}</span>
-                  {nb(c.text)}
-                </li>
-              ))}
-            </ul>
-            </div>
-          </section>
-        )}
+        {tool.context && <StoryProblem title={tool.context.heading} body={tool.context.body} constraints={tool.context.constraints} />}
         {tool.demo === 'brand' && (
           <section className="page-pad tool-try" aria-labelledby="tool-try-title">
             <p className="mono-l muted">Try · 직접 써 보기</p>
@@ -865,41 +849,29 @@ export function ToolPage() {
             <BrandPlayground />
           </section>
         )}
-        {tool.decisions && (
-          <section className="page-pad tool-steps">
-            <SectionHead title="Decisions · 내린 결정" aside={<p className="mono-l muted">(0{tool.decisions.length})</p>} />
-            <ol className="tool-steps__list">
-              {tool.decisions.map((d, di) => (
-                <li key={d.title} className="tool-step">
-                  <p className="mono-l tool-step__no">D{String(di + 1).padStart(2, '0')}</p>
-                  <div className="tool-step__text">
-                    {d.issue && <p className="body-s muted tool-step__issue">{nb(d.issue)}</p>}
-                    <h3 className="h2">{d.title}</h3>
-                    <p className="body-m">{nb(d.decision)}</p>
-                    {d.why && (
-                      <p className="body-s tool-step__why">
-                        <span className="mono-l muted">이유</span>
-                        {nb(d.why)}
-                      </p>
-                    )}
-                  </div>
-                  {(d.figure.images.length > 0 || d.figure.cards?.length) && (
-                  <div className="tool-step__media">
-                    {d.figure.images.map((img) => (
-                      <img key={img.src} src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} />
-                    ))}
-                    {d.figure.cards?.map((c) => (
-                      <div key={c.title} className="tool-tree">
-                        <p className="mono-l muted">{c.title}</p>
-                        <ul className="tool-tree__list mono-l">
-                          {c.items.map((it, ii) => (
-                            <li key={ii} style={{ paddingLeft: `${(it.length - it.trimStart().length) * 8}px` }}>{it.trim()}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                  )}
+        {tool.decisions?.map((d, di) => (
+          <StorySolution
+            key={d.title}
+            id={`cs-d${di + 1}`}
+            label={`Decision ${String(di + 1).padStart(2, '0')}`}
+            s={{
+              title: d.title,
+              problem: d.problem,
+              decision: d.decision,
+              why: d.why,
+              shots: d.figure.images,
+              extra: (
+                <>
+                  {d.figure.cards?.map((c) => (
+                    <div key={c.title} className="tool-tree cs-tool-tree">
+                      <p className="mono-l muted">{c.title}</p>
+                      <ul className="tool-tree__list mono-l">
+                        {c.items.map((it, ii) => (
+                          <li key={ii} style={{ paddingLeft: `${(it.length - it.trimStart().length) * 8}px` }}>{it.trim()}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                   {di === 0 && tool.specs && (
                     <ul className="tool-specs" aria-label="담은 스토어 규격">
                       {tool.specs.stores.map((st) => (
@@ -907,11 +879,11 @@ export function ToolPage() {
                       ))}
                     </ul>
                   )}
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
+                </>
+              ),
+            }}
+          />
+        ))}
         {(tool.result || tool.retro) && (
           <section className="page-pad tool-end">
             {tool.result && (

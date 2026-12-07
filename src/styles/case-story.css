@@ -32,18 +32,29 @@
 .cs-shot { margin: 0; }
 .cs-shot--big { width: min(100%, 1040px); }
 .cs-shot__frame { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.08); }
-.cs-shot__frame img { display: block; width: 100%; height: auto; }
+.cs-shot__frame img, .cs-shot__frame video { display: block; width: 100%; height: auto; }
 .cs-shot__focus { position: absolute; border-radius: 8px; outline: 2px solid var(--brand); box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.45); pointer-events: none; }
 .cs-shot figcaption { margin-top: 10px; word-break: keep-all; }
 
+.cs .cs-basis { margin: 16px 0 0; }
+.cs .cs-constraints__label { margin: 32px 0 -20px; }
+
 /* 결과 */
-.cs-nums { margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--hairline) solid var(--line); }
+.cs-nums { margin: 48px 0 0; display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); max-width: calc(var(--cols, 3) * 420px); border-top: var(--hairline) solid var(--line); }
 .cs-nums > div { padding: 16px 24px 0 0; }
 .cs-nums > div + div { padding-left: 24px; border-left: var(--hairline) solid var(--line-subtle); }
 .cs-nums dd { margin: 0; }
 .cs-nums__value { margin: 20px 0 8px !important; font-size: clamp(48px, 5vw, 80px); line-height: 1; letter-spacing: -0.04em; font-weight: 400; }
 .cs-results { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; }
 .cs-demo { margin-top: 48px; }
+
+/* 회고 (짧은 케이스: 한 문장 + 확인하고 싶은 것) */
+.cs-retro { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.cs .cs-retro__quote { max-width: 760px; line-height: 1.45; text-wrap: pretty; }
+.cs-retro__next { margin: 16px 0 0; padding: 0; list-style: none; border-top: var(--hairline) solid var(--line-subtle); counter-reset: n; }
+.cs-retro__next li { display: grid; grid-template-columns: 32px 1fr; padding: 12px 0; border-bottom: var(--hairline) solid var(--line-subtle); counter-increment: n; }
+.cs-retro__next li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); padding-top: 3px; }
+.cs-tool-tree { margin-top: 24px; max-width: 520px; }
 
 /* ════ 도식 ════ */
 .dg { margin: 40px 0 0; padding: clamp(28px, 3.6vw, 56px); border-radius: var(--cs-radius); background: var(--cs-panel); font-size: 14px; }
@@ -113,9 +124,15 @@
 .cs-compare figcaption { margin-top: 8px; font-size: 12px; color: var(--cs-ink-2); }
 .cs-compare figure:last-child figcaption { color: var(--brand); font-weight: 600; }
 
+/* 단계 줄이기 */
+.dg-steps { display: grid; gap: 28px; }
+.dg-steps .dg-row { justify-content: flex-start; }
+.dg-steps .dg-edge { flex: 0 0 32px; min-width: 32px; }
+.dg-branch > .dg-node { align-self: center; }
+
 /* 좁은 화면 */
 @media (max-width: 960px) {
-  .cs-problem, .cs-nums { grid-template-columns: 1fr; }
+  .cs-problem, .cs-nums, .cs-retro { grid-template-columns: 1fr; }
   .cs-problem__side { padding-top: 0; }
   .cs-nums > div + div { padding-left: 0; border-left: 0; }
   .cs-shots__rest, .cs-compare { grid-template-columns: 1fr; }

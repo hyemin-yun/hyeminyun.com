@@ -175,12 +175,87 @@ function BottariJourney() {
   )
 }
 
+/** 뿌리 하나에서 n갈래 */
+function Branch({ aria, root, branches }: { aria: string; root: Node; branches: { when: string; node: Node }[] }) {
+  return (
+    <figure className="dg dg-branch" role="img" aria-label={aria}>
+      <N n={root} />
+      <Lines n={branches.length} />
+      <div className="dg-branch__cols" style={{ gridTemplateColumns: `repeat(${branches.length}, 1fr)` }}>
+        {branches.map((b) => (
+          <div key={b.when} className="dg-branch__col">
+            <span className="dg-edge__chip">{b.when}</span>
+            <span className="dg-down" aria-hidden="true" />
+            <N n={b.node} />
+          </div>
+        ))}
+      </div>
+    </figure>
+  )
+}
+
+/* ════ Store Operations Flow ════ */
+
+/* 상품 하나를 처리하는 단계: 기존 6 → 새 3 */
+function ErpSteps() {
+  const rows = [
+    { name: '기존', steps: ['상품명 검색', '상품 선택', '상품 상세', '입고', '뒤로', '폐기'], key: false },
+    { name: '새 흐름', steps: ['바코드 스캔', '상품 상세', '입고 · 폐기 · 수정'], key: true },
+  ]
+  return (
+    <figure className="dg dg-steps" role="img" aria-label="기존에는 상품명 검색, 상품 선택, 상품 상세, 입고, 뒤로, 폐기 6단계. 새 흐름은 바코드 스캔, 상품 상세, 입고 폐기 수정 3단계">
+      {rows.map((r) => (
+        <div key={r.name} className="dg-steps__row">
+          <p className={`dg-cap${r.key ? ' dg-cap--key' : ''}`}>{r.name} {r.steps.length}단계</p>
+          <div className="dg-row">
+            {r.steps.map((t, i) => (
+              <Fragment key={t}>
+                {i > 0 && <span className="dg-edge" aria-hidden="true" />}
+                <N n={{ text: t, tone: r.key ? 'key' : 'start' }} />
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      ))}
+    </figure>
+  )
+}
+
+/* ════ Notification Rules ════ */
+
+const NorricPriority = () => (
+  <Branch
+    aria="생길 수 있는 협업 이벤트 10가지를 사용자가 행동해야 하면 Action P1, 단순 정보면 System P2, 진행 관리면 Workflow P3로 나눴다"
+    root={{ text: '협업 이벤트 10가지', tone: 'start' }}
+    branches={[
+      { when: '행동해야 함', node: { text: 'Action · P1', tone: 'key' } },
+      { when: '단순 정보', node: { text: 'System · P2' } },
+      { when: '진행 관리', node: { text: 'Workflow · P3' } },
+    ]}
+  />
+)
+
+const NorricRecipient = () => (
+  <Branch
+    aria="받는 사람은 다음 행동이 필요한 사람이다. 댓글은 그 질문의 담당자, 멘션은 멘션된 사람, 답글은 스레드에 참여한 사람에게만 간다"
+    root={{ text: '받는 사람 = 다음 행동이 필요한 사람', tone: 'key' }}
+    branches={[
+      { when: '댓글', node: { text: '그 질문의 담당자' } },
+      { when: '멘션', node: { text: '멘션된 사람' } },
+      { when: '답글', node: { text: '스레드에 참여한 사람' } },
+    ]}
+  />
+)
+
 export const DIAGRAMS = {
   approval: Approval,
   'coui-pipeline': CouiPipeline,
   'coui-gate': CouiGate,
   'coui-rules': CouiRules,
   'bottari-journey': BottariJourney,
+  'erp-steps': ErpSteps,
+  'norric-priority': NorricPriority,
+  'norric-recipient': NorricRecipient,
 } as const
 export type DiagramKey = keyof typeof DIAGRAMS
 

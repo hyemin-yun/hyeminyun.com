@@ -13,16 +13,14 @@ export type Focus = { x: number; y: number; w: number; h: number }
  *  섹션마다 작은 색 라벨 → 굵은 제목(==핵심어== 는 케이스 색) → 회색 설명 → 도식.
  *  도식 내용은 실제 화면과 결정에 있는 것만 써요 */
 export type CaseStory = {
-  /** 히어로 배지: 제품 · 종류 · 상태 */
-  badge: string
-  /** 히어로 제목. \n 줄바꿈, ==핵심어== */
-  headline: string
-  overview: { title: string; body: string; facts: { label: string; value: string }[]; stats: { value: string; label: string; note: string }[] }
+  /** 결과 섹션의 숫자 줄 */
+  stats?: { value: string; label: string; note: string }[]
   problem: { title: string; body: string }
-  principle: { title: string; body: string; diagram: DiagramKey }
-  /** 개선 방안별 (decisions 순서). title은 ==핵심어== 표시용 */
-  solutions: { title: string; body: string; diagram?: DiagramKey; layout?: 'center' | 'side' }[]
-  impact: { title: string; body: string; diagram?: DiagramKey }
+  /** 원칙. 케이스 색은 이 제목의 ==핵심어==에만 */
+  principle?: { title: string; body: string; diagram: DiagramKey }
+  /** 개선 방안별 (decisions 또는 points 순서). 제목을 바꾸거나 도식을 붙일 때만 */
+  solutions?: ({ title?: string; diagram?: DiagramKey } | null)[]
+  impact?: { title: string; body: string; diagram?: DiagramKey }
 }
 
 export type WorkCase = {
@@ -141,22 +139,11 @@ export const WORK: WorkCase[] = [
   {
     slug: 'coui',
     story: {
-      badge: 'CoUI · 디자인 시스템 · 2026.08 ~ 11',
-      headline: '디자인과 코드가\n==같은 값을 쓰게 만든== 디자인 시스템',
-      overview: {
-        title: '웹과 Flutter 앱을 같은 코드로 그리는\n코코드의 ==디자인 시스템==',
-        body: 'CoUI를 총괄하며 반영 기준, 작업 순서, 규칙, 색 계산 방식을 정하고 문서 사이트까지 만들었습니다.',
-        facts: [
-          { label: 'Role', value: '총괄 · 기획 · 디자인 · 개발' },
-          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
-          { label: 'Period', value: '2026.08 ~ 11' },
-        ],
-        stats: [
-          { value: '117', label: '리디자인 이슈', note: '명세부터 검수, 게시까지' },
-          { value: '0', label: '새 대비 미달', note: 'Light · Dark · 고대비 네 모드' },
-          { value: '5', label: '반영 조건', note: '머지 · 생성 · 일치 · 확인 · 게시' },
-        ],
-      },
+      stats: [
+        { value: '117', label: '리디자인 이슈', note: '명세부터 검수, 게시까지' },
+        { value: '0', label: '새 대비 미달', note: 'Light · Dark · 고대비 네 모드' },
+        { value: '5', label: '반영 조건', note: '머지 · 생성 · 일치 · 확인 · 게시' },
+      ],
       problem: {
         title: '같은 역할인데\n==컴포넌트마다 다른 값==',
         body: '같은 역할의 값이 컴포넌트마다 달랐고, 무엇을 반영으로 볼지 사람마다 달랐습니다. 그래서 디자인에서 정한 내용이 코드에서 빠지고, 다크와 고대비 모드에서 글자가 잘 읽히지 않았습니다.',
@@ -167,10 +154,10 @@ export const WORK: WorkCase[] = [
         diagram: 'coui-pipeline',
       },
       solutions: [
-        { title: '하나라도 빠지면\n==반영이 아니다==', body: '다섯 가지가 모두 맞아야 반영으로 보고, 작업 이슈는 디자이너가 결과를 확인한 뒤에만 닫습니다.', diagram: 'coui-gate', layout: 'side' },
-        { title: '==안쪽 부품부터== 바꾸는 순서', body: 'EmptyState 하나로 작업 방식을 먼저 시험하고, 다른 컴포넌트 안에 많이 쓰이는 부품부터 6단계로 바꿨습니다.' },
-        { title: '사람, 코드, 에이전트가\n==같은 규칙==을 본다', body: '같은 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 두고, Figma에서 바뀐 값은 직접 만든 스킬이 이슈로 만듭니다.', diagram: 'coui-rules', layout: 'center' },
-        { title: '목표 대비에서 ==거꾸로 계산한== 색', body: '같은 단계면 어떤 색이든 흰 바탕 대비가 같도록 상태색 10단계를 계산했고, 브랜드 색 하나로 팔레트를 만드는 플러그인도 만들었습니다.' },
+        { title: '하나라도 빠지면\n==반영이 아니다==', diagram: 'coui-gate' },
+        { title: '==안쪽 부품부터== 바꾸는 순서' },
+        { title: '사람, 코드, 에이전트가\n==같은 규칙==을 본다', diagram: 'coui-rules' },
+        { title: '목표 대비에서 ==거꾸로 계산한== 색' },
       ],
       impact: {
         title: '네 가지 모드, ==새 대비 미달 0건==',
@@ -303,22 +290,11 @@ export const WORK: WorkCase[] = [
   {
     slug: 'cocode-ide',
     story: {
-      badge: 'Cocode IDE · 데스크톱 앱 · 2026.10 출시',
-      headline: '코드를 몰라도\n==AI에게 앱을 맡길 수 있는== IDE',
-      overview: {
-        title: '말로 앱을 만들고\nAI가 코드를 고치는 ==데스크톱 앱==',
-        body: '서비스 기획과 UX·UI 디자인을 맡아 2026년 10월에 출시했습니다.',
-        facts: [
-          { label: 'Role', value: '서비스 기획 · UX·UI 디자인' },
-          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
-          { label: 'Period', value: '2026.10' },
-        ],
-        stats: [
-          { value: '185', label: '권한별 화면', note: 'Free, Pro, Admin을 하나의 구조로' },
-          { value: '3', label: '권한', note: 'Free · Pro · Admin' },
-          { value: '40+', label: '예외 상태', note: '넘기기 실패, 오프라인 등' },
-        ],
-      },
+      stats: [
+        { value: '185', label: '권한별 화면', note: 'Free, Pro, Admin을 하나의 구조로' },
+        { value: '3', label: '권한', note: 'Free · Pro · Admin' },
+        { value: '40+', label: '예외 상태', note: '넘기기 실패, 오프라인 등' },
+      ],
       problem: {
         title: '에이전트가 무엇을 바꾸는지\n==보이지 않는== 화면',
         body: '코드를 모르는 사업자는 에이전트가 무엇을 바꾸는지 알 수 없으면 앱 수정을 믿고 맡기기 어렵습니다.',
@@ -329,9 +305,9 @@ export const WORK: WorkCase[] = [
         diagram: 'approval',
       },
       solutions: [
-        { title: '==몰래 바뀌지 않는== 에이전트', body: '다른 에이전트로 넘길 때도 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않습니다.' },
-        { title: '==막히는 순간에== 보이는\n업그레이드 안내', body: '쓸 수 없는 기능은 메뉴에서 숨기고, 그 기능이 필요한 순간에만 이유와 다음 행동을 함께 보여 줍니다.' },
-        { title: '창 폭에 따라 ==알아서 접히는== 패널', body: '화면 모드와 창 너비마다 열리는 패널과 최소 너비를 정했습니다.' },
+        { title: '==몰래 바뀌지 않는== 에이전트' },
+        { title: '==막히는 순간에== 보이는\n업그레이드 안내' },
+        { title: '창 폭에 따라 ==알아서 접히는== 패널' },
       ],
       impact: {
         title: '하나의 홈 구조, ==세 가지 권한==',
@@ -454,22 +430,11 @@ export const WORK: WorkCase[] = [
   {
     slug: 'bottari',
     story: {
-      badge: 'Bottari FX · 개인 간 환전 앱 · 2026.10',
-      headline: '처음 보는 사람과도\n==안심하고 현금을 바꾸는== 앱',
-      overview: {
-        title: '개인끼리 만나 현금을 바꾸는\n==환전 앱과 운영 콘솔==',
-        body: '이름만 있던 서비스의 브랜드부터 모바일 앱과 운영 콘솔까지 디자인했습니다.',
-        facts: [
-          { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
-          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
-          { label: 'Period', value: '2026.10' },
-        ],
-        stats: [
-          { value: '106', label: '화면', note: '모바일 앱과 운영 콘솔' },
-          { value: '727', label: '화면 연결', note: '끊긴 연결 0' },
-          { value: '4', label: '화면 모드', note: 'Light · Dark · 고대비 Light · 고대비 Dark' },
-        ],
-      },
+      stats: [
+        { value: '106', label: '화면', note: '모바일 앱과 운영 콘솔' },
+        { value: '727', label: '화면 연결', note: '끊긴 연결 0' },
+        { value: '4', label: '화면 모드', note: 'Light · Dark · 고대비 Light · 고대비 Dark' },
+      ],
       problem: {
         title: '처음 보는 사람과\n==직접 만나 현금을== 바꾼다',
         body: '거래가 직접 만나야 끝나서 선입금 사기, 위조지폐, 약속 불이행이 걱정되는 서비스였습니다. 브랜드도 없는 상태였습니다.',
@@ -480,10 +445,10 @@ export const WORK: WorkCase[] = [
         diagram: 'bottari-journey',
       },
       solutions: [
-        { title: '==안전한 곳부터== 보여 주는 만날 장소', body: '지도와 장소 보내기에서 지구대나 CCTV가 있는 곳을 먼저 추천하고, 보낸 장소는 CCTV 여부와 거리를 카드로 보여 줍니다.' },
-        { title: '대화 안에서 ==먼저 알리는== 위험', body: '위험한 메시지에는 바로 경고를 띄우고, 위조지폐 확인과 신고까지 대화 흐름 안에 이어 두었습니다.' },
-        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰', body: '본인인증은 한 번만 받고 상대에게는 인증 배지만 보여 줍니다. 거래 후 고른 키워드 후기는 상대 프로필에 쌓입니다.' },
-        { title: '보라는 ==심볼과 강조에만==', body: '심볼과 글자 로고를 만들고, 배경 대비에 따라 로고 색을 정한 규칙을 앱과 콘솔, 네 가지 화면 모드에 똑같이 적용했습니다.' },
+        { title: '==안전한 곳부터== 보여 주는 만날 장소' },
+        { title: '대화 안에서 ==먼저 알리는== 위험' },
+        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰' },
+        { title: '보라는 ==심볼과 강조에만==' },
       ],
       impact: {
         title: '화면 106개를 ==끊김 없이== 연결',
@@ -614,6 +579,21 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'cocode-im',
+    story: {
+      stats: [
+        { value: '1px', label: 'Figma와 구현 차이', note: 'About · Careers · Privacy 섹션마다' },
+        { value: '4.5:1', label: '라벨 글자 대비', note: '3.3:1에서 높여 WCAG AA 충족' },
+        { value: '15', label: '프로토타입 페이지', note: 'Claude Code와 함께 코드로' },
+      ],
+      problem: {
+        title: '보여 줄 고객 사례가 거의 없는\n개발사를 어떻게 소개할까',
+        body: '한 팀이 만들어 넘겨 준다는 점을 알려야 했지만, 공개할 수 있는 고객 사례가 거의 없었습니다. 없는 숫자를 지어내는 대신, 한 줄 요청이 서비스가 되는 과정을 히어로에서 직접 보여 주기로 했습니다.',
+      },
+      impact: {
+        title: '시안과 실제 페이지 사이 1px',
+        body: 'About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 글자 대비를 4.5:1로 높였습니다.',
+      },
+    },
     thumb: { src: '/media/cocodeim-home-poster.jpg', frame: 'browser' },
     annotated: true,
     brand: '#2fc9a6',
@@ -686,6 +666,18 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'store-operations-flow',
+    story: {
+      stats: [{ value: '6 → 3', label: '상품 하나를 처리하는 단계', note: '설계 기준' }],
+      problem: {
+        title: '끊기는 매장 업무를\n한 흐름으로 이을 수 있을까',
+        body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다.',
+      },
+      solutions: [null, { diagram: 'erp-steps' }],
+      impact: {
+        title: '상품 하나 처리, 6단계에서 3단계로',
+        body: '바코드 스캔에서 시작해 상품 상세에서 바로 입고, 폐기, 수정으로 이어지게 했습니다.',
+      },
+    },
     thumb: { src: '/media/erp-thumb.jpg', frame: 'phone' },
     annotated: true,
     brand: '#3dbf3d',
@@ -780,6 +772,22 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'notification-rules',
+    story: {
+      stats: [
+        { value: '10', label: '알림 Trigger', note: '대응이 필요한지 기준으로 다시 정의' },
+        { value: '5', label: '기록 행동', note: '수정 · 추가 · 삭제 · 소스 적용 · 소스 해제' },
+        { value: '60초', label: '기록 묶음', note: '같은 사람이 같은 질문을 이어서 고치면 한 카드' },
+      ],
+      problem: {
+        title: '프로젝트를 열지 않아도\n내 다음 할 일을 알 수 있을까',
+        body: '여러 사람이 DDQ 프로젝트 하나를 함께 쓰면서 댓글, 멘션, 담당자 변경, 상태 변경이 계속 생기지만, 사용자는 프로젝트를 늘 열어 두지 않습니다. 그래서 내 업무의 변경을 놓치거나 수시로 들어가 확인해야 했습니다.',
+      },
+      solutions: [{ diagram: 'norric-priority' }, { diagram: 'norric-recipient' }],
+      impact: {
+        title: '무엇을 누구에게 보여 줄지 정한 규칙',
+        body: '알림은 대응이 필요한 순서로, 기록은 사람이 읽는 단위로 정리했습니다.',
+      },
+    },
     thumb: { src: '/media/norric-hero.jpg', frame: 'browser' },
     annotated: true,
     brand: '#3a5bd9',
