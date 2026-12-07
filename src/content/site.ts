@@ -1,7 +1,7 @@
 // 사이트 공통 데이터: 메뉴, 도구, 일하는 방식, 소개, 연락처.
 // 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 옮겼어요.
 
-import type { WorkCase } from './work'
+import type { WorkCase } from './work.ts'
 
 export const NAV = [
   { label: 'Work', to: '/work' },
