@@ -140,6 +140,44 @@ export type WorkCase = {
 export const WORK: WorkCase[] = [
   {
     slug: 'coui',
+    story: {
+      badge: 'CoUI · 디자인 시스템 · 2026.08 ~ 11',
+      headline: '디자인과 코드가\n==같은 값을 쓰게 만든== 디자인 시스템',
+      overview: {
+        title: '웹과 Flutter 앱을 같은 코드로 그리는\n코코드의 ==디자인 시스템==',
+        body: 'CoUI를 총괄하며 반영 기준, 작업 순서, 규칙, 색 계산 방식을 정하고 문서 사이트까지 만들었습니다.',
+        facts: [
+          { label: 'Role', value: '총괄 · 기획 · 디자인 · 개발' },
+          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
+          { label: 'Period', value: '2026.08 ~ 11' },
+        ],
+        stats: [
+          { value: '117', label: '리디자인 이슈', note: '명세부터 검수, 게시까지' },
+          { value: '0', label: '새 대비 미달', note: 'Light · Dark · 고대비 네 모드' },
+          { value: '5', label: '반영 조건', note: '머지 · 생성 · 일치 · 확인 · 게시' },
+        ],
+      },
+      problem: {
+        title: '같은 역할인데\n==컴포넌트마다 다른 값==',
+        body: '같은 역할의 값이 컴포넌트마다 달랐고, 무엇을 반영으로 볼지 사람마다 달랐습니다. 그래서 디자인에서 정한 내용이 코드에서 빠지고, 다크와 고대비 모드에서 글자가 잘 읽히지 않았습니다.',
+      },
+      principle: {
+        title: '==코드를 기준으로== Figma와 문서를 맞춘다',
+        body: 'Figma 라이브러리는 코드에서 만들어집니다. 그래서 디자인 결정은 이슈에 명세로 남기고, 코드에 들어간 값으로 Figma를 다시 만들어 확인합니다.',
+        diagram: 'coui-pipeline',
+      },
+      solutions: [
+        { title: '하나라도 빠지면\n==반영이 아니다==', body: '다섯 가지가 모두 맞아야 반영으로 보고, 작업 이슈는 디자이너가 결과를 확인한 뒤에만 닫습니다.', diagram: 'coui-gate', layout: 'side' },
+        { title: '==안쪽 부품부터== 바꾸는 순서', body: 'EmptyState 하나로 작업 방식을 먼저 시험하고, 다른 컴포넌트 안에 많이 쓰이는 부품부터 6단계로 바꿨습니다.', diagram: 'coui-order', layout: 'center' },
+        { title: '사람, 코드, 에이전트가\n==같은 규칙==을 본다', body: '같은 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 두고, Figma에서 바뀐 값은 직접 만든 스킬이 이슈로 만듭니다.', diagram: 'coui-rules', layout: 'center' },
+        { title: '목표 대비에서 ==거꾸로 계산한== 색', body: '같은 단계면 어떤 색이든 흰 바탕 대비가 같도록 상태색 10단계를 계산했고, 브랜드 색 하나로 팔레트를 만드는 플러그인도 만들었습니다.', diagram: 'coui-contrast', layout: 'center' },
+      ],
+      impact: {
+        title: '네 가지 모드, ==새 대비 미달 0건==',
+        body: 'Light, Dark, 고대비 Light, 고대비 Dark 어느 모드에서도 새로 생긴 접근성 기준 미달 색 대비가 없습니다.',
+        diagram: 'coui-modes',
+      },
+    },
     annotated: true,
     site: { href: 'https://coui.cocode.im/', label: 'coui.cocode.im' },
     brand: '#2f6bff',
@@ -417,6 +455,44 @@ export const WORK: WorkCase[] = [
   },
   {
     slug: 'bottari',
+    story: {
+      badge: 'Bottari FX · 개인 간 환전 앱 · 2026.10',
+      headline: '처음 보는 사람과도\n==안심하고 현금을 바꾸는== 앱',
+      overview: {
+        title: '개인끼리 만나 현금을 바꾸는\n==환전 앱과 운영 콘솔==',
+        body: '이름만 있던 서비스의 브랜드부터 모바일 앱과 운영 콘솔까지 디자인했습니다.',
+        facts: [
+          { label: 'Role', value: '브랜드 · 앱 · 콘솔 디자인' },
+          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
+          { label: 'Period', value: '2026.10' },
+        ],
+        stats: [
+          { value: '106', label: '화면', note: '모바일 앱과 운영 콘솔' },
+          { value: '727', label: '화면 연결', note: '끊긴 연결 0' },
+          { value: '4', label: '화면 모드', note: 'Light · Dark · 고대비 Light · 고대비 Dark' },
+        ],
+      },
+      problem: {
+        title: '처음 보는 사람과\n==직접 만나 현금을== 바꾼다',
+        body: '거래가 직접 만나야 끝나서 선입금 사기, 위조지폐, 약속 불이행이 걱정되는 서비스였습니다. 브랜드도 없는 상태였습니다.',
+      },
+      principle: {
+        title: '불안한 순간마다 ==할 수 있는 행동==을 보여 준다',
+        body: '거래 흐름에서 걱정이 생기는 순간을 찾고, 그 자리에 안내와 바로 할 수 있는 행동을 함께 두었습니다.',
+        diagram: 'bottari-journey',
+      },
+      solutions: [
+        { title: '==안전한 곳부터== 보여 주는 만날 장소', body: '지도와 장소 보내기에서 지구대나 CCTV가 있는 곳을 먼저 추천하고, 보낸 장소는 CCTV 여부와 거리를 카드로 보여 줍니다.', diagram: 'bottari-place', layout: 'center' },
+        { title: '대화 안에서 ==먼저 알리는== 위험', body: '위험한 메시지에는 바로 경고를 띄우고, 위조지폐 확인과 신고까지 대화 흐름 안에 이어 두었습니다.', diagram: 'bottari-risk', layout: 'center' },
+        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰', body: '본인인증은 한 번만 받고 상대에게는 인증 배지만 보여 줍니다. 거래 후 고른 키워드 후기는 상대 프로필에 쌓입니다.', diagram: 'bottari-trust', layout: 'side' },
+        { title: '보라는 ==심볼과 강조에만==', body: '심볼과 글자 로고를 만들고, 배경 대비에 따라 로고 색을 정한 규칙을 앱과 콘솔, 네 가지 화면 모드에 똑같이 적용했습니다.', diagram: 'bottari-brand', layout: 'center' },
+      ],
+      impact: {
+        title: '화면 106개를 ==끊김 없이== 연결',
+        body: '하나의 브랜드 규칙으로 앱과 운영 콘솔 화면 106개를 만들고 727개 연결로 이었습니다. 디자이너 없이 AI로만 만든 첫 화면도 다시 설계했습니다.',
+        diagram: 'bottari-map',
+      },
+    },
     annotated: true,
     brand: '#564dea',
     thumb: { src: '/media/bottari-thumb.jpg', frame: 'phone' },

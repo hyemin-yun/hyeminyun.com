@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Focus, WorkCase } from '../content/work'
 import { Diagram } from './CaseDiagrams'
 import '../styles/case-story.css'
@@ -138,9 +138,14 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
             </div>
             <div className="cs-evidence">
               <p className="cs-evidence__label">실제 화면</p>
-              <div className="cs-evidence__row">
-                {d.figure.images.map((img) => <Shot key={img.src} img={img} />)}
-              </div>
+              {(() => {
+                const shots = [...d.figure.images, ...(d.figure.after ?? [])]
+                return (
+                  <div className={`cs-evidence__row${shots.length === 1 ? ' cs-evidence__row--one' : ''}`} style={{ '--cols': Math.min(shots.length, 3) } as CSSProperties}>
+                    {shots.map((img) => <Shot key={img.src} img={img} />)}
+                  </div>
+                )
+              })()}
             </div>
           </section>
         )
@@ -150,6 +155,26 @@ export function CaseStory({ item, demo }: { item: WorkCase; demo?: ReactNode }) 
       <section className="cs-section page-pad" aria-labelledby="cs-impact">
         <Head kicker="Impact" title={s.impact.title} body={s.impact.body} id="cs-impact" center />
         <Diagram k={s.impact.diagram} />
+        {item.compare && (
+          <ul className="cs-compare">
+            {item.compare.map((c) => (
+              <li key={c.title}>
+                <p className="cs-compare__title">{c.title}</p>
+                <p className="cs-compare__note">{c.note.replace(/\n/g, ' ')}</p>
+                <div className="cs-compare__shots">
+                  <figure>
+                    <img src={c.before.src} alt={c.before.alt} loading="lazy" width={390} height={844} />
+                    <figcaption>Before · AI로만 만든 화면</figcaption>
+                  </figure>
+                  <figure>
+                    <img src={c.after.src} alt={c.after.alt} loading="lazy" width={390} height={844} />
+                    <figcaption>After · 다시 설계한 화면</figcaption>
+                  </figure>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
         {demo && <div className="cs-demo">{demo}</div>}
       </section>
 

@@ -490,7 +490,7 @@ export function CasePage() {
     return (
       <PageShell>
         <article className="case-page case-page--story" key={item.slug} style={{ '--brand': item.brand ?? '#6b6b70' } as React.CSSProperties}>
-          <CaseStory item={item} demo={item.demo ? <RoleDemo demo={item.demo} /> : undefined} />
+          <CaseStory item={item} demo={item.demo ? <RoleDemo demo={item.demo} /> : item.radiusDemo ? <RadiusDemo note={item.radiusDemo.note.replace('Decision', 'Solution')} /> : undefined} />
           <nav className="next-case page-pad" aria-label="다음 케이스" style={{ marginTop: 'var(--space-section)' }}>
             <p className="mono-l muted caps">(Next)</p>
             <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
