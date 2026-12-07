@@ -1,4 +1,4 @@
-import type { GraphicKey } from '../components/CaseGraphics'
+import type { DiagramKey } from '../components/CaseDiagrams'
 // 케이스(작업) 데이터. 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 그대로 옮겼어요.
 // 아직 확인이 안 된 값은 지어내지 않고 TBD(확인 필요)로 둬요. 화면에는 빨간 글씨로 보여요.
 
@@ -10,27 +10,19 @@ export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 export type Focus = { x: number; y: number; w: number; h: number }
 
 /** 랜딩페이지형 케이스 레이아웃. 있으면 케이스 페이지를 이 구성으로 그려요.
- *  몇 초만 봐도 제목 · 큰 그림 · 숫자로 이야기가 읽히게, 긴 설명은 "자세히"에 접어 둬요 */
+ *  섹션마다 작은 색 라벨 → 굵은 제목(==핵심어== 는 케이스 색) → 회색 설명 → 도식.
+ *  도식 내용은 실제 화면과 결정에 있는 것만 써요 */
 export type CaseStory = {
-  /** 제목 위 작은 글: 제품 · 종류 */
-  eyebrow: string
-  /** 상태 배지 (예: 2026.10 출시) */
-  status: string
-  /** 무엇을 했는지 말하는 문장형 제목. \n 에서 줄바꿈 */
+  /** 히어로 배지: 제품 · 종류 · 상태 */
+  badge: string
+  /** 히어로 제목. \n 줄바꿈, ==핵심어== */
   headline: string
-  /** 제목 아래 한 줄 */
-  sub: string
-  /** 히어로 영상 위에 떠 있는 실제 화면 조각 */
-  floats: { src: string; alt: string; pos: 'left' | 'right' | 'bottom' }[]
-  /** 히어로 바로 아래 숫자 */
-  stats: { value: string; label: string }[]
-  facts: { label: string; value: string }[]
-  problem: { title: string; cause: string; effect: string; graphic?: GraphicKey }
-  /** 기준 한 문장과 그 흐름 (검정 띠) */
-  principle: { title: string; image: { src: string; alt: string }; steps: { title: string; text: string }[]; graphic?: GraphicKey }
-  /** 개선 방안 한 줄 요약 (decisions 순서). **굵게** */
-  solutions: { short: string; thumb: string; graphic?: GraphicKey }[]
-  impact: { title: string; body: string; graphic?: GraphicKey }
+  overview: { title: string; body: string; facts: { label: string; value: string }[]; stats: { value: string; label: string; note: string }[] }
+  problem: { title: string; body: string }
+  principle: { title: string; body: string; diagram: DiagramKey }
+  /** 개선 방안별 (decisions 순서). title은 ==핵심어== 표시용 */
+  solutions: { title: string; body: string; diagram: DiagramKey; layout: 'center' | 'side' }[]
+  impact: { title: string; body: string; diagram: DiagramKey }
 }
 
 export type WorkCase = {
@@ -274,49 +266,40 @@ export const WORK: WorkCase[] = [
   {
     slug: 'cocode-ide',
     story: {
-      eyebrow: 'Cocode IDE · 데스크톱 앱',
-      status: '2026.10 출시',
-      headline: '코드를 몰라도\nAI에게 앱을 맡길 수 있는 IDE',
-      sub: '말로 앱을 만들고 AI 에이전트가 코드를 고치는 데스크톱 앱. 서비스 기획과 UX·UI 디자인을 맡았습니다.',
-      floats: [
-        { src: '/media/ide-float-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', pos: 'left' },
-        { src: '/media/ide-float-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', pos: 'right' },
-      ],
-      stats: [
-        { value: '185', label: '권한별 화면' },
-        { value: '3', label: 'Free · Pro · Admin 권한' },
-        { value: '40+', label: '예외 상태' },
-      ],
-      facts: [
-        { label: 'Role', value: '서비스 기획 · UX·UI 디자인' },
-        { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
-        { label: 'Period', value: '2026.10 출시' },
-      ],
+      badge: 'Cocode IDE · 데스크톱 앱 · 2026.10 출시',
+      headline: '코드를 몰라도\n==AI에게 앱을 맡길 수 있는== IDE',
+      overview: {
+        title: '말로 앱을 만들고\nAI가 코드를 고치는 ==데스크톱 앱==',
+        body: '서비스 기획과 UX·UI 디자인을 맡아 2026년 10월에 출시했습니다.',
+        facts: [
+          { label: 'Role', value: '서비스 기획 · UX·UI 디자인' },
+          { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
+          { label: 'Period', value: '2026.10' },
+        ],
+        stats: [
+          { value: '185', label: '권한별 화면', note: 'Free, Pro, Admin을 하나의 구조로' },
+          { value: '3', label: '권한', note: 'Free · Pro · Admin' },
+          { value: '40+', label: '예외 상태', note: '넘기기 실패, 오프라인 등' },
+        ],
+      },
       problem: {
-        title: '에이전트가 무엇을 바꾸는지\n보이지 않는 화면',
-        cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음',
-        effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움',
-        graphic: 'unknown',
+        title: '에이전트가 무엇을 바꾸는지\n==보이지 않는== 화면',
+        body: '코드를 모르는 사업자는 에이전트가 무엇을 바꾸는지 알 수 없으면 앱 수정을 믿고 맡기기 어렵습니다.',
       },
       principle: {
-        title: '바꾸기 전에\n보여 주고 묻는다',
-        image: { src: '/media/ide-float-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드' },
-        steps: [
-          { title: '보여 주기', text: '바뀔 파일과 내용' },
-          { title: '묻기', text: '허용 · 변경 보기 · 거절' },
-          { title: '바꾸기', text: '허락받은 뒤에만' },
-        ],
-        graphic: 'approval',
+        title: '바꾸기 전에 ==보여 주고 묻는다==',
+        body: '파일을 바꾸거나 명령을 실행하기 전에는 바뀔 내용을 보여 주고 허락을 받습니다.',
+        diagram: 'approval',
       },
       solutions: [
-        { short: '파일을 바꾸기 전에 **바뀔 내용을 보여 주고 허락을 받습니다**.', thumb: '/media/ide-float-resumed.jpg', graphic: 'handoff' },
-        { short: '쓸 수 없는 기능은 숨기고, **필요한 순간에만 업그레이드를 안내합니다**.', thumb: '/media/ide-float-limit.jpg', graphic: 'upgrade' },
-        { short: '**창 너비마다 열리는 패널과 최소 너비를 정해** 편집기가 좁아지지 않게 했습니다.', thumb: '/media/ide-panel-preview.jpg', graphic: 'panels' },
+        { title: '==몰래 바뀌지 않는== 에이전트', body: '다른 에이전트로 넘길 때도 넘길 내용을 먼저 보여 주고, 비밀값은 넘기지 않습니다.', diagram: 'handoff', layout: 'center' },
+        { title: '==막히는 순간에== 보이는\n업그레이드 안내', body: '쓸 수 없는 기능은 메뉴에서 숨기고, 그 기능이 필요한 순간에만 이유와 다음 행동을 함께 보여 줍니다.', diagram: 'upgrade', layout: 'side' },
+        { title: '창 폭에 따라 ==알아서 접히는== 패널', body: '화면 모드와 창 너비마다 열리는 패널과 최소 너비를 정했습니다.', diagram: 'panels', layout: 'center' },
       ],
       impact: {
-        title: '같은 홈, 세 권한',
-        body: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계했습니다.',
-        graphic: 'roles',
+        title: '하나의 홈 구조, ==세 가지 권한==',
+        body: '같은 홈 화면이 권한에 따라 다른 카드와 메뉴를 보여 줍니다.',
+        diagram: 'roles',
       },
     },
     annotated: true,
