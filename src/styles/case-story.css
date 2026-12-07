@@ -1,197 +1,185 @@
-/* 이야기형 케이스 페이지 (CaseStory)
-   가운데 글 칼럼 720, 그림 1120. 섹션마다 라벨 → 제목 → 설명 → 그림 하나 */
+/* 랜딩페이지형 케이스 페이지 (CaseStory)
+   강약: 큰 제목·숫자·그림은 크게, 설명은 한 줄. 판(회색·검정·색 번짐)으로 구간을 나눠요 */
 
 .cs {
-  --cs-text: 720px;
-  --cs-media: 1120px;
-  --cs-gap: clamp(160px, 17vw, 240px);
-  --cs-radius: 20px;
+  --cs-gap: clamp(140px, 14vw, 220px);
+  --cs-gap-tight: clamp(96px, 9vw, 140px);
+  --cs-panel: #f2f2ef;
+  --cs-radius: 28px;
+  --cs-shadow: 0 30px 80px -20px rgba(12, 12, 12, 0.35), 0 8px 24px -8px rgba(12, 12, 12, 0.25);
   color: var(--text);
 }
 
-.cs-col { max-width: var(--cs-text); margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-
 .cs-label {
-  margin: 0 0 20px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  padding: 6px 12px;
-  border: var(--hairline) solid var(--line);
-  border-radius: 999px;
+  display: inline-block; margin: 0 0 20px;
+  font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 400;
+  padding: 6px 12px; border: var(--hairline) solid var(--line); border-radius: 999px;
 }
+.cs-label--dark { border-color: #fff; color: #fff; }
 
 .cs-title {
-  margin: 0;
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  font-weight: 500;
-  word-break: keep-all;
-  text-wrap: balance;
+  margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.22; letter-spacing: -0.03em; font-weight: 500;
+  word-break: keep-all; text-wrap: balance;
 }
-.cs-title--xl { font-size: clamp(32px, 4vw, 56px); line-height: 1.2; }
+.cs-title--xl { font-size: clamp(40px, 5.4vw, 80px); line-height: 1.1; letter-spacing: -0.04em; }
 
-.cs-lead {
-  margin: 24px 0 0;
-  font-size: 18px;
-  line-height: 1.62;
-  letter-spacing: -0.01em;
-  color: var(--text-body);
-  word-break: keep-all;
-  text-wrap: pretty;
-}
-.cs-lead--xl { margin-top: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; color: var(--text); letter-spacing: -0.02em; }
-h2.cs-label { font-weight: 400; }
-.cs-lead strong { font-weight: 600; color: var(--text); }
+.cs-lead { margin: 20px 0 0; font-size: 18px; line-height: 1.6; letter-spacing: -0.01em; color: var(--text-body); word-break: keep-all; text-wrap: pretty; }
+.cs-lead strong { font-weight: 600; color: var(--text); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--work) 80%, transparent) 62%); }
 .cs .hl { text-decoration-color: var(--brand); }
+.cs-center { text-align: center; max-width: 760px; margin-inline: auto; }
 
-/* ── 1. 히어로 ── */
-.cs-hero { padding-top: clamp(64px, 8vw, 120px); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cs-section { padding-top: var(--cs-gap); }
+.cs-section--tight { padding-top: var(--cs-gap-tight); }
+
+/* ── 1. 히어로 판 ── */
+.cs-hero {
+  position: relative; overflow: hidden; margin-top: 24px;
+  border-radius: 36px;
+  background:
+    radial-gradient(60% 55% at 12% 8%, color-mix(in srgb, var(--trait) 55%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 92% 96%, color-mix(in srgb, var(--work) 70%, transparent), transparent 70%),
+    var(--cs-panel);
+  padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px) 0;
+  text-align: center;
+}
+.cs-hero__text { display: flex; flex-direction: column; align-items: center; }
 .cs-badge {
   display: inline-flex; align-items: center; gap: 8px; margin: 0;
   font-family: var(--font-mono); font-size: var(--fs-label);
-  padding: 6px 12px; border-radius: 999px; background: var(--surface);
+  padding: 6px 12px; border-radius: 999px; background: #fff;
 }
 .cs-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
-.cs-eyebrow { margin: 28px 0 0; font-size: var(--fs-lead); color: var(--muted); letter-spacing: -0.01em; }
+.cs-eyebrow { margin: 24px 0 0; font-size: var(--fs-lead); color: var(--muted); }
 .cs-headline {
-  margin: 12px 0 0;
-  font-size: clamp(36px, 4.6vw, 64px);
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  word-break: keep-all;
-  text-wrap: balance;
+  margin: 10px 0 0; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.08; letter-spacing: -0.045em; font-weight: 500;
+  word-break: keep-all; text-wrap: balance;
 }
-.cs-hero-media { margin-top: clamp(48px, 6vw, 88px); }
+.cs-sub { margin: 24px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: var(--text-body); word-break: keep-all; text-wrap: balance; }
 
-/* ── 카드 공통 ── */
-.cs-card {
-  margin: 0;
-  padding: 24px;
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--cs-radius);
-  background: #fff;
-  text-align: left;
+.cs-hero__stage { position: relative; width: min(82%, 1040px); margin: clamp(48px, 5vw, 72px) auto 0; }
+.cs-hero__video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+  border-radius: 14px 14px 0 0; box-shadow: var(--cs-shadow);
+  /* 판 아래로 잘려 들어가게: 아래 1/4는 숨겨요 */
+  margin-bottom: -12%;
 }
-.cs-chip {
-  display: inline-block; margin: 0 0 16px;
-  font-family: var(--font-mono); font-size: var(--fs-label);
-  padding: 5px 10px; border-radius: 999px;
-  border: var(--hairline) solid var(--line-subtle);
-  color: var(--muted);
+.cs-float { position: absolute; border-radius: 14px; box-shadow: var(--cs-shadow); height: auto; }
+.cs-float--left { left: -9%; top: 42%; width: 40%; }
+.cs-float--right { right: -8%; top: 14%; width: 34%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-float { animation: cs-bob 6s ease-in-out infinite; }
+  .cs-float--right { animation-delay: -3s; }
 }
+@keyframes cs-bob { 50% { transform: translateY(-10px); } }
 
-/* ── 섹션 ── */
-.cs-section { padding-top: var(--cs-gap); }
+/* ── 2. 한눈에 ── */
+.cs-glance { padding-top: clamp(64px, 7vw, 104px); }
+.cs-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.cs-stats li { padding: 0 0 0 24px; border-left: var(--hairline) solid var(--line); }
+.cs-stats li:first-child { border-left: 0; padding-left: 0; }
+.cs-stats__value { margin: 0; font-size: clamp(64px, 8vw, 128px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 500; }
+.cs-stats__label { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+.cs-facts { margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--hairline) solid var(--line); }
+.cs-facts > div { padding: 16px 24px 0 0; display: flex; gap: 16px; align-items: baseline; }
+.cs-facts dt { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); min-width: 48px; }
+.cs-facts dd { margin: 0; font-size: 15px; }
 
-/* 2. 개요 카드 */
-.cs-facts {
-  margin: 56px auto 0; max-width: var(--cs-media);
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-}
-.cs-facts dd { margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; }
+/* ── 3. 문제 ── */
+.cs-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.cs-pain { display: flex; flex-direction: column; align-items: stretch; padding: clamp(24px, 3vw, 40px); border-radius: var(--cs-radius); background: var(--cs-panel); }
+.cs-pain__node { padding: 24px; border-radius: 18px; background: #fff; }
+.cs-pain__node p { margin: 10px 0 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 500; word-break: keep-all; }
+.cs-pain__node--dark { background: var(--text); color: #fff; }
+.cs-pain__tag { font-family: var(--font-mono); font-size: var(--fs-label); padding: 3px 8px; border-radius: 999px; background: var(--cs-panel); color: var(--text); }
+.cs-pain__node--dark .cs-pain__tag { background: var(--work); }
+.cs-pain__line { width: 24px; height: 48px; margin: 8px auto; color: var(--muted); }
 
-/* 3. 문제 */
-.cs-pain {
-  margin: 56px auto 0; max-width: 880px;
-  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch;
+/* ── 4. 기준 (검정 띠) ── */
+.cs-dark { margin-top: var(--cs-gap); padding-block: clamp(96px, 10vw, 160px); background: #0c0c0c; color: #fff; overflow: hidden; }
+.cs-dark__inner { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.cs-flow { position: relative; }
+.cs-flow::before { /* 카드 뒤 번짐 */
+  content: ''; position: absolute; inset: -20% -10%; z-index: 0;
+  background: radial-gradient(50% 50% at 50% 40%, color-mix(in srgb, var(--work) 22%, transparent), transparent 70%);
 }
-.cs-pain__arrow { align-self: center; font-size: 24px; color: var(--muted); }
-.cs-pain__text { margin: 0; font-size: 20px; line-height: 1.45; letter-spacing: -0.02em; font-weight: 500; word-break: keep-all; }
-.cs-pain .cs-card:last-child { background: var(--text); color: #fff; border-color: var(--text); }
-.cs-pain .cs-card:last-child .cs-chip { color: #bbb; border-color: #444; }
+.cs-flow__card { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 0.5px #333, 0 30px 80px -20px rgba(0, 0, 0, 0.8); }
+.cs-flow__steps { position: relative; z-index: 1; list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cs-flow__steps::before { content: ''; position: absolute; top: 15px; left: 16px; right: 16px; border-top: 0.5px dashed #666; }
+.cs-flow__steps li { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.cs-flow__no { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--work); color: var(--text); font-family: var(--font-mono); font-size: var(--fs-label); margin-bottom: 8px; }
+.cs-flow__steps strong { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.cs-flow__steps span:last-child { font-size: 14px; color: #a9a9a4; }
 
-.cs-conditions { margin: 32px auto 0; max-width: 880px; }
-.cs-conditions__label { margin: 0 0 12px; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); }
-.cs-conditions ol { list-style: none; margin: 0; padding: 0; border-top: var(--hairline) solid var(--line); }
-.cs-conditions li {
-  display: flex; gap: 24px; padding: 14px 0;
-  border-bottom: var(--hairline) solid var(--line-subtle);
-  font-size: 16px; letter-spacing: -0.01em;
+/* ── 5. 방안 카드 ── */
+.cs-cards { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-cards__item { display: flex; flex-direction: column; height: 100%; padding: 16px 16px 28px; border-radius: var(--cs-radius); background: var(--cs-panel); color: inherit; text-decoration: none; transition: transform 0.25s ease; }
+.cs-cards__item:hover { transform: translateY(-4px); }
+.cs-cards__art {
+  display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; padding: 20px;
+  background: radial-gradient(70% 70% at 50% 100%, color-mix(in srgb, var(--trait) 45%, transparent), transparent 70%), #e8e8e4;
 }
-.cs-conditions li span { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); padding-top: 3px; }
+.cs-cards li:nth-child(2) .cs-cards__art { background: radial-gradient(70% 70% at 50% 100%, color-mix(in srgb, var(--work) 60%, transparent), transparent 70%), #e8e8e4; }
+.cs-cards__art img { width: 100%; height: auto; border-radius: 10px; box-shadow: var(--cs-shadow); }
+.cs-cards__no { margin: 24px 12px 0; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); }
+.cs-cards__title { margin: 8px 12px 0; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; word-break: keep-all; }
+.cs-cards__issue { margin: 8px 12px 0; font-size: 15px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
-/* 4. 기준 + 지도 (검정 띠) */
-.cs-dark {
-  margin-top: var(--cs-gap);
-  padding-block: clamp(120px, 12vw, 180px);
-  background: #0c0c0c;
-  color: #fff;
-}
-.cs-dark .cs-label { border-color: #fff; }
-.cs-dark .cs-lead { color: #c9c9c4; }
-.cs-map { list-style: none; margin: 64px auto 0; padding: 0; max-width: 880px; display: grid; gap: 12px; }
-.cs-map__item {
-  display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 24px;
-  padding: 28px 32px 28px 0;
-  background: #fff; color: var(--text);
-  border-radius: var(--cs-radius);
-  text-decoration: none;
-  transition: transform 0.2s ease;
-}
-.cs-map__item:hover { transform: translateX(4px); }
-.cs-map__no { text-align: center; font-size: 28px; border-right: var(--hairline) solid var(--line-subtle); padding-block: 8px; }
-.cs-map__body { display: flex; flex-direction: column; align-items: flex-start; }
-.cs-map__body .cs-chip { margin-bottom: 10px; }
-.cs-map__title { font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.02em; font-weight: 500; word-break: keep-all; }
-.cs-map__go { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--work); }
-
-/* 5. 개선 방안 */
-.cs-step {
-  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px;
-  font-family: var(--font-mono); font-size: var(--fs-label);
-  padding: 4px 12px 4px 4px; border-radius: 999px; border: var(--hairline) solid var(--line);
-}
-.cs-step span { padding: 3px 8px; border-radius: 999px; background: var(--work); color: var(--text); }
-.cs-problem {
-  margin: 24px 0 0; display: flex; flex-direction: column; gap: 8px; align-items: center;
-  font-size: 15px; line-height: 1.6; color: var(--muted); word-break: keep-all; text-wrap: pretty;
-}
-.cs-problem span { flex: none; font-family: var(--font-mono); font-size: var(--fs-label); padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--text); }
-.cs-section .cs-problem + .cs-lead { margin-top: 12px; }
+/* ── 6. 방안별 (좌우 번갈아) ── */
+.cs-alt { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.cs-alt--flip { grid-template-columns: 7fr 5fr; }
+.cs-alt--flip .cs-alt__text { order: 2; }
+.cs-alt__text { position: sticky; top: 96px; padding-top: 24px; }
+.cs-step { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+.cs-step span { font-family: var(--font-mono); font-size: var(--fs-label); padding: 4px 9px; border-radius: 999px; background: var(--text); color: #fff; }
+.cs-more { margin-top: 28px; border-top: var(--hairline) solid var(--line); }
+.cs-more summary { cursor: pointer; padding: 14px 0; font-family: var(--font-mono); font-size: var(--fs-label); list-style: none; display: flex; justify-content: space-between; }
+.cs-more summary::-webkit-details-marker { display: none; }
+.cs-more summary::after { content: '+'; }
+.cs-more[open] summary::after { content: '−'; }
+.cs-more p { margin: 0 0 12px; font-size: 15px; line-height: 1.62; color: var(--text-body); word-break: keep-all; }
+.cs-more strong { font-weight: 600; color: var(--text); }
+.cs-more__why span { margin-right: 8px; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); }
 
 .cs-shot { margin: 0; }
-.cs-shot--big { margin: 56px auto 0; max-width: var(--cs-media); padding: clamp(16px, 2.4vw, 40px); border-radius: 28px; background: var(--surface); }
-.cs-shot__frame { position: relative; border-radius: 10px; overflow: hidden; }
+.cs-shot__frame { position: relative; overflow: hidden; border-radius: 10px; }
 .cs-shot__frame img { display: block; width: 100%; height: auto; object-fit: cover; }
 .cs-shot__focus { position: absolute; border-radius: 8px; outline: 2px solid var(--brand); box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.45); pointer-events: none; }
-.cs-shot figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); text-align: center; word-break: keep-all; }
-.cs-shot--big figcaption { color: var(--text-body); }
+.cs-shot figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.cs-shot--main { padding: clamp(16px, 2vw, 28px); border-radius: var(--cs-radius); background: var(--cs-panel); }
+.cs-alt__rest { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.cs-alt__rest .cs-shot { padding: 12px; border-radius: 20px; background: var(--cs-panel); }
+.cs-alt__rest .cs-shot__frame img { aspect-ratio: 16 / 10; }
 
-.cs-rest { margin: 16px auto 0; max-width: var(--cs-media); display: grid; gap: 16px; }
-.cs-rest--2 { grid-template-columns: repeat(2, 1fr); }
-.cs-rest--1 { grid-template-columns: 1fr; }
-.cs-rest .cs-shot { padding: 16px; border-radius: 20px; background: var(--surface); }
-.cs-rest .cs-shot__frame img { aspect-ratio: 16 / 10; }
+/* ── 7. 결과 ── */
+.cs-demo { margin: 56px auto 0; padding: clamp(20px, 3vw, 40px); border-radius: 36px; background: radial-gradient(60% 50% at 50% 100%, color-mix(in srgb, var(--trait) 35%, transparent), transparent 70%), var(--cs-panel); }
 
-/* 6. 결과 */
-.cs-numbers { list-style: none; margin: 56px auto 0; padding: 0; max-width: 880px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.cs-numbers .cs-card { min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
-.cs-number { margin: 0; font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
-.cs-demo { margin: 64px auto 0; max-width: var(--cs-media); }
-
-/* 7. 결과물 */
-.cs-outputs { margin: 56px auto 0; max-width: var(--cs-media); display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.cs-outputs .cs-shot { padding: 16px; border-radius: 20px; background: var(--surface); }
+/* ── 8. 그 밖의 화면 ── */
+.cs-outputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cs-outputs .cs-shot { padding: 12px; border-radius: 20px; background: var(--cs-panel); }
 .cs-outputs .cs-shot__frame img { aspect-ratio: 16 / 10; }
 
-/* 8. 회고 */
-.cs-retro { list-style: none; margin: 56px auto 0; padding: 0; max-width: var(--cs-media); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.cs-retro p:last-child { margin: 0; font-size: 16px; line-height: 1.62; color: var(--text-body); word-break: keep-all; }
+/* ── 9. 회고 ── */
+.cs-retro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cs-retro li { padding-top: 16px; border-top: var(--hairline) solid var(--line); }
+.cs-retro__label { margin: 0 0 10px; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--muted); }
+.cs-retro p:last-child { margin: 0; font-size: 15px; line-height: 1.62; color: var(--text-body); word-break: keep-all; }
 
 /* 좁은 화면 */
-@media (max-width: 960px) { .cs-facts { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 760px) {
-  .cs-facts { grid-template-columns: 1fr; }
-  .cs-numbers, .cs-retro, .cs-outputs, .cs-rest--2 { grid-template-columns: 1fr; }
-  .cs-pain { grid-template-columns: 1fr; }
-  .cs-pain__arrow { transform: rotate(90deg); justify-self: center; }
-  .cs-map__item { grid-template-columns: 56px 1fr; padding-right: 20px; }
-  .cs-map__go { display: none; }
-  .cs-problem { flex-direction: column; align-items: center; }
+@media (max-width: 960px) {
+  .cs-split, .cs-dark__inner, .cs-alt, .cs-alt--flip { grid-template-columns: 1fr; }
+  .cs-alt--flip .cs-alt__text { order: 0; }
+  .cs-alt__text { position: static; }
+  .cs-cards, .cs-retro { grid-template-columns: 1fr; }
+  .cs-outputs { grid-template-columns: repeat(2, 1fr); }
 }
-
+@media (max-width: 640px) {
+  .cs-stats, .cs-facts { grid-template-columns: 1fr; }
+  .cs-stats li { border-left: 0; padding: 16px 0 0; border-top: var(--hairline) solid var(--line-subtle); }
+  .cs-float--left { left: -4%; width: 52%; }
+  .cs-float--right { right: -4%; width: 46%; }
+  .cs-flow__steps { grid-template-columns: 1fr; }
+  .cs-flow__steps::before { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cs-map__item { transition: none; }
+  .cs-cards__item { transition: none; }
 }

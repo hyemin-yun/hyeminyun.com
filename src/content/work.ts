@@ -8,7 +8,8 @@ export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 /** 이미지 속 강조 영역 (이미지 크기 대비 %). 이 밖은 어둡게, 안쪽은 라임 선으로 묶고 a, b, c 표시를 달아요 */
 export type Focus = { x: number; y: number; w: number; h: number }
 
-/** 이야기형 케이스 레이아웃 (가운데 한 줄 흐름). 있으면 케이스 페이지를 이 구성으로 그려요 */
+/** 랜딩페이지형 케이스 레이아웃. 있으면 케이스 페이지를 이 구성으로 그려요.
+ *  몇 초만 봐도 제목 · 큰 그림 · 숫자로 이야기가 읽히게, 긴 설명은 "자세히"에 접어 둬요 */
 export type CaseStory = {
   /** 제목 위 작은 글: 제품 · 종류 */
   eyebrow: string
@@ -16,12 +17,19 @@ export type CaseStory = {
   status: string
   /** 무엇을 했는지 말하는 문장형 제목. \n 에서 줄바꿈 */
   headline: string
-  /** 개요 카드 (라벨 · 값 여러 줄) */
-  facts: { label: string; lines: string[]; wide?: boolean }[]
-  problem: { title: string; body: string; cause: string; effect: string; conditions: string[] }
-  /** 기준 한 문장과 개선 방안 지도 */
-  principle: { title: string; body: string }
-  impact: { title: string; body: string; numbers: { value: string; label: string }[] }
+  /** 제목 아래 한 줄 */
+  sub: string
+  /** 히어로 영상 위에 떠 있는 실제 화면 조각 */
+  floats: { src: string; alt: string; pos: 'left' | 'right' | 'bottom' }[]
+  /** 히어로 바로 아래 숫자 */
+  stats: { value: string; label: string }[]
+  facts: { label: string; value: string }[]
+  problem: { title: string; cause: string; effect: string }
+  /** 기준 한 문장과 그 흐름 (검정 띠) */
+  principle: { title: string; image: { src: string; alt: string }; steps: { title: string; text: string }[] }
+  /** 개선 방안 한 줄 요약 (decisions 순서). **굵게** */
+  solutions: { short: string; thumb: string }[]
+  impact: { title: string; body: string }
 }
 
 export type WorkCase = {
@@ -268,31 +276,43 @@ export const WORK: WorkCase[] = [
       eyebrow: 'Cocode IDE · 데스크톱 앱',
       status: '2026.10 출시',
       headline: '코드를 몰라도\nAI에게 앱을 맡길 수 있는 IDE',
+      sub: '말로 앱을 만들고 AI 에이전트가 코드를 고치는 데스크톱 앱. 서비스 기획과 UX·UI 디자인을 맡았습니다.',
+      floats: [
+        { src: '/media/ide-float-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', pos: 'left' },
+        { src: '/media/ide-float-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', pos: 'right' },
+      ],
+      stats: [
+        { value: '185', label: '권한별 화면' },
+        { value: '3', label: 'Free · Pro · Admin 권한' },
+        { value: '40+', label: '예외 상태' },
+      ],
       facts: [
-        { label: 'Role', lines: ['서비스 기획', 'UX·UI 디자인'] },
-        { label: 'Team', lines: ['Product Designer 1', 'Software Engineer 1'] },
-        { label: 'Period', lines: ['2026.10 출시'] },
-        { label: 'Scope', lines: ['권한별 화면 185개', '예외 상태 40여 개'] },
+        { label: 'Role', value: '서비스 기획 · UX·UI 디자인' },
+        { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
+        { label: 'Period', value: '2026.10 출시' },
       ],
       problem: {
         title: '에이전트가 무엇을 바꾸는지\n보이지 않는 화면',
-        body: '코드를 모르는 사업자는 AI 에이전트가 파일을 고쳐도 무엇이 바뀌었는지 알 수 없습니다. 결과를 확인할 방법이 없으니 앱 수정을 믿고 맡기기 어려웠습니다.',
         cause: '에이전트가 무엇을 바꾸는지 화면에 보이지 않음',
         effect: '코드를 모르는 사업자가 앱 수정을 믿고 맡기기 어려움',
-        conditions: ['기존 기능은 유지', '외부 에이전트 4종과 모델 공급자 연결', '가격이 정해지기 전에 결제 흐름 설계'],
       },
       principle: {
-        title: '바꾸기 전에 보여 주고 묻는다',
-        body: '이 기준 하나로 에이전트 작업, 업그레이드 안내, 작업 공간 배치를 다시 설계했습니다.',
-      },
-      impact: {
-        title: '세 권한을 하나의 구조로',
-        body: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계해 2026년 10월에 출시했습니다.',
-        numbers: [
-          { value: '185', label: '권한별 화면' },
-          { value: '3', label: '권한 Free · Pro · Admin' },
-          { value: '40+', label: '예외 상태' },
+        title: '바꾸기 전에\n보여 주고 묻는다',
+        image: { src: '/media/ide-float-approval.jpg', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드' },
+        steps: [
+          { title: '보여 주기', text: '바뀔 파일과 내용' },
+          { title: '묻기', text: '허용 · 변경 보기 · 거절' },
+          { title: '바꾸기', text: '허락받은 뒤에만' },
         ],
+      },
+      solutions: [
+        { short: '파일을 바꾸기 전에 **바뀔 내용을 보여 주고 허락을 받습니다**.', thumb: '/media/ide-float-resumed.jpg' },
+        { short: '쓸 수 없는 기능은 숨기고, **필요한 순간에만 업그레이드를 안내합니다**.', thumb: '/media/ide-float-limit.jpg' },
+        { short: '**창 너비마다 열리는 패널과 최소 너비를 정해** 편집기가 좁아지지 않게 했습니다.', thumb: '/media/ide-panel-preview.jpg' },
+      ],
+      impact: {
+        title: '같은 홈, 세 권한',
+        body: 'Free, Pro, Admin 세 권한의 화면을 하나의 구조로 설계했습니다.',
       },
     },
     annotated: true,
