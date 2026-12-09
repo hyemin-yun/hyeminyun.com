@@ -175,7 +175,7 @@ export function CaseStory({ item, demo, outputs }: { item: WorkCase; demo?: Reac
         <section className="cs-section page-pad" aria-labelledby="cs-impact">
           <Label>Impact</Label>
           <h2 id="cs-impact" className="h1 cs-title">{rich(s.impact.title)}</h2>
-          <p className="body-m muted cs-lead">{rich(s.impact.body)}</p>
+          <p className="body-l cs-impact__desc">{rich(s.impact.body)}</p>
           {stats.length > 0 && <StoryNums stats={stats} />}
           {extraResults.length > 0 && (
             <ul className="cs-results">

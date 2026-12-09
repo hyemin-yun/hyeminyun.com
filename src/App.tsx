@@ -11,6 +11,7 @@ import {
   WorkIndexPage,
 } from './pages/SubPages'
 import './styles/site.css'
+import './styles/case-v12.css'
 
 // 페이지를 옮기면 맨 위에서 시작하게 (SPA는 기본으로 스크롤 위치를 유지해서)
 function ScrollToTop() {

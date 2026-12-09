@@ -532,7 +532,7 @@ export function CasePage() {
             )}
           </div>
           <dl className="meta-table">
-            {item.meta.map((m) => (
+            {item.meta.filter((m) => m.label !== 'What I did').map((m) => (
               <div key={m.label} className="meta-table__row">
                 <dt className="mono-s muted">{m.label}</dt>
                 <dd className={`body-s${m.unconfirmed ? ' accent' : ''}`}>{metaItems(m.value)}</dd>
@@ -827,7 +827,6 @@ export function ToolPage() {
         </header>
         {tool.video && (
           <section className="page-pad tool-video" aria-labelledby="tool-video-title">
-            <p className="mono-l muted">In Figma · 실제로 쓰는 모습</p>
             <h2 id="tool-video-title" className="sr-only">Figma에서 쓰는 모습</h2>
             <div className="case-stage tool-video__stage">
               <PointVideo src={tool.video.src} poster={tool.video.poster} label={tool.video.label} width={tool.video.width} height={tool.video.height} />
@@ -860,6 +859,7 @@ export function ToolPage() {
               decision: d.decision,
               why: d.why,
               shots: d.figure.images,
+              diagram: d.diagram,
               extra: (
                 <>
                   {d.figure.cards?.map((c) => (
@@ -890,6 +890,7 @@ export function ToolPage() {
               <div className="tool-end__result">
                 <p className="mono-l muted">Result · 결과</p>
                 <p className="h1">{nb(tool.result)}</p>
+                {tool.resultDetail && <p className="body-l tool-end__desc">{nb(tool.resultDetail)}</p>}
               </div>
             )}
             {tool.checklist && (

@@ -1,0 +1,122 @@
+/* 케이스·도구 상세 v12 (Figma "Case detail v12" 12/9 확정분).
+   히어로 글줄·내비는 기존 여백(80), 히어로 판은 화면 끝까지, 그 아래 본문·Contact는 1040 칼럼(1440에서 여백 200).
+   글자: 제목 32 (행간 140%), 리드 20 (행간 160%), 본문 16 그대로. */
+
+.case-page,
+.case-page ~ .contact {
+  --body-margin: max(var(--page-margin), calc((100% - 1040px) / 2));
+}
+
+/* ── 본문 칼럼 ── */
+.case-page .cs-section,
+.case-page .overview,
+.case-page .tool-end,
+.case-page .tool-back,
+.case-page .tool-try,
+.case-page ~ .contact { padding-inline: var(--body-margin); }
+.case-page .next-case { margin-inline: var(--body-margin); }
+
+/* ── 히어로 ── */
+.case-page .display { font-size: clamp(44px, 8.34vw, 120px); }
+.case-page .case-hero-media,
+.case-page .tool-video,
+.case-page > .page-pad:has(> .tool-hero) { padding-inline: 0; }
+/* 판 1440×720 (2:1), 화면 끝까지. 브라우저 목업은 위 86, 폭 1014, 아래 붙임 */
+.case-page .case-visual { height: auto; aspect-ratio: 2 / 1; margin-bottom: 40px; border-radius: 0; }
+.case-page .case-stage { padding: 5.97% 14.79% 0; }
+.case-page .case-stage .browser-mock { max-width: none; }
+/* 폰 영상은 판 안에 맞춰 넣어요 */
+.case-page .case-stage--phone { padding: 0; align-items: stretch; }
+.case-page .case-stage--phone .browser-mock { width: 100%; height: 100%; }
+.case-page .case-stage--phone .case-video { height: 100%; aspect-ratio: auto; object-fit: contain; background: transparent; }
+/* 도구: 상단 그림·사용 영상도 같은 판 */
+.case-page .tool-hero { aspect-ratio: 2 / 1; display: flex; align-items: center; justify-content: center; background: #ededed; }
+.case-page .tool-hero img { width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.case-page .tool-video { margin-top: 0; gap: 0; }
+.case-page .tool-video > p { display: none; }
+.case-page .tool-video__stage { margin: 0 0 40px; aspect-ratio: 2 / 1; padding: 4% 0; border-radius: 0; align-items: center; }
+.case-page .tool-video__stage video { width: auto; height: 100%; max-width: 90%; }
+
+/* ── 개요: 라벨 위, 왼쪽 소개 · 오른쪽 메타 ── */
+.case-page .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 58px; row-gap: 24px; padding-bottom: 0; }
+.case-page .overview > .mono-l { grid-column: 1 / -1; }
+.case-page .overview .meta-table dd { max-width: 70%; }
+.case-page .overview .body-m.muted { color: #6e6e69; }
+
+/* ── 제목·리드 ── */
+.case-page .cs .cs-title,
+.case-page .cs-title { max-width: 1040px; font-size: clamp(26px, 2.23vw, 32px); line-height: 1.4; letter-spacing: -0.02em; }
+.case-page .body-l { line-height: 1.6; }
+.case-page .cs-problem { column-gap: 58px; }
+.case-page .cs-problem__side { padding-top: 37px; }
+.case-page .cs-constraints { margin-top: 59px; }
+
+/* ── 세 칸: 칸 사이 32, 라벨 바로 아래 글 ── */
+.case-page .cs .cs-cells { margin-top: 47px; gap: 32px; }
+.case-page .decision__cell { gap: 14px; padding-top: 13px; }
+
+/* ── 결과: 강조 문장 + 설명 ── */
+.case-page .cs-impact__desc { margin-top: 21px; max-width: 664px; color: var(--text-body); }
+.case-page .cs-nums__value { font-size: clamp(40px, 3.9vw, 56px); }
+.case-page .next-case__link.display-sm { font-size: clamp(36px, 4.45vw, 64px); }
+.case-page .cs .cs-retro__quote { font-size: clamp(20px, 1.67vw, 24px); }
+
+/* 도구 결과: 왼쪽 라벨·강조·설명, 오른쪽 배운 점 */
+.case-page .tool-end { grid-template-columns: 664px minmax(0, 1fr); column-gap: 45px; align-items: start; margin-top: var(--space-section); }
+.case-page .tool-end__result { gap: 0; }
+.case-page .tool-end__result > .mono-l { margin-bottom: 13px; }
+.case-page .tool-end__result .h1 { font-size: clamp(26px, 2.23vw, 32px); line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
+.case-page .tool-end__desc { margin-top: 21px; color: var(--text-body); }
+.case-page .tool-end__retro { margin-top: 54px; gap: 14px; }
+.case-page .tool-back { margin-top: 94px; }
+
+/* ── Contact (케이스·도구 페이지) ── */
+.case-page ~ .contact .contact__intro { grid-template-columns: 339px minmax(0, 1fr); }
+.case-page ~ .contact .contact__row { grid-template-columns: 368px minmax(0, 1fr); }
+.case-page ~ .contact .h1 { font-size: clamp(28px, 2.78vw, 40px); }
+
+/* ── 도식: 상태 색 보정 전후 ── */
+.dg-swatches { display: flex; align-items: center; justify-content: center; gap: 72px; }
+.dg-swatches__group { display: grid; gap: 16px; }
+.dg-swatches__group .dg-cap { margin: 0; }
+.dg-swatches__chips { display: flex; gap: 12px; }
+.dg-swatch { display: grid; gap: 8px; margin: 0; }
+.dg-swatch i { display: block; width: 120px; height: 120px; border-radius: 12px; }
+.dg-swatch span { font-size: 14px; color: #2a2a2a; }
+.dg-swatch small { font-size: 12px; color: var(--cs-ink-2, #8a8c8a); }
+.dg-swatches__note { margin: 0; font-size: 14px; color: #2a2a2a; }
+.dg-swatches__arrow { font-size: 24px; color: var(--cs-ink-2, #8a8c8a); }
+
+/* ── 도식: 두 줄 프로세스 (IDE 원칙) ── */
+.dg-approval__grid { display: grid; grid-template-columns: auto 72px auto minmax(150px, auto) auto; padding-right: 160px; grid-template-rows: auto auto auto; align-items: center; justify-content: start; }
+.dg-approval__grid > .dg-node { grid-row: 1; white-space: nowrap; }
+.dg-approval__grid > .dg-edge { grid-row: 1; min-width: 0; }
+.dg-approval__grid > .dg-edge { padding-inline: 12px; }
+.dg-approval__down { grid-row: 2; grid-column: 5; position: relative; justify-self: center; display: block; }
+.dg-approval__down .dg-down { height: 46px; }
+.dg-approval__down .dg-edge__chip { position: absolute; left: 10px; top: 12px; white-space: nowrap; }
+.dg-approval__r2 { grid-row: 3; grid-column: 5; justify-self: center; position: relative; display: flex; }
+.dg-approval__tail { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); display: flex; align-items: center; }
+.dg-approval__tail .dg-edge { width: 72px; flex: none; }
+.dg-approval__tail .dg-node { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .case-page .overview { grid-template-columns: minmax(0, 1fr); }
+  .case-page .tool-end { grid-template-columns: minmax(0, 1fr); }
+  .case-page .tool-end__retro { margin-top: 32px; }
+  .case-page ~ .contact .contact__intro,
+  .case-page ~ .contact .contact__row { grid-template-columns: minmax(0, 1fr); }
+  .dg-swatches { flex-direction: column; gap: 32px; }
+  .dg-approval__grid { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 0; }
+  .dg-approval__grid > .dg-edge { width: 1px; height: 14px; min-width: 0; padding: 0; margin-left: 24px; }
+  .dg-approval__grid > .dg-edge .dg-edge__chip { position: absolute; left: 12px; }
+  .dg-approval__down { margin-left: 24px; }
+  .dg-approval__r2 { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .dg-approval__tail { position: static; transform: none; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .dg-approval__tail .dg-edge { width: 1px; min-width: 0; height: 14px; margin-left: 24px; }
+  .dg-approval__tail .dg-edge .dg-edge__chip { position: absolute; left: 12px; }
+}
+
+/* ── Work 페이지: 카드 제목 30, 구역 제목 24 (Figma v12) ── */
+.wk .wk-main__title { font-size: clamp(24px, 2.08vw, 30px); line-height: 1.3; }
+.wk .wk-head .h2 { font-size: clamp(20px, 1.67vw, 24px); }

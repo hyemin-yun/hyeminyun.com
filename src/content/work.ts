@@ -1,4 +1,14 @@
-import type { DiagramKey } from '../components/CaseDiagrams'
+/** 케이스 도식 이름. 그림은 components/CaseDiagrams.tsx의 DIAGRAMS에 있어요 */
+export type DiagramKey =
+  | 'approval'
+  | 'gen-status'
+  | 'coui-pipeline'
+  | 'coui-gate'
+  | 'coui-rules'
+  | 'bottari-journey'
+  | 'erp-steps'
+  | 'norric-priority'
+  | 'norric-recipient'
 // 케이스(작업) 데이터. 문구는 Figma "Wireframe v0.4 · 실제 화면"에서 그대로 옮겼어요.
 // 아직 확인이 안 된 값은 지어내지 않고 TBD(확인 필요)로 둬요. 화면에는 빨간 글씨로 보여요.
 
@@ -79,6 +89,8 @@ export type WorkCase = {
     options?: string
     decision: string
     why?: string
+    /** 그림 대신(또는 함께) 넣는 도식 */
+    diagram?: DiagramKey
     figure: {
       caption: string
       images: { src: string; alt: string; caption?: string; aspect?: string; focus?: Focus }[]
@@ -154,9 +166,9 @@ export const WORK: WorkCase[] = [
         diagram: 'coui-pipeline',
       },
       solutions: [
-        { title: '하나라도 빠지면\n==반영이 아니다==', diagram: 'coui-gate' },
+        { title: '하나라도 빠지면 ==반영이 아니다==', diagram: 'coui-gate' },
         { title: '==안쪽 부품부터== 바꾸는 순서' },
-        { title: '사람, 코드, 에이전트가\n==같은 규칙==을 본다', diagram: 'coui-rules' },
+        { title: '사람, 코드, 에이전트가 ==같은 규칙==을 본다', diagram: 'coui-rules' },
         { title: '목표 대비에서 ==거꾸로 계산한== 색' },
       ],
       impact: {
@@ -306,7 +318,7 @@ export const WORK: WorkCase[] = [
       },
       solutions: [
         { title: '==몰래 바뀌지 않는== 에이전트' },
-        { title: '==막히는 순간에== 보이는\n업그레이드 안내' },
+        { title: '==막히는 순간에== 보이는 업그레이드 안내' },
         { title: '창 폭에 따라 ==알아서 접히는== 패널' },
       ],
       impact: {
@@ -447,7 +459,7 @@ export const WORK: WorkCase[] = [
       solutions: [
         { title: '==안전한 곳부터== 보여 주는 만날 장소' },
         { title: '대화 안에서 ==먼저 알리는== 위험' },
-        { title: '번호 대신\n==배지와 후기==로 쌓는 신뢰' },
+        { title: '번호 대신 ==배지와 후기==로 쌓는 신뢰' },
         { title: '보라는 ==심볼과 강조에만==' },
       ],
       impact: {

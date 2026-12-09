@@ -1,4 +1,6 @@
-import { Fragment } from 'react'
+import { Fragment, type JSX } from 'react'
+import type { DiagramKey } from '../content/work'
+export type { DiagramKey }
 
 /* 케이스 도식. 연한 면 위에 노드와 연결선만으로 흐름을 보여 줘요.
    색은 케이스 색(--brand) 하나: 핵심 노드와 핵심 단계에만 써요.
@@ -52,18 +54,55 @@ function Process({ label, aria, items }: { label: string; aria: string; items: [
 
 /* ════ Cocode IDE ════ */
 
+/* 두 줄: 요청 → 보여 주기 → 고르기, 허용하면 아래로 → 반영 → 미리보기 */
 const Approval = () => (
-  <Process
-    label="Process"
-    aria="말로 수정을 요청하면 바뀔 파일을 보여 주고, 허용 변경 보기 거절 중에 고르게 한 뒤, 허락받은 뒤에만 반영해 미리보기에서 확인하는 흐름"
-    items={[
-      [{ text: '말로 수정 요청', tone: 'start' }, ''],
-      [{ text: '바뀔 파일 보여 주기', tone: 'key' }, '파일 3개 · +18 −2'],
-      [{ text: '허용 · 변경 보기 · 거절', tone: 'key' }, '허용하면'],
-      [{ text: '반영', tone: 'step' }, '바로'],
-      [{ text: '미리보기에서 확인', tone: 'end' }],
-    ]}
-  />
+  <figure className="dg dg-approval" role="img" aria-label="말로 수정을 요청하면 바뀔 파일을 보여 주고, 허용 변경 보기 거절 중에 고르게 한 뒤, 허락받은 뒤에만 반영해 미리보기에서 확인하는 흐름">
+    <p className="dg-cap">Process</p>
+    <div className="dg-approval__grid">
+      <N n={{ text: '말로 수정 요청', tone: 'start' }} />
+      <span className="dg-edge" aria-hidden="true" />
+      <N n={{ text: '바뀔 파일 보여 주기', tone: 'key' }} />
+      <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">파일 3개 · +18 −2</span></span>
+      <N n={{ text: '허용 · 변경 보기 · 거절', tone: 'key' }} />
+      <span className="dg-approval__down" aria-hidden="true">
+        <span className="dg-down" />
+        <span className="dg-edge__chip">허용하면</span>
+      </span>
+      <span className="dg-approval__r2">
+        <N n={{ text: '반영', tone: 'step' }} />
+        <span className="dg-approval__tail">
+          <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">바로</span></span>
+          <N n={{ text: '미리보기에서 확인', tone: 'end' }} />
+        </span>
+      </span>
+    </div>
+  </figure>
+)
+
+/* 제너레이터 02: 보정 전·후 색 칩 */
+function Swatch({ name, hex }: { name: string; hex: string }) {
+  return (
+    <span className="dg-swatch">
+      <i style={{ background: hex }} />
+      <span>{name}</span>
+      <small>{hex}</small>
+    </span>
+  )
+}
+const GenStatus = () => (
+  <figure className="dg dg-swatches" role="img" aria-label="보정 전에는 브랜드 색 #1352AA와 정보 색 600 #006ED1의 색차가 15 미만이라 비슷하다. 보정 후에는 정보 색의 색상각을 20도 옮겨 #007CAC가 되고 색차는 15.6이 된다">
+    <span className="dg-swatches__group">
+      <span className="dg-cap">보정 전</span>
+      <span className="dg-swatches__chips"><Swatch name="브랜드 색" hex="#1352AA" /><Swatch name="info 600" hex="#006ED1" /></span>
+      <span className="dg-swatches__note">색차 15 미만</span>
+    </span>
+    <span className="dg-swatches__arrow" aria-hidden="true">→</span>
+    <span className="dg-swatches__group">
+      <span className="dg-cap">보정 후</span>
+      <span className="dg-swatches__chips"><Swatch name="브랜드 색" hex="#1352AA" /><Swatch name="info 600" hex="#007CAC" /></span>
+      <span className="dg-swatches__note">색상각 −20° · 색차 15.6</span>
+    </span>
+  </figure>
 )
 
 /* ════ CoUI ════ */
@@ -249,6 +288,7 @@ const NorricRecipient = () => (
 
 export const DIAGRAMS = {
   approval: Approval,
+  'gen-status': GenStatus,
   'coui-pipeline': CouiPipeline,
   'coui-gate': CouiGate,
   'coui-rules': CouiRules,
@@ -256,8 +296,7 @@ export const DIAGRAMS = {
   'erp-steps': ErpSteps,
   'norric-priority': NorricPriority,
   'norric-recipient': NorricRecipient,
-} as const
-export type DiagramKey = keyof typeof DIAGRAMS
+} satisfies Record<DiagramKey, () => JSX.Element>
 
 export function Diagram({ k }: { k: DiagramKey }) {
   const C = DIAGRAMS[k]
