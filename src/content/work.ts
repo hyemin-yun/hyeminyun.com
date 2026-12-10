@@ -683,7 +683,7 @@ export const WORK: WorkCase[] = [
       stats: [{ value: '6 → 3', label: '상품 하나를 처리하는 단계', note: '설계 기준' }],
       problem: {
         title: '끊기는 매장 업무를\n한 흐름으로 이을 수 있을까',
-        body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다.',
+        body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자에게 입고, 재고 확인, 폐기는 하나로 이어지는 일이었지만, 메뉴가 나뉘어 있어 여러 화면을 오가야 했습니다.',
       },
       solutions: [null, { diagram: 'erp-steps' }],
       impact: {
@@ -709,7 +709,7 @@ export const WORK: WorkCase[] = [
     context: {
       heading: '끊기는 매장 업무를\n==한 흐름으로== 이을 수 있을까',
       pain: { cause: 'Web ERP의 기능별 메뉴를 모바일에 그대로 옮김', effect: '한 업무를 끝내려고 여러 화면을 오가야 함' },
-      body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자는 입고, 재고 확인, 폐기를 이어서 하는데 메뉴가 기능별로 나뉘어 있어, 업무 하나에도 여러 화면을 오가야 했습니다.',
+      body: '기존 Mobile ERP는 Web ERP의 기능별 메뉴를 그대로 옮긴 구조였습니다. 운영자에게 입고, 재고 확인, 폐기는 하나로 이어지는 일이었지만, 메뉴가 나뉘어 있어 여러 화면을 오가야 했습니다.',
       constraintsLabel: 'Heard from ops · 운영팀에게 들은 것',
       constraints: [
         { id: '01', text: '모바일에서는 상품 등록을 가장 많이 함' },
