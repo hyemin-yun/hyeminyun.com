@@ -445,7 +445,6 @@ export const WORK: WorkCase[] = [
     story: {
       stats: [
         { value: '106', label: '화면', note: '모바일 앱과 운영 콘솔' },
-        { value: '727', label: '화면 연결', note: '끊긴 연결 0' },
         { value: '4', label: '화면 모드', note: 'Light · Dark · 고대비 Light · 고대비 Dark' },
       ],
       problem: {
@@ -464,8 +463,8 @@ export const WORK: WorkCase[] = [
         { title: '보라는 ==심볼과 강조에만==' },
       ],
       impact: {
-        title: '화면 106개를 ==끊김 없이== 연결',
-        body: '하나의 브랜드 규칙으로 앱과 운영 콘솔 화면 106개를 만들고 727개 연결로 이었습니다. 디자이너 없이 AI로만 만든 첫 화면도 다시 설계했습니다.',
+        title: '하나의 브랜드 규칙으로 만든 ==화면 106개==',
+        body: '하나의 브랜드 규칙으로 앱과 운영 콘솔 화면 106개를 만들었습니다. 디자이너 없이 AI로만 만든 첫 화면도 다시 설계했습니다.',
       },
     },
     annotated: true,
