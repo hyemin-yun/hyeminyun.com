@@ -881,7 +881,7 @@ export const WORK: WorkCase[] = [
     org: 'Norric',
     highlight: '10 triggers',
     overviewLead:
-      '기관투자자의 실사 질의서(DDQ)를 여러 사람이 함께 작성하는 뉴욕 기반 SaaS에서 ==협업 알림과 편집 기록 규칙==을 설계했습니다.',
+      'Norric은 기관투자자의 실사 질의서(DDQ)를 팀이 함께 작성하는 B2B SaaS입니다. 이 서비스에서 ==협업 알림과 편집 기록 규칙==을 설계했습니다.',
     meta: [
       { label: 'Period', value: '2026.02 ~ 2026.04' },
       { label: 'Team', value: 'Product Designer 2 · Frontend 2' },
