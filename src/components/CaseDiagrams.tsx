@@ -339,16 +339,42 @@ const NorricPriority = () => (
   />
 )
 
+/* 노릭 02: 같은 댓글 하나, 전에는 참여자 모두 / 바꾼 뒤에는 다음 행동이 필요한 사람만 (인원은 예시) */
+const PEOPLE = ['A', 'B', 'C', 'D', 'E', 'F']
+const AFTER: Record<string, string> = { B: '담당자', D: '멘션된 사람', F: '스레드 참여자' }
+function People({ who }: { who: 'all' | 'some' }) {
+  return (
+    <ul className="nr-people">
+      {PEOPLE.map((p) => {
+        const on = who === 'all' || p in AFTER
+        return (
+          <li key={p} className={on ? 'is-on' : ''}>
+            <span className="nr-avatar">{p}{on && <i className="nr-bell" />}</span>
+            {who === 'some' && on && <span className="nr-role">{AFTER[p]}</span>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 const NorricRecipient = () => (
-  <Branch
-    aria="받는 사람은 다음 행동이 필요한 사람이다. 댓글은 그 질문의 담당자, 멘션은 멘션된 사람, 답글은 스레드에 참여한 사람에게만 간다"
-    root={{ text: '받는 사람 = 다음 행동이 필요한 사람', tone: 'key' }}
-    branches={[
-      { when: '댓글', node: { text: '그 질문의 담당자' } },
-      { when: '멘션', node: { text: '멘션된 사람' } },
-      { when: '답글', node: { text: '스레드에 참여한 사람' } },
-    ]}
-  />
+  <figure className="dg dg-recipients" role="img" aria-label="같은 댓글 하나에 대해, 처음에는 프로젝트 참여자 모두가 알림을 받았고, 바꾼 뒤에는 담당자, 멘션된 사람, 스레드 참여자처럼 다음 행동이 필요한 사람만 받는다. 인원은 예시">
+    <div className="nr-col">
+      <p className="dg-cap">처음 생각</p>
+      <span className="nr-event">새 댓글</span>
+      <span className="nr-fan" aria-hidden="true" />
+      <People who="all" />
+      <p className="nr-note">프로젝트 참여자 모두에게 알림</p>
+    </div>
+    <span className="dg-swatches__arrow" aria-hidden="true">→</span>
+    <div className="nr-col">
+      <p className="dg-cap dg-cap--key">바꾼 규칙</p>
+      <span className="nr-event">새 댓글</span>
+      <span className="nr-fan" aria-hidden="true" />
+      <People who="some" />
+      <p className="nr-note">다음 행동이 필요한 사람에게만</p>
+    </div>
+  </figure>
 )
 
 export const DIAGRAMS = {
