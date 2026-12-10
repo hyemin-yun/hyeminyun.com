@@ -110,7 +110,7 @@ export function StorySolution({ s, label, id }: { s: StoryItem; label: string; i
         <div className="cs-shots">
           <Shot img={main} big />
           {rest.length > 0 && (
-            <div className="cs-shots__rest" style={{ '--cols': 3 } as CSSProperties}>
+            <div className="cs-shots__rest" style={{ '--cols': Math.min(rest.length, 3) } as CSSProperties}>
               {rest.map((img) => <Shot key={img.src} img={img} />)}
             </div>
           )}
