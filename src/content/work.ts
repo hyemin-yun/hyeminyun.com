@@ -237,6 +237,7 @@ export const WORK: WorkCase[] = [
         decision: '**같은 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 똑같이 두었습니다**. Figma에서 바뀐 값은 직접 만든 스킬(cc-coui-sync)이 찾아 작업 이슈로 만들고, 사람이 확인한 뒤에 코드에 넣습니다.',
         figure: {
           caption: 'Fig. 03  규칙을 두는 세 곳',
+          side: true,
           images: [],
           after: [
             { src: '/media/coui-rules.jpg', alt: '기여 가이드의 규칙 섹션. 브랜치, 네이밍, 토큰, API 대칭, 검증, deprecation 규칙은 엔지니어링 규칙 인덱스 .claude/rules/README.md에 있습니다', caption: '강제 규칙: 사람과 에이전트가 함께 보는 규칙 인덱스' },
