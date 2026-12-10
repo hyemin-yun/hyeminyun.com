@@ -31,27 +31,6 @@ function Lines({ n }: { n: number }) {
 
 /* ── 공용 틀 ── */
 
-/** 가로 한 줄 프로세스. edge는 다음 노드로 가는 선 위 칩 */
-function Process({ label, aria, items }: { label: string; aria: string; items: [Node, string?][] }) {
-  return (
-    <figure className="dg dg-process" role="img" aria-label={aria}>
-      <p className="dg-cap">{label}</p>
-      <div className="dg-row">
-        {items.map(([n, edge]) => (
-          <Fragment key={n.text}>
-            <N n={n} />
-            {edge !== undefined && (
-              <span className="dg-edge" aria-hidden="true">
-                {edge && <span className="dg-edge__chip">{edge}</span>}
-              </span>
-            )}
-          </Fragment>
-        ))}
-      </div>
-    </figure>
-  )
-}
-
 /* ════ Cocode IDE ════ */
 
 /* 두 줄: 요청 → 보여 주기 → 고르기, 허용하면 아래로 → 반영 → 미리보기 */
@@ -172,19 +151,58 @@ const GenStatus = () => (
 
 /* ════ CoUI ════ */
 
-const CouiPipeline = () => (
-  <Process
-    label="Pipeline"
-    aria="디자인 결정을 이슈에 명세로 남기고, 코드에 머지하면 Figma 캔버스가 코드에서 다시 만들어지고, 디자이너가 확인한 뒤 라이브러리로 게시하는 흐름"
-    items={[
-      [{ text: '이슈에 명세', tone: 'start' }, ''],
-      [{ text: '코드 머지', tone: 'key', sub: '값의 기준' }, '자동 생성'],
-      [{ text: 'Figma 캔버스', tone: 'step' }, '웹 · Flutter 대조'],
-      [{ text: '디자이너 확인', tone: 'key' }, ''],
-      [{ text: '라이브러리 게시', tone: 'end' }],
-    ]}
-  />
-)
+/* 원칙: 코드 한 곳의 값이 Figma 캔버스·웹·Flutter로 똑같이 나가고, 디자이너가 확인해 게시.
+   박스 이름 대신 실제로 움직이는 값(예시: 버튼 반경 8)을 보여 줘요. */
+function MiniBtn() {
+  return <span className="dgx-btn">저장</span>
+}
+
+function CouiPipeline() {
+  return (
+    <figure className="dg dgx dgx-pipe" role="img" aria-label="예시로 버튼 반경 8을 이슈에 명세로 남기고, 코드에 머지하면 그 값으로 Figma 캔버스, 웹, Flutter 화면이 같은 모습으로 만들어진다. 디자이너가 세 화면을 대조해 확인한 뒤 라이브러리로 게시한다">
+      <p className="dg-cap">Pipeline <span className="dgx-eg">예시: 버튼 반경 8</span></p>
+      <div className="dgx-pipe__row">
+        <div className="dgx-step">
+          <div className="dgx-card dgx-issue">
+            <p className="dgx-issue__head"><i aria-hidden="true" />이슈 · Button</p>
+            <p className="dgx-issue__spec">반경 <b>8</b> · 높이 32</p>
+          </div>
+          <p className="dgx-step__label"><span>1</span>이슈에 명세</p>
+        </div>
+        <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">머지</span></span>
+        <div className="dgx-step">
+          <div className="dgx-card dgx-code">
+            <code className="is-cm">// Button</code>
+            <code><span className="dgx-code__k">radius</span>: <b>8</b>,</code>
+          </div>
+          <p className="dgx-step__label is-key"><span>2</span>코드 = 값의 기준</p>
+        </div>
+        <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">자동 생성</span></span>
+        <div className="dgx-step">
+          <div className="dgx-surfaces">
+            {['Figma 캔버스', '웹', 'Flutter'].map((t) => (
+              <div key={t} className="dgx-surface">
+                <span className="dgx-surface__tag">{t}</span>
+                <MiniBtn />
+              </div>
+            ))}
+          </div>
+          <p className="dgx-step__label"><span>3</span>세 화면이 같은지 대조</p>
+        </div>
+        <span className="dg-edge" aria-hidden="true" />
+        <div className="dgx-step">
+          <div className="dgx-done">
+            <span className="dgx-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5" /></svg>
+            </span>
+            <span className="dgx-pill">라이브러리 게시</span>
+          </div>
+          <p className="dgx-step__label is-key"><span>4</span>디자이너 확인 후 게시</p>
+        </div>
+      </div>
+    </figure>
+  )
+}
 
 /* 01: 다섯 조건 → 반영 / 미반영 */
 function CouiGate() {
@@ -235,16 +253,35 @@ function CouiRules() {
           ))}
         </div>
       </div>
-      <div className="dg-sub">
-        <p className="dg-cap">Figma에서 값을 고치면</p>
-        <div className="dg-row">
-          <N n={{ text: 'Figma 수정', tone: 'start' }} />
-          <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">찾기</span></span>
-          <N n={{ text: 'cc-coui-sync', tone: 'key', sub: '직접 만든 스킬' }} />
-          <span className="dg-edge" aria-hidden="true" />
-          <N n={{ text: '작업 이슈' }} />
+      <div className="dg-sub dgx dgx-sync">
+        <p className="dg-cap">Figma에서 값을 고치면 <span className="dgx-eg">예시: 카드 반경 12 → 16</span></p>
+        <div className="dgx-pipe__row">
+          <div className="dgx-step">
+            <div className="dgx-card dgx-figma">
+              <span className="dgx-figma__shape" aria-hidden="true" />
+              <span className="dgx-figma__val">반경 <s>12</s> <b>16</b></span>
+            </div>
+            <p className="dgx-step__label"><span>1</span>Figma에서 수정</p>
+          </div>
+          <span className="dg-edge dgx-edge--tall" aria-hidden="true">
+            <span className="dgx-skill">cc-coui-sync<small>직접 만든 스킬이 차이를 찾음</small></span>
+          </span>
+          <div className="dgx-step">
+            <div className="dgx-card dgx-issue">
+              <p className="dgx-issue__head"><i aria-hidden="true" />이슈 · Figma와 코드가 다름</p>
+              <p className="dgx-issue__spec">Card 반경 12 → <b>16</b></p>
+            </div>
+            <p className="dgx-step__label"><span>2</span>작업 이슈로 남김</p>
+          </div>
           <span className="dg-edge" aria-hidden="true"><span className="dg-edge__chip">사람 확인</span></span>
-          <N n={{ text: '코드에 반영', tone: 'end' }} />
+          <div className="dgx-step">
+            <div className="dgx-card dgx-code dgx-diff">
+              <code className="is-cm">// Card</code>
+              <code className="is-del">− radius: 12,</code>
+              <code className="is-add">+ radius: <b>16</b>,</code>
+            </div>
+            <p className="dgx-step__label is-key"><span>3</span>코드에 반영</p>
+          </div>
         </div>
       </div>
     </figure>
