@@ -94,12 +94,24 @@ const KitNames = () => (
     <div className="kn-poster" aria-hidden="true">
       <div className="kn-zone kn-header">
         <span className="kn-tag">header</span>
-        <div className="kn-zone kn-headline"><span className="kn-tag">headline</span><i /><i /></div>
-        <div className="kn-zone kn-subhead"><span className="kn-tag">subhead</span><i /></div>
+        <div className="kn-zone kn-headline">
+          <span className="kn-tag">headline</span>
+          <p>앱이 하는 일을<br />두 줄로 말하는 제목</p>
+        </div>
+        <div className="kn-zone kn-subhead">
+          <span className="kn-tag">subhead</span>
+          <p>사용자가 얻는 이점을 한 줄로</p>
+        </div>
       </div>
       <div className="kn-zone kn-device">
         <span className="kn-tag">device</span>
-        <div className="kn-zone kn-screen"><span className="kn-tag">Screen</span></div>
+        <div className="kn-phone">
+          <i className="kn-cam" />
+          <div className="kn-zone kn-screen">
+            <span className="kn-tag">Screen</span>
+            <p>Screen<br />1080 × 2400</p>
+          </div>
+        </div>
       </div>
     </div>
     <div className="kn-tree">
