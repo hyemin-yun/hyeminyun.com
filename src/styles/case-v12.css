@@ -181,3 +181,4 @@
   .dg-recipients > .dg-swatches__arrow { transform: rotate(90deg); }
   .nr-people { gap: 8px; }
 }
+.case-page .cs-nums { max-width: none; }

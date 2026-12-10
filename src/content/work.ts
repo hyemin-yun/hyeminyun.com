@@ -156,7 +156,6 @@ export const WORK: WorkCase[] = [
       stats: [
         { value: '117', label: '리디자인 이슈', note: '명세부터 검수, 게시까지' },
         { value: '0', label: '새 대비 미달', note: 'Light · Dark · 고대비 네 모드' },
-        { value: '5', label: '반영 조건', note: '머지 · 생성 · 일치 · 확인 · 게시' },
       ],
       problem: {
         title: '같은 역할인데\n==컴포넌트마다 다른 값==',
@@ -307,7 +306,6 @@ export const WORK: WorkCase[] = [
       stats: [
         { value: '185', label: '권한별 화면', note: 'Free, Pro, Admin을 하나의 구조로' },
         { value: '3', label: '권한', note: 'Free · Pro · Admin' },
-        { value: '40+', label: '예외 상태', note: '넘기기 실패, 오프라인 등' },
       ],
       problem: {
         title: '에이전트가 무엇을 바꾸는지\n==보이지 않는== 화면',
