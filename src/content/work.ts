@@ -155,7 +155,6 @@ export const WORK: WorkCase[] = [
     story: {
       stats: [
         { value: '117', label: '리디자인 이슈', note: '명세부터 검수, 게시까지' },
-        { value: '0', label: '새 대비 미달', note: 'Light · Dark · 고대비 네 모드' },
       ],
       problem: {
         title: '같은 역할인데\n==컴포넌트마다 다른 값==',
@@ -273,7 +272,6 @@ export const WORK: WorkCase[] = [
       ],
     },
     results: [
-      { value: '0', label: 'Light, Dark, 고대비 Light, 고대비 Dark 네 모드에서 새로 생긴 접근성 기준 미달 색 대비' },
       { value: '117', label: '명세부터 검수, 게시까지 이끈 리디자인 이슈' },
     ],
     kind: 'main',
@@ -305,7 +303,6 @@ export const WORK: WorkCase[] = [
     story: {
       stats: [
         { value: '185', label: '권한별 화면', note: 'Free, Pro, Admin을 하나의 구조로' },
-        { value: '3', label: '권한', note: 'Free · Pro · Admin' },
       ],
       problem: {
         title: '에이전트가 무엇을 바꾸는지\n==보이지 않는== 화면',
@@ -436,7 +433,7 @@ export const WORK: WorkCase[] = [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
       { label: 'Role', value: '기획 · 디자인' },
-      { label: 'What I did', value: '서비스 기획, UX·UI 디자인, 허락 요청과 에이전트 넘기기 흐름 설계, 권한별 화면 185개 설계, 예외 상태 40여 개 디자인, 창 폭별 패널 규칙' },
+      { label: 'What I did', value: '서비스 기획, UX·UI 디자인, 허락 요청과 에이전트 넘기기 흐름 설계, 권한별 화면 185개 설계, 창 폭별 패널 규칙' },
     ],
   },
   {
