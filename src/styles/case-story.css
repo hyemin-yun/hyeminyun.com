@@ -125,9 +125,14 @@
 .cs-compare figure:last-child figcaption { color: var(--brand); font-weight: 600; }
 
 /* 단계 줄이기 */
-.dg-steps { display: grid; gap: 28px; }
-.dg-steps .dg-row { justify-content: flex-start; }
-.dg-steps .dg-edge { flex: 0 0 32px; min-width: 32px; }
+.dg-steps { display: flex; justify-content: center; }
+.dg-steps__grid { display: grid; grid-template-columns: auto repeat(5, 56px auto); align-items: center; row-gap: 12px; }
+.dg-steps__cap { grid-column: 1 / -1; margin: 0; }
+.dg-steps__cap:not(:first-child) { margin-top: 24px; }
+.dg-steps__cell { display: flex; justify-content: center; }
+.dg-steps__cell .dg-node { padding-inline: 16px; white-space: nowrap; }
+.dg-steps__cell:last-child .dg-node { width: 100%; }
+.dg-steps .dg-edge { min-width: 0; margin: 0 8px; }
 .dg-branch > .dg-node { align-self: center; }
 
 /* 좁은 화면 */
@@ -139,6 +144,12 @@
   .dg-gate .dg-branch__lines, .dg-gate .dg-branch__cols { width: 100%; }
   .dg-row { flex-direction: column; align-items: stretch; }
   .dg-row .dg-edge { height: 28px; width: 1px; min-width: 0; margin: 0 auto; }
+  .dg-steps__grid { grid-template-columns: 1fr; width: 100%; row-gap: 0; }
+  .dg-steps__grid > * { grid-column: auto !important; grid-row: auto !important; }
+  .dg-steps__cap { margin-bottom: 12px; }
+  .dg-steps__cell:last-child .dg-node { width: auto; }
+  .dg-steps .dg-edge { height: 24px; width: 1px; margin: 0 auto; }
+  .dg-steps .dg-edge::after { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }
 }
 @media (max-width: 640px) {
   .dg-branch__cols { grid-template-columns: 1fr !important; }

@@ -302,25 +302,30 @@ function Branch({ aria, root, branches }: { aria: string; root: Node; branches: 
 
 /* 상품 하나를 처리하는 단계: 기존 6 → 새 3 */
 function ErpSteps() {
-  const rows = [
-    { name: '기존', steps: ['상품명 검색', '상품 선택', '상품 상세', '입고', '뒤로', '폐기'], key: false },
-    { name: '새 흐름', steps: ['바코드 스캔', '상품 상세', '입고 · 폐기 · 수정'], key: true },
+  const old = ['상품명 검색', '상품 선택', '상품 상세', '입고', '뒤로', '폐기']
+  // 새 흐름은 기존 단계 위치에 맞춰 놓는다: 상품 상세는 위아래로, 입고·폐기·수정은 기존 마지막 세 칸을 덮는다
+  const next = [
+    { text: '바코드 스캔', col: '1 / 2' },
+    { edge: true, col: '2 / 5' },
+    { text: '상품 상세', col: '5 / 6' },
+    { edge: true, col: '6 / 7' },
+    { text: '입고 · 폐기 · 수정', col: '7 / 12' },
   ]
   return (
     <figure className="dg dg-steps" role="img" aria-label="기존에는 상품명 검색, 상품 선택, 상품 상세, 입고, 뒤로, 폐기 6단계. 새 흐름은 바코드 스캔, 상품 상세, 입고 폐기 수정 3단계">
-      {rows.map((r) => (
-        <div key={r.name} className="dg-steps__row">
-          <p className={`dg-cap${r.key ? ' dg-cap--key' : ''}`}>{r.name} {r.steps.length}단계</p>
-          <div className="dg-row">
-            {r.steps.map((t, i) => (
-              <Fragment key={t}>
-                {i > 0 && <span className="dg-edge" aria-hidden="true" />}
-                <N n={{ text: t, tone: r.key ? 'key' : 'start' }} />
-              </Fragment>
-            ))}
-          </div>
-        </div>
-      ))}
+      <div className="dg-steps__grid">
+        <p className="dg-cap dg-steps__cap" style={{ gridRow: 1 }}>기존 {old.length}단계</p>
+        {old.map((t, i) => (
+          <Fragment key={t}>
+            {i > 0 && <span className="dg-edge" aria-hidden="true" style={{ gridRow: 2, gridColumn: `${i * 2} / ${i * 2 + 1}` }} />}
+            <div className="dg-steps__cell" style={{ gridRow: 2, gridColumn: `${i * 2 + 1} / ${i * 2 + 2}` }}><N n={{ text: t, tone: 'start' }} /></div>
+          </Fragment>
+        ))}
+        <p className="dg-cap dg-cap--key dg-steps__cap" style={{ gridRow: 3 }}>새 흐름 3단계</p>
+        {next.map((x, i) => x.edge
+          ? <span key={i} className="dg-edge" aria-hidden="true" style={{ gridRow: 4, gridColumn: x.col }} />
+          : <div key={i} className="dg-steps__cell" style={{ gridRow: 4, gridColumn: x.col }}><N n={{ text: x.text!, tone: 'key' }} /></div>)}
+      </div>
     </figure>
   )
 }
