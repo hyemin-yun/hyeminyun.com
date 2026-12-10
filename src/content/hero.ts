@@ -47,7 +47,7 @@ export const WORDS: CrosswordWord[] = [
     direction: 'down',
     row: 4,
     col: 4,
-    clue: '이름도 로고도 없던 환전 앱에 처음부터 입힌 것',
+    clue: '이름도 로고도 없던 환전 앱의 첫인상을 처음부터 설계한 것',
     kind: 'work',
     link: { label: 'Bottari FX', to: '/work/bottari' },
   },
