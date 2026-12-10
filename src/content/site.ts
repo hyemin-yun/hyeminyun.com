@@ -113,7 +113,7 @@ export const TOOLS: Tool[] = [
         },
       },
     ],
-    result: '여러 사내 앱의 스토어 이미지가 같은 기준으로 나옵니다.',
+    result: '이제 여러 사내 앱의 스토어 이미지가 같은 기준으로 나옵니다.',
     resultDetail: '키트는 팀 전체가 쓰는 도구가 됐습니다.',
     specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'] },
     retro: [
