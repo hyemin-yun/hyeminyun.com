@@ -86,6 +86,8 @@
   gap: 16px;
   padding-block: var(--space-section);
 }
+/* 히어로 바로 아래: 히어로 아래 여백(별표가 쌓이는 자리)이 이미 있어서 위쪽 여백을 줄임 */
+.hero + .statement { padding-top: calc(var(--space-section) * 0.3); }
 
 /* 프로필 사진: 4:5 비율, 얼굴 대신 뒷모습이라 아래쪽(사람) 기준으로 맞춤 */
 .profile-photo {
