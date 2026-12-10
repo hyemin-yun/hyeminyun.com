@@ -81,7 +81,7 @@ export function StoryProblem({ title, body, constraints, constraintsLabel }: { t
   )
 }
 
-export type StoryItem = { title: string; basis?: string; problem?: string; decision?: string; why?: string; shots: Img[]; diagram?: DiagramKey; extra?: ReactNode }
+export type StoryItem = { title: string; basis?: string; problem?: string; decision?: string; why?: string; shots: Img[]; side?: boolean; diagram?: DiagramKey; extra?: ReactNode }
 
 /** 방안 하나: 제목 → 돌아보기 · 개선 방안 · 이유 → (도식) → 큰 화면 1장 + 작은 보조 */
 export function StorySolution({ s, label, id }: { s: StoryItem; label: string; id: string }) {
@@ -107,7 +107,13 @@ export function StorySolution({ s, label, id }: { s: StoryItem; label: string; i
         ))}
       </dl>
       {s.diagram && <Diagram k={s.diagram} />}
-      {main && (
+      {s.side ? (
+        <div className="cs-shots">
+          <div className="cs-shots__rest cs-shots__rest--side" style={{ '--cols': s.shots.length } as CSSProperties}>
+            {s.shots.map((img) => <Shot key={img.src} img={img} />)}
+          </div>
+        </div>
+      ) : main && (
         <div className="cs-shots">
           <Shot img={main} big />
           {rest.length > 0 && (
@@ -144,7 +150,7 @@ export function CaseStory({ item, demo, outputs }: { item: WorkCase; demo?: Reac
 
   // 메인 케이스는 decisions, 짧은 케이스는 points
   const items: StoryItem[] = item.decisions
-    ? item.decisions.map((d) => ({ title: d.title, problem: d.problem, decision: d.decision, why: d.why, shots: [...d.figure.images, ...(d.figure.after ?? [])] }))
+    ? item.decisions.map((d) => ({ title: d.title, problem: d.problem, decision: d.decision, why: d.why, shots: [...d.figure.images, ...(d.figure.after ?? [])], side: d.figure.side }))
     : (item.points ?? []).map((pt) => ({ title: pt.title, basis: pt.basis, problem: pt.problem, decision: pt.decision, why: pt.why, shots: pt.image ? [pt.image] : [] }))
   items.forEach((it, i) => {
     const o = s.solutions?.[i]

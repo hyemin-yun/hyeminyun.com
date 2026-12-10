@@ -100,6 +100,8 @@ export type WorkCase = {
       cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean; stat?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
       after?: { src: string; alt: string; caption?: string; focus?: Focus | Focus[] }[]
+      /** 큰 그림 없이 모든 그림을 좌우로 나란히 */
+      side?: boolean
     }
     /** 그림 아래 표 (●/— 값). 피그마 표를 그대로 옮긴 것 */
     table?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
@@ -205,6 +207,7 @@ export const WORK: WorkCase[] = [
         decision: '반영의 기준을 코드 머지, Figma 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 가지로 정했습니다. **하나라도 빠지면 미반영으로 보고 이슈를 열어 둡니다**. 작업 이슈는 디자이너가 결과를 확인한 뒤에만 닫습니다.',
         figure: {
           caption: 'Fig. 01  리디자인이 반영되기까지',
+          side: true,
           images: [
             { src: '/media/coui-copy.jpg', alt: 'Figma 캔버스에 FormattedInput 원본과 FormattedInput (리디자인) 사본이 나란히 있고, 아래에 코드 경로와 시맨틱 토큰을 적은 Properties 표가 있다', caption: '사본 규약: 원본 옆 (리디자인) 사본에서 코드 결과와 대조' },
           ],
