@@ -582,7 +582,7 @@ export const WORK: WorkCase[] = [
     summary: '브랜드부터 시작한 개인 간 환전 앱과 운영 콘솔 디자인',
     org: 'Cocode',
     highlight: '106 screens',
-    overviewLead: 'Bottari FX는 처음 보는 사람끼리 만나 현금을 바꾸는 환전 앱입니다. 브랜드부터 앱과 운영 콘솔까지, ==안심하고 거래할 수 있게== 디자인했습니다.',
+    overviewLead: 'Bottari FX는 처음 보는 사람끼리 만나 현금을 바꾸는 환전 앱입니다. 브랜드부터 운영 콘솔까지, ==처음 만나는 사람과도 안전하게 거래할 수 있는 장치를== 디자인했습니다.',
     meta: [
       { label: 'Period', value: '2026.10' },
       { label: 'Team', value: 'Product Designer 1 · Software Engineer 1' },
