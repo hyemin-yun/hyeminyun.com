@@ -1182,11 +1182,6 @@
 
 .fig-img { position: relative; border-radius: 10px; }
 .fig-img--focus { overflow: hidden; }
-/* 강조 영역 밖은 어둡게, 안은 케이스 색 선 */
-.fig-img__focus { position: absolute; border-radius: 8px; outline: 2px solid var(--brand); outline-offset: 0; box-shadow: 0 0 0 200vmax rgba(8, 8, 10, 0.5); pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .fig-img__focus { transition: box-shadow 0.3s ease; }
-}
 
 /* Points (짧은 케이스)도 같은 위계 */
 .case-page--annotated .points__cell .body-m { color: #6b6b70; line-height: 1.78; }

@@ -18,7 +18,8 @@ export const TBD = '(확인 필요)'
 export type MetaRow = { label: string; value: string; unconfirmed?: boolean }
 
 /** 이미지 속 강조 영역 (이미지 크기 대비 %). 이 밖은 어둡게, 안쪽은 라임 선으로 묶고 a, b, c 표시를 달아요 */
-export type Focus = { x: number; y: number; w: number; h: number }
+/** 이미지 강조 영역. 원본 이미지 픽셀 기준(1600 폭), r은 실제 UI 요소의 모서리 반경 */
+export type Focus = { x: number; y: number; w: number; h: number; r?: number }
 
 /** 랜딩페이지형 케이스 레이아웃. 있으면 케이스 페이지를 이 구성으로 그려요.
  *  섹션마다 작은 색 라벨 → 굵은 제목(==핵심어== 는 케이스 색) → 회색 설명 → 도식.
@@ -94,11 +95,11 @@ export type WorkCase = {
     diagram?: DiagramKey
     figure: {
       caption: string
-      images: { src: string; alt: string; caption?: string; aspect?: string; focus?: Focus }[]
+      images: { src: string; alt: string; caption?: string; aspect?: string; focus?: Focus | Focus[] }[]
       /** 이미지 대신 HTML로 그리는 카드 (순서 있는 목록) */
       cards?: { title: string; items: string[]; caption: string; flow?: boolean; check?: string; stack?: boolean; stat?: boolean }[]
       /** 카드 뒤에 이어 붙이는 이미지 */
-      after?: { src: string; alt: string; caption?: string; focus?: Focus }[]
+      after?: { src: string; alt: string; caption?: string; focus?: Focus | Focus[] }[]
     }
     /** 그림 아래 표 (●/— 값). 피그마 표를 그대로 옮긴 것 */
     table?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
@@ -123,7 +124,7 @@ export type WorkCase = {
     decision?: string
     why?: string
     /** video가 있으면 src는 첫 장면(poster)으로 쓰고 영상을 반복 재생해요 */
-    image?: { src: string; alt: string; video?: string; videoHevc?: string; /** 16 / 10 대신 쓰는 비율 */ aspect?: string; focus?: Focus }
+    image?: { src: string; alt: string; video?: string; videoHevc?: string; /** 16 / 10 대신 쓰는 비율 */ aspect?: string; focus?: Focus | Focus[] }
     /** 이미지 대신 실제 표로 보여 줄 때 (첫 칸이 빈 행은 위 행과 같은 묶음) */
     table?: { caption: string; columns: string[]; rows: string[][] }
     /** 이 결정의 근거가 된 이야기 (작은 태그) */
@@ -363,8 +364,8 @@ export const WORK: WorkCase[] = [
           caption: 'Fig. 01  허락 요청 · 넘길 내용 확인 · 이어받은 세션',
           images: [
             { src: '/media/ide-approval.jpg', aspect: '1360 / 540', alt: '바뀔 파일 3개와 허용, 변경 보기, 거절 버튼이 있는 승인 카드', caption: '바뀔 파일을 보여 주고 허용받기' },
-            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기', focus: { x: 29.6, y: 36, w: 40.8, h: 38.6 } },
-            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기', focus: { x: 11.2, y: 39.6, w: 77.6, h: 30 } },
+            { src: '/media/ide-handoff.jpg', alt: '받을 에이전트와 넘길 내용을 고르는 창', caption: '받을 에이전트와 넘길 내용 고르기', focus: { x: 479, y: 368, w: 642, h: 371, r: 16 } },
+            { src: '/media/ide-resumed.jpg', alt: '이어받은 에이전트가 끝난 것, 남은 것, 지킬 것을 정리해 보여 주는 메시지', caption: '이해한 내용부터 확인받기', focus: { x: 185, y: 403, w: 1230, h: 286, r: 25 } },
           ],
         },
       },
@@ -377,9 +378,9 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 02  흐름 안의 업그레이드 안내',
           images: [
-            { src: '/media/ide-lock-apps-wide.jpg', aspect: '1600 / 640', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: { x: 18.9, y: 8.3, w: 77.7, h: 83.4 } },
-            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: { x: 18.2, y: 47.4, w: 79.7, h: 11 } },
-            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 11.2, y: 26.9, w: 77.6, h: 46.2 } },
+            { src: '/media/ide-lock-apps-wide.jpg', aspect: '1600 / 640', alt: '내 앱 목록에서 잠금 아이콘과 Pro 에서 앱을 더 만들 수 있어요 문구가 있는 빈 자리', caption: '앱 목록: 새 앱 자리에 둔 잠금 표시와 이유', focus: [{ x: 308, y: 61, w: 603, h: 518, r: 27 }, { x: 937, y: 61, w: 603, h: 518, r: 27 }] },
+            { src: '/media/ide-lock-share.jpg', alt: '공유 화면의 Pro 에서 열리는 공유 목록', caption: '공유: 공유 흐름 안에서 보이는 Pro 기능', focus: [{ x: 298, y: 482, w: 622, h: 94, r: 17 }, { x: 938, y: 482, w: 622, h: 94, r: 17 }] },
+            { src: '/media/ide-lock-limit.jpg', alt: '체험에서는 앱을 1개만 만들 수 있어요 안내와 지금 앱 고치기, Pro 로 바꾸기 버튼', caption: '한도: 누르면 보이는 이유와 다음 행동', focus: { x: 184, y: 276, w: 1231, h: 448, r: 53 } },
           ],
         },
       },
@@ -394,7 +395,7 @@ export const WORK: WorkCase[] = [
           images: [
             { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400' },
             { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기는 전체 폭으로' },
-            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: { x: 27.4, y: 11.8, w: 45.1, h: 19.6 } },
+            { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: [{ x: 446, y: 123, w: 332, h: 72, r: 19 }, { x: 870, y: 240, w: 283, h: 71, r: 18 }] },
           ],
         },
       },

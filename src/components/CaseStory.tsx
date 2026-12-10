@@ -1,6 +1,7 @@
 import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Focus, WorkCase } from '../content/work'
 import { Diagram, type DiagramKey } from './CaseDiagrams'
+import { FocusDim } from './FocusDim'
 import '../styles/case-story.css'
 
 /* 케이스 이야기 구간 (Problem 부터). 히어로와 개요는 배포 사이트와 같은 틀을 SubPages에서 그려요.
@@ -26,7 +27,7 @@ export function rich(text: string, accent = false): ReactNode {
   ))
 }
 
-export type Img = { src: string; alt: string; aspect?: string; focus?: Focus; caption?: string; video?: string; videoHevc?: string }
+export type Img = { src: string; alt: string; aspect?: string; focus?: Focus | Focus[]; caption?: string; video?: string; videoHevc?: string }
 
 function Shot({ img, big }: { img: Img; big?: boolean }) {
   const f = img.focus
@@ -42,7 +43,7 @@ function Shot({ img, big }: { img: Img; big?: boolean }) {
         ) : (
           <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
         )}
-        {f && <span className="cs-shot__focus" aria-hidden="true" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}%`, height: `${f.h}%` }} />}
+        {f && <FocusDim focus={f} aspect={img.aspect} />}
       </div>
       {img.caption && <figcaption className="body-s muted">{img.caption}</figcaption>}
     </figure>

@@ -7,6 +7,7 @@ import { CaseStory, StoryProblem, StorySolution } from '../components/CaseStory'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../components/Sections'
 import { ABOUT, TOOLS } from '../content/site'
+import { FocusDim } from '../components/FocusDim'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import { usePageTitle } from './usePageTitle'
 
@@ -55,13 +56,13 @@ function rich(text: string): ReactNode {
   return parts.map((p, i) => (i % 2 ? <strong key={i} className="em">{nb(p)}</strong> : <Fragment key={i}>{nb(p)}</Fragment>))
 }
 
-/** 그림 한 장: focus가 있으면 그 영역만 밝게 두고 케이스 색 선으로 묶어요 */
-function FigImg({ img }: { img: { src: string; alt: string; aspect?: string; focus?: Focus } }) {
+/** 그림 한 장: focus가 있으면 그 영역만 밝게 두고 나머지를 어둡게 덮어요 */
+function FigImg({ img }: { img: { src: string; alt: string; aspect?: string; focus?: Focus | Focus[] } }) {
   const f = img.focus
   return (
     <div className={`fig-img${f ? ' fig-img--focus' : ''}`}>
       <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1000} style={img.aspect ? { aspectRatio: img.aspect } : undefined} />
-      {f && <span className="fig-img__focus" aria-hidden="true" style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}%`, height: `${f.h}%` }} />}
+      {f && <FocusDim focus={f} aspect={img.aspect} />}
     </div>
   )
 }
