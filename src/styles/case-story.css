@@ -66,7 +66,7 @@
 .dg-node small { font-size: 12px; opacity: 0.75; }
 .dg-node--start, .dg-node--end { border-radius: 999px; background: #e3e5e3; color: #2a2a2a; }
 .dg-node--key { background: var(--cs-key-bg); }
-.dg-node--muted { background: #fff; color: var(--cs-ink-2); box-shadow: inset 0 0 0 1px #d9dbd9; border-style: dashed; }
+.dg-node--muted { background: #fff; color: var(--cs-ink-2); border: 1px dashed #c9cbc9; }
 .dg-down { display: block; width: 1px; height: 22px; margin: 0 auto; background: #b9bcb9; position: relative; }
 .dg-down::after { content: ''; position: absolute; left: -3px; bottom: 0; width: 5px; height: 5px; border-right: 1px solid #b9bcb9; border-bottom: 1px solid #b9bcb9; transform: rotate(45deg); }
 .dg-edge { flex: 1; min-width: 40px; height: 1px; background: #b9bcb9; position: relative; display: flex; align-items: center; justify-content: center; }

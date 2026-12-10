@@ -186,11 +186,11 @@ const CouiPipeline = () => (
   />
 )
 
-/* 01: 다섯 조건 → 반영 / 미리보기 */
+/* 01: 다섯 조건 → 반영 / 미반영 */
 function CouiGate() {
   const checks = ['코드 머지', 'Figma 캔버스 재생성', '웹과 Flutter 일치', '디자이너 확인', '라이브러리 게시']
   return (
-    <figure className="dg dg-gate" role="img" aria-label="코드 머지, Figma 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 가지가 모두 맞으면 반영이고 디자이너가 이슈를 닫는다. 하나라도 빠지면 미리보기로 둔다">
+    <figure className="dg dg-gate" role="img" aria-label="코드 머지, Figma 캔버스 재생성, 웹과 Flutter 일치, 디자이너 확인, 라이브러리 게시 다섯 가지가 모두 맞으면 반영이고 디자이너가 이슈를 닫는다. 하나라도 빠지면 미반영으로 이슈를 열어 둔다">
       <div className="dg-checks">
         <p className="dg-cap dg-cap--key">반영 조건 5</p>
         <ol>
@@ -207,7 +207,7 @@ function CouiGate() {
         <div className="dg-branch__col">
           <span className="dg-edge__chip">하나라도 빠지면</span>
           <span className="dg-down" aria-hidden="true" />
-          <N n={{ text: '미리보기', tone: 'muted', sub: '반영이 아님' }} />
+          <N n={{ text: '미반영', tone: 'muted', sub: '이슈를 열어 둠' }} />
         </div>
       </div>
     </figure>
