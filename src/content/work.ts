@@ -594,7 +594,7 @@ export const WORK: WorkCase[] = [
     slug: 'cocode-im',
     story: {
       stats: [
-        { value: '1px', label: 'Figma와 구현 차이', note: 'About · Careers · Privacy 섹션마다' },
+        { value: '1px', label: 'Figma와 구현 차이', note: '구현한 페이지의 섹션마다' },
         { value: '4.5:1', label: '라벨 글자 대비', note: '3.3:1에서 높여 WCAG AA 충족' },
         { value: '15', label: '프로토타입 페이지', note: 'Claude Code와 함께 코드로' },
       ],
@@ -604,7 +604,7 @@ export const WORK: WorkCase[] = [
       },
       impact: {
         title: '시안과 실제 페이지 사이 1px',
-        body: 'About, Careers, Privacy 페이지를 섹션마다 Figma 프레임과 1px 이내로 맞췄고, 라벨 글자 대비를 4.5:1로 높였습니다.',
+        body: '구현이 끝난 페이지는 섹션마다 Figma 시안과 겹쳐 보며 1px 이내로 맞췄고, 라벨 글자 대비를 4.5:1로 높였습니다.',
       },
     },
     thumb: { src: '/media/cocodeim-home-poster.jpg', frame: 'browser' },
