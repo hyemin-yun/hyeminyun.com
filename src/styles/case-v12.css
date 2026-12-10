@@ -128,3 +128,6 @@
 
 /* 그림 아래 칩: 그림과 16 띄우기 */
 .case-page .cs-sol .tool-specs { margin-top: 16px; }
+
+/* 결정 그림 대신 들어가는 트리 카드: 본문 전체 폭, 트리 묶음은 가운데(글은 왼쪽 정렬) */
+.case-page .cs-tool-tree { max-width: none; margin-top: 40px; padding: 48px 28px; justify-content: center; }
