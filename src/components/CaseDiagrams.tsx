@@ -96,11 +96,11 @@ const KitNames = () => (
         <span className="kn-tag">header</span>
         <div className="kn-zone kn-headline">
           <span className="kn-tag">headline</span>
-          <p>앱이 하는 일을<br />두 줄로 말하는 제목</p>
+          <p>원하는 환율로<br />환전을 요청하세요</p>
         </div>
         <div className="kn-zone kn-subhead">
           <span className="kn-tag">subhead</span>
-          <p>사용자가 얻는 이점을 한 줄로</p>
+          <p>매칭 평균 환율을 보고 바로 요청</p>
         </div>
       </div>
       <div className="kn-zone kn-device">
