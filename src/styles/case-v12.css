@@ -125,3 +125,6 @@
 .case-page .tool-video + .cs-section,
 .case-page .page-pad:has(> .tool-hero) + .cs-section { padding-top: 0; }
 .case-page .page-pad:has(> .tool-hero) .case-visual { margin-bottom: 40px; }
+
+/* 그림 아래 칩: 그림과 16 띄우기 */
+.case-page .cs-sol .tool-specs { margin-top: 16px; }

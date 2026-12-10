@@ -72,7 +72,7 @@ export const TOOLS: Tool[] = [
       constraints: [
         { id: 'C01', text: 'App\u00a0Store, Google\u00a0Play, Microsoft\u00a0Store의 규격이 기기마다 다름' },
         { id: 'C02', text: '앱마다 브랜드 색이 다름' },
-        { id: 'C03', text: '사내 개발자도 직접 써야 함' },
+        { id: 'C03', text: '디자이너가 아니어도 쓸 수 있어야 함' },
       ],
     },
     decisions: [
@@ -82,7 +82,7 @@ export const TOOLS: Tool[] = [
         problem: '앱을 낼 때마다 스토어와 기기별 크기를 다시 찾아야 했고, 앱마다 스크린샷 모양도 달라졌습니다.',
         decision: 'iPhone, iPad, Google\u00a0Play, Microsoft\u00a0Store 규격별 템플릿을 한 키트에 모았습니다. 모양은 브랜드 색 배경의 Hero와 밝은 배경의 Feature 두 가지로 줄이고, 제목 두 줄과 설명 한 줄을 가운데에 두었습니다.',
         why: '규격과 구조를 한곳에 고정해 두면, 카피와 화면만 바꿔도 모든 앱이 같은 규격과 모양을 지킵니다.',
-        figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
+        figure: { caption: '', images: [{ src: '/media/tool-kit-template.jpg', aspect: '3200 / 1800', alt: '키트의 두 가지 모양. 왼쪽은 브랜드 배경의 Hero, 오른쪽은 밝은 배경의 Feature. 둘 다 제목 두 줄, 설명 한 줄, 화면 자리' }] },
       },
       {
         issue: '규격마다 따로 있으면 고칠 곳도 그만큼 늘어나는 기기 프레임',
@@ -97,8 +97,8 @@ export const TOOLS: Tool[] = [
         title: '브랜드 색 하나와 화면만 넣으면 나머지는 키트가 맞추는 구조',
         problem: '앱마다 브랜드 색이 다르고, 상태바가 없는 화면은 프레임 안에서 위치가 어긋났습니다.',
         decision: '그라디언트 끝 색은 브랜드 색에서 자동으로 계산하고, 상태바가 없는 화면은 알아서 내려 맞추게 했습니다.',
-        why: '색을 고르고 위치를 맞추는 일을 키트가 대신하면, 디자이너가 아닌 개발자도 같은 결과를 얻을 수 있습니다.',
-        figure: { caption: '', images: [{ src: '/media/tool-kit-ipad.jpg', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' }] },
+        why: '색을 고르고 위치를 맞추는 일을 키트가 대신하면, 디자이너가 아닌 사람도 같은 결과를 얻을 수 있습니다.',
+        figure: { caption: '', images: [{ src: '/media/tool-kit-ipad.jpg', aspect: '1600 / 686', alt: '미라클 알람 iPad 가로 스크린샷. 첫 장은 빨간 브랜드 그라디언트 배경, 나머지는 밝은 배경' }] },
       },
       {
         issue: '매번 반복되던 카피 작성',
@@ -113,7 +113,7 @@ export const TOOLS: Tool[] = [
         },
       },
     ],
-    result: '여러 사내 앱의 스토어 이미지를 개발자도 같은 기준으로 만듭니다.',
+    result: '여러 사내 앱의 스토어 이미지가 누가 만들어도 같은 기준으로 나옵니다.',
     resultDetail: '키트는 팀 전체가 쓰는 도구가 됐습니다.',
     specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'] },
     retro: [
