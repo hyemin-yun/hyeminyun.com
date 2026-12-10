@@ -66,7 +66,7 @@ export const TOOLS: Tool[] = [
     },
     context: {
       heading: '앱을 낼 때마다 ==스토어 스크린샷을 처음부터== 다시 만드는 일',
-      body: '매번 하는 일은 규격 찾기, 화면 배치, 문구 쓰기의 반복이었습니다. 이 과정을 정해진 틀로 묶어, 누가 만들어도 같은 결과가 나오게 했습니다.',
+      body: '스토어 스크린샷을 만들 때마다 규격 찾기, 화면 배치, 문구 쓰기가 반복되었습니다. Store Screenshot Kit는 이 과정을 정해진 틀로 묶어, 누가 만들어도 같은 결과가 나오게 합니다.',
       pain: { cause: '출시하는 앱마다 같은 작업을 반복', effect: '규격을 다시 찾고, 화면을 넣고, 카피를 새로 씀' },
       hypothesis: '앱 화면과 브랜드 색만 있으면, 디자이너가 아니어도 같은 규격의 스토어 이미지를 만들 수 있게 합니다.',
       constraints: [
@@ -113,7 +113,7 @@ export const TOOLS: Tool[] = [
         },
       },
     ],
-    result: '여러 사내 앱의 스토어 이미지가 누가 만들어도 같은 기준으로 나옵니다.',
+    result: '여러 사내 앱의 스토어 이미지가 같은 기준으로 나옵니다.',
     resultDetail: '키트는 팀 전체가 쓰는 도구가 됐습니다.',
     specs: { stores: ['App Store', 'Google Play', 'Microsoft Store'] },
     retro: [
