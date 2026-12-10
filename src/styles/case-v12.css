@@ -193,7 +193,7 @@
 .dgx-step__label { margin: 0; font-size: 13px; color: #2a2a2a; white-space: nowrap; }
 .dgx-card { width: 180px; height: 104px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 22px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e2e4e2; }
 .dgx-sync .dgx-card:not(.dgx-code) { background: #f6f7f6; box-shadow: none; }
-.dgx b { font-weight: 600; color: var(--brand); }
+.dgx b { font-weight: 650; color: var(--brand); }
 .dgx-issue__head { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--cs-ink-2); }
 .dgx-issue__head i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #3a9a5b; }
 .dgx-issue__spec { margin: 0; font-size: 15px; color: #1f2120; white-space: nowrap; }
