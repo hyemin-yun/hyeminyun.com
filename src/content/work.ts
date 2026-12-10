@@ -2,6 +2,7 @@
 export type DiagramKey =
   | 'approval'
   | 'gen-status'
+  | 'kit-names'
   | 'coui-pipeline'
   | 'coui-gate'
   | 'coui-rules'

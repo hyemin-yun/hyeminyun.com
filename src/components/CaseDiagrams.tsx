@@ -79,6 +79,59 @@ const Approval = () => (
   </figure>
 )
 
+/* 키트 04: 스킬이 레이어 이름으로 찾는 자리. 왼쪽 템플릿 위 자리, 오른쪽 같은 이름의 레이어 구조 */
+const KIT_TREE: [string, number][] = [
+  ['Android/Phone 9:16/Hero', 0],
+  ['header', 1],
+  ['headline', 2],
+  ['subhead', 2],
+  ['device', 1],
+  ['Screen', 2],
+  ['Logo', 1],
+]
+const KitNames = () => (
+  <figure className="dg dg-kitnames" role="img" aria-label="스토어 스크린샷 템플릿의 자리와 레이어 이름. header 안에 headline과 subhead, device 안에 Screen, 그리고 Logo. 스킬은 이 이름으로 문구와 화면을 넣을 자리를 찾는다">
+    <div className="kn-poster" aria-hidden="true">
+      <div className="kn-zone kn-header">
+        <span className="kn-tag">header</span>
+        <div className="kn-zone kn-headline"><span className="kn-tag">headline</span><i /><i /></div>
+        <div className="kn-zone kn-subhead"><span className="kn-tag">subhead</span><i /></div>
+      </div>
+      <div className="kn-zone kn-device">
+        <span className="kn-tag">device</span>
+        <div className="kn-zone kn-screen"><span className="kn-tag">Screen</span></div>
+      </div>
+    </div>
+    <div className="kn-tree">
+      <p className="dg-cap">스킬이 찾는 이름</p>
+      <ul>
+        {KIT_TREE.map(([name, depth], i) => {
+          // 레벨 L에 아래로 이어지는 형제가 있는지 (얕은 행을 만나기 전까지)
+          const more = (L: number) => {
+            for (const [, d] of KIT_TREE.slice(i + 1)) {
+              if (d < L) return false
+              if (d === L) return true
+            }
+            return false
+          }
+          return (
+            <li key={name} className="kn-row" style={{ paddingLeft: depth * 32 }}>
+              {Array.from({ length: depth }, (_, j) => j + 1).map((L) =>
+                L === depth ? (
+                  <span key={L} className={`kn-elbow${more(L) ? ' kn-elbow--more' : ''}`} style={{ left: (L - 1) * 32 + 14 }} />
+                ) : more(L) ? (
+                  <span key={L} className="kn-pipe" style={{ left: (L - 1) * 32 + 14 }} />
+                ) : null,
+              )}
+              <span className={depth === 0 ? 'kn-root' : 'kn-name'}>{name}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  </figure>
+)
+
 /* 제너레이터 02: 보정 전·후 색 칩 */
 function Swatch({ name, hex }: { name: string; hex: string }) {
   return (
@@ -289,6 +342,7 @@ const NorricRecipient = () => (
 export const DIAGRAMS = {
   approval: Approval,
   'gen-status': GenStatus,
+  'kit-names': KitNames,
   'coui-pipeline': CouiPipeline,
   'coui-gate': CouiGate,
   'coui-rules': CouiRules,

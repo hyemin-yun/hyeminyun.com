@@ -106,11 +106,8 @@ export const TOOLS: Tool[] = [
         problem: '규격과 모양을 맞춰도, 앱 이름과 장마다 들어갈 문구를 정하는 일은 매번 처음부터 다시 했습니다.',
         decision: 'Claude Code 스킬도 함께 만들었습니다. 스킬은 앱 이름이나 장별 문구처럼 빠진 정보를 먼저 묻고, 결과를 Figma 페이지로 만듭니다. 스킬이 레이어 이름으로 자리를 찾기 때문에, 프레임과 레이어 이름을 고정했습니다.',
         why: '처음 쓰는 사람도 질문에 답하기만 하면 스크린샷을 만들 수 있습니다.',
-        figure: {
-          caption: '',
-          images: [],
-          cards: [{ title: '스킬이 찾는 이름', caption: '', items: ['Android/Phone 9:16/Hero', '  header', '    headline', '    subhead', '  device', '    Screen', '  Logo'] }],
-        },
+        diagram: 'kit-names',
+        figure: { caption: '', images: [] },
       },
     ],
     result: '이제 여러 사내 앱의 스토어 이미지가 같은 기준으로 나옵니다.',
