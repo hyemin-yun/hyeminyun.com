@@ -392,7 +392,7 @@ export const WORK: WorkCase[] = [
         figure: {
           caption: 'Fig. 03  창 폭에 따라 바뀌는 작업 공간',
           images: [
-            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400', focus: { x: 72.4, y: 10.8, w: 27.4, h: 86 } },
+            { src: '/media/ide-panel-split.jpg', alt: '1440 창에서 코드 편집기와 오른쪽 미리보기 패널이 나란히 열린 화면', caption: '1440 분할: 편집기 옆에 미리보기 400' },
             { src: '/media/ide-panel-code.jpg', alt: '1024 창에서 사이드바가 접히고 편집기가 전체 폭을 쓰는 화면', caption: '1024 코드: 사이드바를 접고 편집기는 전체 폭으로' },
             { src: '/media/ide-panel-preview.jpg', alt: '1024 창에서 대화, 코드, 미리보기 탭과 맞춤 57%, 100% 배율 버튼이 있는 미리보기 화면', caption: '1024 미리보기: 분할 대신 탭, 높이에 맞춘 배율', focus: { x: 27.4, y: 11.8, w: 45.1, h: 19.6 } },
           ],
