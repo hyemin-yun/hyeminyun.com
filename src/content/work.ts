@@ -80,6 +80,8 @@ export type WorkCase = {
   steps?: { before: string[]; after: string[] }
   /** 결과를 숫자 대신 같은 화면의 전후 비교로 보여 줄 때 */
   compare?: { title: string; note: string; before: { src: string; alt: string }; after: { src: string; alt: string } }[]
+  /** Before / After 캡션. 없으면 보따리 기본값 */
+  compareLabels?: [string, string]
   /** Decision 섹션들 (문제 · 선택지 · 결정 · 이유 + 그림). MAIN_SECTIONS의 Decision 01~03 순서대로 */
   decisions?: {
     title: string
@@ -691,6 +693,15 @@ export const WORK: WorkCase[] = [
       },
     },
     thumb: { src: '/media/erp-thumb.jpg', frame: 'phone' },
+    compare: [
+      {
+        title: '상품 상세',
+        note: '바코드, 선반 위치, 무게만 보이던 바텀시트를\n판매 상태, 가격, 재고부터 보이는 상세 화면으로',
+        before: { src: '/media/erp-before-detail.jpg', alt: '기존 Mobile ERP. 상품 목록 위에 뜨는 바텀시트에 바코드, 선반 위치, 무게 세 줄과 닫기, 정보 변경 버튼만 있다' },
+        after: { src: '/media/erp-after-detail.jpg', alt: '다시 설계한 상품 상세. 유통기한 임박과 재고 부족 배지, 판매 상태, 잔여 재고, 할인가와 정가, 이벤트 할인, 무게와 바코드, 선반 위치와 입고 이력이 순서대로 보인다 (샘플 데이터)' },
+      },
+    ],
+    compareLabels: ['Before · 기존 화면', 'After · 다시 설계한 화면'],
     annotated: true,
     brand: '#3dbf3d',
     heroVideo: {

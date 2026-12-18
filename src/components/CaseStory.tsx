@@ -201,11 +201,11 @@ export function CaseStory({ item, demo, outputs }: { item: WorkCase; demo?: Reac
                   <div className="cs-compare__shots">
                     <figure>
                       <img src={c.before.src} alt={c.before.alt} loading="lazy" width={390} height={844} />
-                      <figcaption>Before · AI로만 만든 화면</figcaption>
+                      <figcaption>{item.compareLabels?.[0] ?? 'Before · AI로만 만든 화면'}</figcaption>
                     </figure>
                     <figure>
                       <img src={c.after.src} alt={c.after.alt} loading="lazy" width={390} height={844} />
-                      <figcaption>After · 다시 설계한 화면</figcaption>
+                      <figcaption>{item.compareLabels?.[1] ?? 'After · 다시 설계한 화면'}</figcaption>
                     </figure>
                   </div>
                 </li>
