@@ -49,14 +49,14 @@ export function SectionHead({ title, aside, muted }: { title: string; aside?: Re
   )
 }
 
-export function Statement() {
+export function Statement({ text = STATEMENT }: { text?: string } = {}) {
   return (
     <section className="statement page-pad" aria-labelledby="statement-label">
       <p id="statement-label" className="mono-l muted caps statement__label">
         (About)
       </p>
       <div className="statement__text">
-        <p className="h1">{STATEMENT}</p>
+        <p className="h1">{text}</p>
         <div className="link-row mono-l">
           <Link to="/about">More about me →</Link>
           <a href={RESUME_PDF} target="_blank" rel="noreferrer">
@@ -105,13 +105,13 @@ function WorkThumb({ item }: { item: WorkCase }) {
   )
 }
 
-function WorkRow({ item }: { item: WorkCase }) {
+function WorkRow({ item, number, summary }: { item: WorkCase; number?: string; summary?: string }) {
   return (
     <li className={`work-row work-row--${item.kind}`}>
       {/* 줄 전체가 링크: ::after가 줄을 덮어요 */}
       <div className="work-row__date">
         {item.kind === 'main' ? <WorkThumb item={item} /> : (
-          <span className="mono-l muted">({item.number})</span>
+          <span className="mono-l muted">({number ?? item.number})</span>
         )}
         <p className="h2 work-row__years">
           {item.dates[0]}
@@ -133,7 +133,7 @@ function WorkRow({ item }: { item: WorkCase }) {
         </ul>
       </div>
       <div className="work-row__desc">
-        <p className="body-m">{item.summary}</p>
+        <p className="body-m">{summary ?? item.summary}</p>
         <p className="mono-s work-row__meta">
           <span className="muted">{item.org}</span>
           {item.highlight && <span>{item.highlight}</span>}
@@ -143,23 +143,35 @@ function WorkRow({ item }: { item: WorkCase }) {
   )
 }
 
-export function WorkList({ headingYear = '2026' }: { headingYear?: string }) {
-  const main = WORK.filter((w) => w.kind === 'main')
-  const short = WORK.filter((w) => w.kind === 'short')
+/** 회사별 맞춤 홈에서 순서와 한 줄 설명을 바꿀 때 (content/variants.ts) */
+type WorkOrder = { main: string[]; short: string[]; summaries?: Record<string, string> }
+
+const pick = (slugs: string[]) => slugs.map((s) => WORK.find((w) => w.slug === s)).filter((w): w is WorkCase => !!w)
+
+export function WorkList({ headingYear = '2026', order }: { headingYear?: string; order?: WorkOrder }) {
+  const main = order ? pick(order.main) : WORK.filter((w) => w.kind === 'main')
+  const short = order ? pick(order.short) : WORK.filter((w) => w.kind === 'short')
+  const sum = (w: WorkCase) => order?.summaries?.[w.slug]
   return (
     <section className="work-list page-pad" id="work">
       <SectionHead title="Selected work" aside={<p className="h1">{headingYear}</p>} />
       <ul className="work-list__rows">
         {main.map((w) => (
-          <WorkRow key={w.slug} item={w} />
+          <WorkRow key={w.slug} item={w} summary={sum(w)} />
         ))}
       </ul>
       <div className="work-list__short-head">
         <SectionHead title="Short cases" muted aside={<p className="h1">2023 ~ 2026</p>} />
       </div>
       <ul className="work-list__rows">
-        {short.map((w) => (
-          <WorkRow key={w.slug} item={w} />
+        {short.map((w, i) => (
+          // 순서를 바꿔도 번호는 위에서부터 이어지게
+          <WorkRow
+            key={w.slug}
+            item={w}
+            summary={sum(w)}
+            number={order ? String(main.length + i + 1).padStart(2, '0') : undefined}
+          />
         ))}
       </ul>
     </section>
@@ -190,6 +202,36 @@ export function ToolsGrid() {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+/** 회사별 맞춤 홈: 공고 키워드와 이어지는 케이스. 원칙 카드와 같은 모양 */
+export function FitSection({ title, rows }: { title: string; rows: { label: string; case: string; proof: string }[] }) {
+  return (
+    <section className="principles page-pad" id="fit">
+      <SectionHead title={title} aside={<p className="mono-l muted">(0{rows.length})</p>} />
+      <ol className={`card-grid card-grid--${Math.min(rows.length, 4)}`}>
+        {rows.map((r) => {
+          const item = WORK.find((w) => w.slug === r.case)
+          return (
+            <li key={r.case} className="card card--principle">
+              <div className="card__top mono-s">
+                <span>{r.label}</span>
+              </div>
+              <div className="principle__body">
+                <h3 className="h2">{item?.title}</h3>
+                <p className="body-m">{r.proof}</p>
+              </div>
+              {item && (
+                <Link className="card__link mono-l principle__link" to={`/work/${item.slug}`}>
+                  케이스 보기 <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }

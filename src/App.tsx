@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
-import { HomePage } from './pages/HomePage'
+import { HomePage, VariantHomePage } from './pages/HomePage'
+import { VARIANTS } from './content/variants'
 import {
   AboutPage,
   CasePage,
@@ -29,6 +30,10 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {/* 회사별 맞춤 홈. 메뉴엔 없고 지원할 때 보낸 주소로만 들어와요 */}
+        {VARIANTS.map((v) => (
+          <Route key={v.slug} path={`/${v.slug}`} element={<VariantHomePage variant={v} />} />
+        ))}
         <Route path="/work" element={<WorkIndexPage />} />
         <Route path="/work/:slug" element={<CasePage />} />
         <Route path="/tools" element={<ToolsPage />} />

@@ -5,6 +5,7 @@
 
 import { CONTACT_LINE, TOOLS } from './site.ts'
 import { WORK } from './work.ts'
+import { VARIANTS } from './variants.ts'
 
 export const SITE_URL = 'https://www.hyeminyun.com'
 export const SITE_NAME = 'Hyemin Yun · Portfolio 2027'
@@ -16,6 +17,8 @@ export type PageMeta = {
   description: string
   image: string
   imageAlt: string
+  /** 검색 엔진에 노출하지 않을 페이지 (회사별 맞춤 홈) */
+  noindex?: boolean
 }
 
 /** 화면용 강조 표시(==, **)를 빼고 공유용 한 줄로 */
@@ -66,6 +69,14 @@ export const PAGE_META: PageMeta[] = [
     image: `/og/work-${w.slug}.png`,
     imageAlt: `${w.title}. ${w.heroPill}`,
   })),
+  ...VARIANTS.map((v) => ({
+    path: `/${v.slug}`,
+    title: v.meta.title,
+    description: v.meta.description,
+    image: DEFAULT_IMAGE,
+    imageAlt: 'Hyemin Yun Portfolio 2027',
+    noindex: true,
+  })),
   ...TOOLS.map((t) => ({
     path: `/tools/${t.slug}`,
     title: `${t.name} · Hyemin Yun`,
@@ -83,7 +94,7 @@ export function metaTags(m: PageMeta) {
   return [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    ...(m.noindex ? [`<meta name="robots" content="noindex, nofollow" />`] : [`<link rel="canonical" href="${url}" />`]),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta property="og:locale" content="ko_KR" />`,
