@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
+import { useVariantBase } from './VariantBase'
 import { CONTACT_LINE, CONTACT_LINKS, PRINCIPLES, RESUME_PDF, STATEMENT, TOOLS } from '../content/site'
 
 /* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
@@ -106,6 +107,7 @@ function WorkThumb({ item }: { item: WorkCase }) {
 }
 
 function WorkRow({ item, number, summary }: { item: WorkCase; number?: string; summary?: string }) {
+  const base = useVariantBase()
   return (
     <li className={`work-row work-row--${item.kind}`}>
       {/* 줄 전체가 링크: ::after가 줄을 덮어요 */}
@@ -120,7 +122,7 @@ function WorkRow({ item, number, summary }: { item: WorkCase; number?: string; s
       </div>
       <div className="work-row__title">
         <h3 className="h2">
-          <Link className="work-row__link" to={`/work/${item.slug}`}>
+          <Link className="work-row__link" to={`${base}/work/${item.slug}`}>
             {item.title}
           </Link>
         </h3>
@@ -208,6 +210,7 @@ export function ToolsGrid() {
 
 /** 회사별 맞춤 홈: 공고 키워드와 이어지는 케이스. 원칙 카드와 같은 모양 */
 export function FitSection({ title, rows }: { title: string; rows: { label: string; case: string; proof: string }[] }) {
+  const base = useVariantBase()
   return (
     <section className="principles page-pad" id="fit">
       <SectionHead title={title} aside={<p className="mono-l muted">(0{rows.length})</p>} />
@@ -224,7 +227,7 @@ export function FitSection({ title, rows }: { title: string; rows: { label: stri
                 <p className="body-m">{r.proof}</p>
               </div>
               {item && (
-                <Link className="card__link mono-l principle__link" to={`/work/${item.slug}`}>
+                <Link className="card__link mono-l principle__link" to={`${base}/work/${item.slug}`}>
                   케이스 보기 <span aria-hidden="true">→</span>
                 </Link>
               )}

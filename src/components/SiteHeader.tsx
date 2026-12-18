@@ -1,10 +1,12 @@
 import { Link, NavLink } from 'react-router'
 import { NAV } from '../content/site'
+import { useVariantBase } from './VariantBase'
 
 export function SiteHeader({ className = '' }: { className?: string }) {
+  const base = useVariantBase()
   return (
     <header className={`site-header ${className}`}>
-      <Link className="site-header__brand" to="/">
+      <Link className="site-header__brand" to={base || '/'}>
         Hyemin Yun
       </Link>
       <nav aria-label="주요 메뉴">

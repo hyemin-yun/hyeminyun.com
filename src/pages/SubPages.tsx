@@ -9,6 +9,7 @@ import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../componen
 import { ABOUT, TOOLS } from '../content/site'
 import { FocusDim } from '../components/FocusDim'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
+import type { Variant } from '../content/variants'
 import { usePageTitle } from './usePageTitle'
 
 /* 섹션 머리 이름. 맥락은 레퍼런스처럼 문제 정의로 읽히게 해요 */
@@ -459,19 +460,24 @@ function DecisionBlock({ d, layout = 'split', annotated = false, n }: { d: NonNu
 }
 
 /* ── /work/:slug ── */
-export function CasePage() {
+export function CasePage({ variant }: { variant?: Variant } = {}) {
   const { slug } = useParams()
-  const item = findCase(slug)
+  const found = findCase(slug)
+  // 회사별 버전이면 그 버전 순서 안에 있는 케이스만, 첫 문장은 그 버전 문구로
+  const inVariant = !variant || (found && [...variant.main, ...variant.short].includes(found.slug))
+  const item = found && inVariant ? { ...found, ...variant?.cases?.[found.slug] } : undefined
   usePageTitle(item?.title ?? 'Not found')
-  if (!item) return <NotFoundPage />
+  if (!item || !found) return <NotFoundPage />
 
-  const index = WORK.indexOf(item)
+  const index = WORK.indexOf(found)
+  const base = variant ? `/${variant.slug}` : ''
+  const order = variant ? [...variant.main, ...variant.short] : WORK.map((w) => w.slug)
+  const next = findCase(order[(order.indexOf(item.slug) + 1) % order.length]) ?? WORK[(index + 1) % WORK.length]
   // 케이스마다 배치 조합이 달라지도록 순서를 밀어요 (같은 모양이 페이지마다 반복되지 않게)
   const POINT_LAYOUTS = ['split', 'bento', 'wide', 'number', 'flip', 'center']
   const ctxLayout = ['card', 'split', 'quote', 'card', 'quote', 'split', 'card'][index % 7]
   const resLayout = index % 2 ? 'line' : 'tiles'
   const retroLayout = index % 2 ? 'cols' : 'quote'
-  const next = WORK[(index + 1) % WORK.length]
   // 결정 개수가 케이스마다 달라서 Decision 칸은 데이터 수만큼 만들어요
   const decisionNames = (item.decisions ?? [0, 0, 0]).map((_, i) => `Decision ${String(i + 1).padStart(2, '0')}`)
   const sections =
@@ -572,7 +578,7 @@ export function CasePage() {
           />
           <nav className="next-case page-pad" aria-label="다음 케이스" style={{ marginTop: 'var(--space-section)' }}>
             <p className="mono-l muted caps">(Next)</p>
-            <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
+            <Link className="next-case__link display-sm" to={`${base}/work/${next.slug}`}>
               {next.title} →
             </Link>
           </nav>
@@ -787,7 +793,7 @@ export function CasePage() {
 
         <nav className="next-case page-pad" aria-label="다음 케이스">
           <p className="mono-l muted caps">(Next)</p>
-          <Link className="next-case__link display-sm" to={`/work/${next.slug}`}>
+          <Link className="next-case__link display-sm" to={`${base}/work/${next.slug}`}>
             {next.title} →
           </Link>
         </nav>
