@@ -193,7 +193,7 @@ export function CaseStory({ item, demo, outputs }: { item: WorkCase; demo?: Reac
           )}
           {s.impact.diagram && <Diagram k={s.impact.diagram} />}
           {item.compare && (
-            <ul className="cs-compare">
+            <ul className={`cs-compare${item.compare.length === 1 ? ' cs-compare--single' : ''}`}>
               {item.compare.map((c) => (
                 <li key={c.title}>
                   <p className="cs-compare__title">{c.title}</p>
