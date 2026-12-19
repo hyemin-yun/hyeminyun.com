@@ -89,6 +89,62 @@ export const VARIANTS: Variant[] = [
       description: '복잡한 정책을 쉬운 화면으로 바꾸는 프로덕트 디자이너 윤혜민입니다. 환전 앱, 운영 도구, 기관투자자용 SaaS의 알림 규칙을 설계했습니다.',
     },
   },
+  {
+    slug: 'apex',
+    company: 'APEX Mobility',
+    statement:
+      '상태가 복잡한 서비스를 쉬운 흐름으로 바꾸는 프로덕트 디자이너. 고객과 운영자의 흐름을 함께 설계하고, 시스템으로 정리한 뒤, AI와 함께 동작하는 화면으로 확인합니다.',
+    main: ['bottari', 'coui', 'cocode-ide'],
+    short: ['store-operations-flow', 'cocode-im', 'notification-rules'],
+    summaries: {
+      bottari: '지도에서 만날 장소를 고르고 약속까지 이어지는 C2C 환전 앱과 운영 콘솔을 처음부터 설계',
+      coui: '디자인 기준을 코드와 AI 에이전트가 같은 규칙으로 쓰도록 다시 만든 디자인 시스템',
+      'cocode-ide': 'AI 에이전트가 일하는 동안 바뀌는 상태를 보여 주고 묻는 흐름을 설계한 데스크톱 앱',
+      'store-operations-flow': '매장 운영자의 업무 순서를 따라가 상품 처리 단계를 6단계에서 3단계로 줄인 운영자 도구',
+      'cocode-im': '15개 페이지 프로토타입을 AI 도구로 직접 만들어 넘긴 회사 사이트 개편',
+    },
+    cases: {
+      bottari: {
+        overviewLead:
+          'Bottari FX는 처음 보는 사람끼리 만나 현금을 바꾸는 환전 앱입니다. 지도에서 만날 장소를 고르고 대화에서 약속을 잡는 흐름부터 운영 콘솔까지, ==고객과 운영자가 함께 쓰는 서비스를 처음부터== 설계했습니다.',
+      },
+      'cocode-ide': {
+        overviewLead:
+          'Cocode IDE는 말로 앱을 만들고 AI가 코드를 고쳐 주는 데스크톱 앱입니다. 에이전트가 일하는 동안 ==무엇이 바뀌는지 보여 주고 먼저 묻는 흐름==을 기획하고 디자인해 2026년 10월에 출시했습니다.',
+      },
+      'store-operations-flow': {
+        overviewLead:
+          'Mobile ERP는 AI 무인매장 운영자가 매장에서 입고, 재고 확인, 폐기를 처리하는 운영자 도구입니다. 재고와 유통기한처럼 계속 바뀌는 상태를 ==운영자가 일하는 순서대로== 볼 수 있게 다시 설계했습니다.',
+      },
+    },
+    fitTitle: '에이펙스 모빌리티 공고와 이어지는 경험',
+    fit: [
+      {
+        label: '고객 경험 0→1',
+        case: 'bottari',
+        proof: '로고도 없던 서비스를 브랜드부터 시작해, 지도에서 안전한 장소를 고르고 대화에서 약속을 잡는 흐름까지 설계했습니다.',
+      },
+      {
+        label: '운영자 도구',
+        case: 'store-operations-flow',
+        proof: '운영팀 인터뷰와 매장 QA로 실제 업무 순서를 찾고, 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      },
+      {
+        label: '디자인 기준을 코드와 AI에',
+        case: 'coui',
+        proof: '디자인 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 옮겨 사람과 AI가 같은 기준으로 만들게 했습니다.',
+      },
+      {
+        label: 'AI로 만든 프로토타입',
+        case: 'cocode-im',
+        proof: '15개 페이지 프로토타입과 히어로 애니메이션을 Claude Code와 함께 코드로 만들어 개발팀에 넘겼습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · APEX Mobility Product Designer 지원',
+      description: '상태가 복잡한 서비스를 쉬운 흐름으로 바꾸는 프로덕트 디자이너 윤혜민입니다. 고객 앱과 운영자 도구, 코드와 AI에 연결된 디자인 시스템을 만들었습니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
