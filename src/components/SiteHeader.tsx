@@ -14,7 +14,7 @@ export function SiteHeader({ className = '' }: { className?: string }) {
           {NAV.map((item) => (
             <li key={item.to}>
               {/* NavLink는 지금 보고 있는 페이지 메뉴에 aria-current="page"를 붙여 줘요 */}
-              <NavLink to={item.to}>{item.label}</NavLink>
+              <NavLink to={base && item.to === '/work' ? `${base}/work` : item.to}>{item.label}</NavLink>
             </li>
           ))}
         </ul>

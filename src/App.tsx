@@ -37,6 +37,13 @@ function App() {
         ))}
         {VARIANTS.map((v) => (
           <Route
+            key={`${v.slug}-work`}
+            path={`/${v.slug}/work`}
+            element={<VariantBase.Provider value={`/${v.slug}`}><WorkIndexPage variant={v} /></VariantBase.Provider>}
+          />
+        ))}
+        {VARIANTS.map((v) => (
+          <Route
             key={`${v.slug}-case`}
             path={`/${v.slug}/work/:slug`}
             element={<VariantBase.Provider value={`/${v.slug}`}><CasePage variant={v} /></VariantBase.Provider>}

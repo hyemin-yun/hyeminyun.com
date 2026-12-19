@@ -97,11 +97,11 @@ function metaItems(value: string) {
   ))
 }
 
-export function WorkIndexPage() {
+export function WorkIndexPage({ variant }: { variant?: Variant } = {}) {
   usePageTitle('Work')
   return (
     <PageShell>
-      <WorkGrid />
+      <WorkGrid variant={variant} />
       <ContactSection />
     </PageShell>
   )
