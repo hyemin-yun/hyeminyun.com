@@ -231,6 +231,8 @@
 .tools { padding-bottom: var(--space-section); }
 .principles { padding-top: 0; }
 .fit { padding-bottom: calc(var(--space-section) * 0.6); }
+.fit .principle__body { margin-top: clamp(64px, 6vw, 112px); }
+.fit .principle__link { margin-top: auto; padding-top: 24px; }
 
 .card-grid {
   display: grid;
