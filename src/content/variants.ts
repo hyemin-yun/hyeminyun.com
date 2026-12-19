@@ -23,6 +23,8 @@ export type Variant = {
   summaries?: Record<string, string>
   /** 이 버전에서만 바꾸는 케이스 첫 문장 (==핵심 구절== 표기 그대로) */
   cases?: Record<string, { overviewLead?: string }>
+  /** About 페이지 소개 문단을 이 회사용으로 바꿀 때 */
+  aboutParagraphs?: string[]
   fitTitle: string
   fit: FitRow[]
   meta: { title: string; description: string }
@@ -32,6 +34,10 @@ export const VARIANTS: Variant[] = [
   {
     slug: 'tossbank',
     company: 'Toss Bank',
+    aboutParagraphs: [
+      '복잡한 정책과 업무를 사람이 따라가기 쉬운 흐름으로 정리하는 일을 해 왔습니다. C2C 환전 앱 Bottari를 처음부터 설계했고, 기관투자자용 금융 SaaS에서는 알림 규칙과 디자인 시스템을 만들었습니다.',
+      '무인매장 ERP에서는 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다. 지금은 코코드의 유일한 디자이너로 문제 정의부터 출시까지 맡고 있습니다.',
+    ],
     statement:
       '복잡한 정책을 쉬운 화면으로 바꾸는 프로덕트 디자이너. 사용자가 실제로 겪는 흐름을 살피고, 규칙을 설계하고 시스템으로 정리한 뒤, 직접 만들어 확인합니다.',
     main: ['bottari', 'cocode-ide', 'coui'],

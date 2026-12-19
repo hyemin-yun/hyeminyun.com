@@ -9,9 +9,9 @@ import { ContactSection, Placeholder, SectionHead, ToolsGrid } from '../componen
 import { ABOUT, TOOLS } from '../content/site'
 import { FocusDim } from '../components/FocusDim'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
-import type { Variant } from '../content/variants'
+import { VARIANTS, type Variant } from '../content/variants'
 import { usePageTitle } from './usePageTitle'
-import { useLinkTo } from '../components/VariantBase'
+import { useLinkTo, useVariantBase } from '../components/VariantBase'
 
 /* 섹션 머리 이름. 맥락은 레퍼런스처럼 문제 정의로 읽히게 해요 */
 const SECTION_LABELS: Record<string, string> = {
@@ -949,6 +949,8 @@ export function ToolPage() {
 /* ── /about ── */
 export function AboutPage() {
   usePageTitle('About')
+  const base = useVariantBase()
+  const paragraphs = VARIANTS.find((v) => `/${v.slug}` === base)?.aboutParagraphs ?? ABOUT.paragraphs
   return (
     <PageShell>
       <section className="about-intro page-pad">
@@ -956,7 +958,7 @@ export function AboutPage() {
           <p className="mono-l muted caps">(About)</p>
           <h1 className="h1">{ABOUT.headline.split('\n').map((line, i) => <span key={i} className="about-line">{i > 0 ? ' ' : ''}{line}</span>)}</h1>
           <div className="about-intro__cols">
-            {ABOUT.paragraphs.map((p) => (
+            {paragraphs.map((p) => (
               <p key={p} className="body-m">
                 {p}
               </p>
