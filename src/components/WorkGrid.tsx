@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
 import { TOOLS } from '../content/site'
 import { DeviceThumb } from './Sections'
-import { useVariantBase } from './VariantBase'
+import { useLinkTo, useVariantBase } from './VariantBase'
 import type { Variant } from '../content/variants'
 
 /* /work 페이지. 메인 케이스, 짧은 케이스, Tools가 한눈에 구분되도록 무게를 다르게 줘요.
@@ -69,6 +69,7 @@ function ShortRow({ w }: { w: WorkCase }) {
 }
 
 export function WorkGrid({ variant }: { variant?: Variant } = {}) {
+  const linkTo = useLinkTo()
   const { main: MAIN, short: SHORT } = ordered(variant)
   return (
     <div className="wk page-pad">
@@ -91,7 +92,7 @@ export function WorkGrid({ variant }: { variant?: Variant } = {}) {
             <li key={t.slug} className="wk-tool">
               <p className="mono-l muted">{t.type}</p>
               <h3 className="h2">
-                <Link className="work-cell__link" to={`/tools/${t.slug}`}>{t.name}</Link>
+                <Link className="work-cell__link" to={linkTo(`/tools/${t.slug}`)}>{t.name}</Link>
               </h3>
               <p className="body-s">{t.description}</p>
               <span className="mono-l wk-tool__go" aria-hidden="true">→</span>

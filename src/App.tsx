@@ -49,6 +49,21 @@ function App() {
             element={<VariantBase.Provider value={`/${v.slug}`}><CasePage variant={v} /></VariantBase.Provider>}
           />
         ))}
+        {/* 회사 버전 안에서 About·Tools·Contact로 가도 그 회사 주소가 유지돼요 */}
+        {VARIANTS.flatMap((v) =>
+          [
+            ['about', <AboutPage />],
+            ['contact', <ContactPage />],
+            ['tools', <ToolsPage />],
+            ['tools/:slug', <ToolPage />],
+          ].map(([path, page]) => (
+            <Route
+              key={`${v.slug}-${path}`}
+              path={`/${v.slug}/${path}`}
+              element={<VariantBase.Provider value={`/${v.slug}`}>{page}</VariantBase.Provider>}
+            />
+          )),
+        )}
         <Route path="/work" element={<WorkIndexPage />} />
         <Route path="/work/:slug" element={<CasePage />} />
         <Route path="/tools" element={<ToolsPage />} />

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { WORDS, type Direction } from '../content/hero'
+import { useLinkTo } from './VariantBase'
 
 const TITLES: Record<Direction, string> = { across: 'Across', down: 'Down' }
 
@@ -11,6 +12,7 @@ type Props = {
 }
 
 function ClueList({ direction, active, onHover, onSolve }: Props & { direction: Direction }) {
+  const linkTo = useLinkTo()
   const words = WORDS.filter((w) => w.direction === direction)
   return (
     <section className={`clues__group clues__group--${direction}`} aria-labelledby={`clues-${direction}`}>
@@ -36,7 +38,7 @@ function ClueList({ direction, active, onHover, onSolve }: Props & { direction: 
             {/* 링크가 줄 전체를 덮어서(CSS ::after) 단서 어디를 눌러도 이동해요 */}
             <Link
               className={`clue__link${w.link.hidden ? ' clue__link--hidden' : ''}`}
-              to={w.link.to}
+              to={linkTo(w.link.to)}
               onFocus={() => onHover(w.number)}
               onBlur={() => onHover(null)}
               onClick={(e) => {

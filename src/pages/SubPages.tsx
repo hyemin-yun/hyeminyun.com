@@ -11,6 +11,7 @@ import { FocusDim } from '../components/FocusDim'
 import { MAIN_SECTIONS, SHORT_SECTIONS, WORK, findCase, type Focus, type WorkCase } from '../content/work'
 import type { Variant } from '../content/variants'
 import { usePageTitle } from './usePageTitle'
+import { useLinkTo } from '../components/VariantBase'
 
 /* 섹션 머리 이름. 맥락은 레퍼런스처럼 문제 정의로 읽히게 해요 */
 const SECTION_LABELS: Record<string, string> = {
@@ -818,6 +819,7 @@ export function ToolsPage() {
 
 /* ── /tools/:slug ── */
 export function ToolPage() {
+  const linkTo = useLinkTo()
   const { slug } = useParams()
   const tool = TOOLS.find((t) => t.slug === slug)
   usePageTitle(tool?.name ?? 'Not found')
@@ -919,7 +921,7 @@ export function ToolPage() {
           </section>
         )}
         <div className="page-pad tool-back mono-l">
-          <Link to="/tools">← All tools</Link>
+          <Link to={linkTo('/tools')}>← All tools</Link>
         </div>
         {tool.points && (
           <section className="wire-section page-pad">
@@ -1044,6 +1046,7 @@ export function ContactPage() {
 
 /* ── 없는 주소 ── */
 export function NotFoundPage() {
+  const linkTo = useLinkTo()
   usePageTitle('Not found')
   return (
     <PageShell>
@@ -1051,8 +1054,8 @@ export function NotFoundPage() {
         <p className="mono-l muted caps">(404)</p>
         <h1 className="h1">이 칸은 아직 비어 있습니다.</h1>
         <div className="link-row mono-l">
-          <Link to="/">← Home</Link>
-          <Link to="/work">Work</Link>
+          <Link to={linkTo('/')}>← Home</Link>
+          <Link to={linkTo('/work')}>Work</Link>
         </div>
       </section>
     </PageShell>

@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router'
 import { NAV } from '../content/site'
-import { useVariantBase } from './VariantBase'
+import { useLinkTo, useVariantBase } from './VariantBase'
 
 export function SiteHeader({ className = '' }: { className?: string }) {
   const base = useVariantBase()
+  const linkTo = useLinkTo()
   return (
     <header className={`site-header ${className}`}>
       <Link className="site-header__brand" to={base || '/'}>
@@ -14,7 +15,7 @@ export function SiteHeader({ className = '' }: { className?: string }) {
           {NAV.map((item) => (
             <li key={item.to}>
               {/* NavLink는 지금 보고 있는 페이지 메뉴에 aria-current="page"를 붙여 줘요 */}
-              <NavLink to={base && item.to === '/work' ? `${base}/work` : item.to}>{item.label}</NavLink>
+              <NavLink to={linkTo(item.to)}>{item.label}</NavLink>
             </li>
           ))}
         </ul>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { WORK, type WorkCase } from '../content/work'
-import { useVariantBase } from './VariantBase'
+import { useLinkTo, useVariantBase } from './VariantBase'
 import { CONTACT_LINE, CONTACT_LINKS, PRINCIPLES, RESUME_PDF, STATEMENT, TOOLS } from '../content/site'
 
 /* 여러 페이지에서 같이 쓰는 섹션들. 구조와 문구는 Figma Wireframe v0.4 · 실제 화면 기준이에요. */
@@ -51,6 +51,7 @@ export function SectionHead({ title, aside, muted }: { title: string; aside?: Re
 }
 
 export function Statement({ text = STATEMENT }: { text?: string } = {}) {
+  const linkTo = useLinkTo()
   return (
     <section className="statement page-pad" aria-labelledby="statement-label">
       <p id="statement-label" className="mono-l muted caps statement__label">
@@ -59,7 +60,7 @@ export function Statement({ text = STATEMENT }: { text?: string } = {}) {
       <div className="statement__text">
         <p className="h1">{text}</p>
         <div className="link-row mono-l">
-          <Link to="/about">More about me →</Link>
+          <Link to={linkTo('/about')}>More about me →</Link>
           <a href={RESUME_PDF} target="_blank" rel="noreferrer">
             Resume (PDF) ↗
           </a>
@@ -181,6 +182,7 @@ export function WorkList({ headingYear = '2026', order }: { headingYear?: string
 }
 
 export function ToolsGrid() {
+  const linkTo = useLinkTo()
   return (
     <section className="tools page-pad" id="tools">
       <SectionHead title="Tools I made" aside={<p className="mono-l muted">(0{TOOLS.length})</p>} />
@@ -189,7 +191,7 @@ export function ToolsGrid() {
           <li key={t.slug} className="card">
             <div className="card__top mono-s">
               <h3 className="mono-s">
-                <Link className="card__link" to={`/tools/${t.slug}`}>
+                <Link className="card__link" to={linkTo(`/tools/${t.slug}`)}>
                   {t.name}
                 </Link>
               </h3>
@@ -241,6 +243,7 @@ export function FitSection({ title, rows }: { title: string; rows: { label: stri
 
 // 일하는 원칙 4가지. 칸마다 근거 한 줄과 해당 케이스 링크 (칸 전체가 링크)
 export function Principles() {
+  const linkTo = useLinkTo()
   return (
     <section className="principles page-pad" id="principles">
       <SectionHead title="Principles" aside={<p className="mono-l muted">(0{PRINCIPLES.length})</p>} />
@@ -262,7 +265,7 @@ export function Principles() {
                 </p>
               </div>
               {item && (
-                <Link className="card__link mono-l principle__link" to={`/work/${item.slug}`}>
+                <Link className="card__link mono-l principle__link" to={linkTo(`/work/${item.slug}`)}>
                   {item.title} <span aria-hidden="true">→</span>
                 </Link>
               )}

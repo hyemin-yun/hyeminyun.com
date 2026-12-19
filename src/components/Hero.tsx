@@ -5,11 +5,13 @@ import { Clues } from './Clues'
 import { Crossword } from './Crossword'
 import { FallingMarks } from './FallingMarks'
 import { SiteHeader } from './SiteHeader'
+import { useLinkTo } from './VariantBase'
 import './Hero.css'
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const navigate = useNavigate()
+  const linkTo = useLinkTo()
   // 지금 마우스가 올라간 낱말 번호. 퍼즐과 단서가 같은 값을 보고 함께 칠해져요.
   const [active, setActive] = useState<number | null>(null)
   // 클릭해서 "정답 채우는 중"인 낱말 번호
@@ -23,13 +25,13 @@ export function Hero() {
     if (!word || solving) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) {
-      navigate(word.link.to)
+      navigate(linkTo(word.link.to))
       return
     }
     // 글자가 하나씩 검게 칠해지는 걸 보여 준 다음 페이지 이동
     setSolving(number)
     setActive(number)
-    timer.current = window.setTimeout(() => navigate(word.link.to), word.answer.length * 45 + 320)
+    timer.current = window.setTimeout(() => navigate(linkTo(word.link.to)), word.answer.length * 45 + 320)
   }
 
   return (
