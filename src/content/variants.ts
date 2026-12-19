@@ -114,7 +114,7 @@ export const VARIANTS: Variant[] = [
     slug: 'apex',
     company: 'APEX Mobility',
     aboutParagraphs: [
-      '고객이 쓰는 화면과 운영자가 쓰는 도구를 함께 설계해 왔습니다. Bottari에서는 고객 앱과 운영 콘솔을 처음부터 같이 만들었고, 파인더스에서는 매장 현장에서 직접 QA하며 운영자 흐름을 고쳤습니다.',
+      '고객이 쓰는 화면과 운영자가 쓰는 도구를 함께 설계해 왔습니다. 환전 앱 Bottari에서는 고객 앱과 운영 콘솔을 처음부터 같이 만들었고, 무인매장 ERP에서는 매장 현장에서 직접 QA하며 운영자 흐름을 고쳤습니다.',
       '디자인 기준을 토큰과 AI 규칙으로 옮겨, 코드와 AI가 같은 기준으로 화면을 만들게 했습니다. 아이디어는 Claude Code로 동작하는 화면까지 만들어 확인합니다.',
     ],
     aboutExperience: {
