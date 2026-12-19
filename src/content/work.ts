@@ -290,7 +290,7 @@ export const WORK: WorkCase[] = [
     tags: ['System', 'Tokens', 'Accessibility'],
     summary: '코드를 기준으로 Figma와 문서를 맞추는 디자인 시스템 파이프라인 구축',
     org: 'Cocode',
-    highlight: '130+ components',
+    highlight: '160+ components',
     overviewLead: '코코드의 디자인 시스템인 CoUI를 총괄하며, 웹과 Flutter 두 플랫폼에서 ==디자인과 코드가 같은 값을 쓰도록== 이끌었습니다.',
     overviewBody:
       '디자인에서 정한 것이 코드까지 온전히 가도록 반영 기준과 작업 순서를 정했습니다. 또 사람과 AI 에이전트가 같은 규칙을 보고 일하도록 규칙을 한곳에 맞췄습니다. 이제 누가 만들어도, 어느 플랫폼에서도 같은 기준의 컴포넌트가 나옵니다.',
