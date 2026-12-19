@@ -212,7 +212,7 @@ export function ToolsGrid() {
 export function FitSection({ title, rows }: { title: string; rows: { label: string; case: string; proof: string }[] }) {
   const base = useVariantBase()
   return (
-    <section className="principles page-pad" id="fit">
+    <section className="principles fit page-pad" id="fit">
       <SectionHead title={title} aside={<p className="mono-l muted">(0{rows.length})</p>} />
       <ol className={`card-grid card-grid--${Math.min(rows.length, 4)}`}>
         {rows.map((r) => {

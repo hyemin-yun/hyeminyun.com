@@ -230,6 +230,7 @@
 /* ── 카드 그리드 (Tools, How I work, Capabilities) ── */
 .tools { padding-bottom: var(--space-section); }
 .principles { padding-top: 0; }
+.fit { padding-bottom: calc(var(--space-section) * 0.6); }
 
 .card-grid {
   display: grid;

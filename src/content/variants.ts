@@ -61,7 +61,7 @@ export const VARIANTS: Variant[] = [
           'Cocode IDE는 말로 앱을 만들고 AI가 코드를 고쳐 주는 데스크톱 앱입니다. Free, Pro, Admin 권한마다 다른 정보를 ==하나의 화면 구조로== 정리하는 서비스 기획과 UX·UI 디자인을 맡아 2026년 10월에 출시했습니다.',
       },
     },
-    fitTitle: '토스뱅크 공고와 이어지는 경험',
+    fitTitle: '토스뱅크에서 이어갈 경험',
     fit: [
       {
         label: '외환 · 금융',
@@ -117,7 +117,7 @@ export const VARIANTS: Variant[] = [
           'Mobile ERP는 AI 무인매장 운영자가 매장에서 입고, 재고 확인, 폐기를 처리하는 운영자 도구입니다. 재고와 유통기한처럼 계속 바뀌는 상태를 ==운영자가 일하는 순서대로== 볼 수 있게 다시 설계했습니다.',
       },
     },
-    fitTitle: '에이펙스 모빌리티 공고와 이어지는 경험',
+    fitTitle: '에이펙스 모빌리티에서 이어갈 경험',
     fit: [
       {
         label: '고객 경험 0→1',
