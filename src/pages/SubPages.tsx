@@ -950,7 +950,10 @@ export function ToolPage() {
 export function AboutPage() {
   usePageTitle('About')
   const base = useVariantBase()
-  const paragraphs = VARIANTS.find((v) => `/${v.slug}` === base)?.aboutParagraphs ?? ABOUT.paragraphs
+  const variant = VARIANTS.find((v) => `/${v.slug}` === base)
+  const paragraphs = variant?.aboutParagraphs ?? ABOUT.paragraphs
+  const experience = ABOUT.experience.map((e) => ({ ...e, ...variant?.aboutExperience?.[e.company] }))
+  const capabilities = variant?.aboutCapabilities ?? ABOUT.capabilities
   return (
     <PageShell>
       <section className="about-intro page-pad">
@@ -970,7 +973,7 @@ export function AboutPage() {
       <section className="page-pad about-block">
         <SectionHead title="Experience" aside={<p className="h1">2023 ~ Now</p>} />
         <ul className="work-list__rows">
-          {ABOUT.experience.map((e) => (
+          {experience.map((e) => (
             <li key={e.company} className="work-row">
               <div className="work-row__date work-row__date--end">
                 <p className="h2 work-row__years">
@@ -994,7 +997,7 @@ export function AboutPage() {
       <section className="page-pad about-block">
         <SectionHead title="Capabilities" aside={<p className="mono-l muted">(04)</p>} />
         <ul className="card-grid card-grid--4">
-          {ABOUT.capabilities.map((c, i) => (
+          {capabilities.map((c, i) => (
             <li key={c.title} className="card card--cap">
               <h3 className="mono-s">
                 (0{i + 1}) {c.title}

@@ -25,6 +25,10 @@ export type Variant = {
   cases?: Record<string, { overviewLead?: string }>
   /** About 페이지 소개 문단을 이 회사용으로 바꿀 때 */
   aboutParagraphs?: string[]
+  /** About 경력 줄(회사 이름 기준)의 직함·설명을 바꿀 때 */
+  aboutExperience?: Record<string, { role?: string; desc?: string }>
+  /** About Capabilities를 통째로 바꿀 때 */
+  aboutCapabilities?: { title: string; items: string[] }[]
   fitTitle: string
   fit: FitRow[]
   meta: { title: string; description: string }
@@ -37,6 +41,17 @@ export const VARIANTS: Variant[] = [
     aboutParagraphs: [
       '복잡한 정책과 업무를 사람이 따라가기 쉬운 흐름으로 정리하는 일을 해 왔습니다. C2C 환전 앱 Bottari를 처음부터 설계했고, 기관투자자용 금융 SaaS에서는 알림과 활동 기록(Audit Log) 기능을 설계했습니다.',
       '무인매장 ERP에서는 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다. 지금은 코코드의 유일한 디자이너로 문제 정의부터 출시까지 맡고 있습니다.',
+    ],
+    aboutExperience: {
+      Cocode: { role: 'Product Designer', desc: 'C2C 환전 앱 Bottari 0→1, Cocode IDE 요금제·권한 설계, 디자인 시스템 CoUI' },
+      Norric: { desc: '금융 SaaS 알림과 활동 기록(Audit Log), 디자인 시스템 0→1, UX writing과 QA 문서' },
+      'Fainders.AI': { desc: '운영자 Mobile ERP 업무 흐름 개선, 키오스크·입장 게이트·전자영수증, 현장 QA' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['정책 · 권한 설계', 'Workflow · IA', '내부 운영 도구', 'UX writing'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Design engineering', items: ['Figma ↔ code', 'Claude Code · MCP', 'Figma plugins', 'GitHub'] },
+      { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
     ],
     statement:
       '복잡한 정책을 쉬운 화면으로 바꾸는 프로덕트 디자이너. 사용자가 실제로 겪는 흐름을 살피고, 규칙을 설계하고 시스템으로 정리한 뒤, 직접 만들어 확인합니다.',
@@ -98,6 +113,20 @@ export const VARIANTS: Variant[] = [
   {
     slug: 'apex',
     company: 'APEX Mobility',
+    aboutParagraphs: [
+      '고객이 쓰는 화면과 운영자가 쓰는 도구를 함께 설계해 왔습니다. Bottari에서는 고객 앱과 운영 콘솔을 처음부터 같이 만들었고, 파인더스에서는 매장 현장에서 직접 QA하며 운영자 흐름을 고쳤습니다.',
+      '디자인 기준을 토큰과 AI 규칙으로 옮겨, 코드와 AI가 같은 기준으로 화면을 만들게 했습니다. 아이디어는 Claude Code로 동작하는 화면까지 만들어 확인합니다.',
+    ],
+    aboutExperience: {
+      Cocode: { desc: '고객 앱·운영 콘솔 0→1(Bottari), 디자인 기준을 코드와 AI로 잇는 CoUI, Cocode IDE' },
+      'Fainders.AI': { desc: '무인매장 운영자 도구와 현장 QA, 키오스크·입장 게이트·전자영수증 고객 화면' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['고객 · 운영자 흐름', 'Workflow · IA', '권한 설계', 'UX writing'] },
+      { title: 'Design engineering', items: ['Figma ↔ code', 'AI 프로토타입', 'Claude Code · MCP', 'Figma plugins', 'GitHub'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
+    ],
     statement:
       '복잡한 서비스를 쉬운 흐름으로 바꾸는 프로덕트 디자이너. 고객과 운영자의 경험을 함께 설계하고, 시스템으로 정리한 뒤, AI와 함께 구현합니다.',
     main: ['bottari', 'coui', 'cocode-ide'],
