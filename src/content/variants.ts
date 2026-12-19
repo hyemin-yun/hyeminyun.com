@@ -93,7 +93,7 @@ export const VARIANTS: Variant[] = [
     slug: 'apex',
     company: 'APEX Mobility',
     statement:
-      '상태가 복잡한 서비스를 쉬운 흐름으로 바꾸는 프로덕트 디자이너. 고객과 운영자의 흐름을 함께 설계하고, 시스템으로 정리한 뒤, AI와 함께 동작하는 화면으로 확인합니다.',
+      '상태가 복잡한 서비스를 쉬운 흐름으로 바꾸고, 직접 만들어 확인하는 프로덕트 디자이너입니다.',
     main: ['bottari', 'coui', 'cocode-ide'],
     short: ['store-operations-flow', 'cocode-im', 'notification-rules'],
     summaries: {
