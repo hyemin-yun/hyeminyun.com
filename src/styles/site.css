@@ -1311,7 +1311,7 @@
 .wk-short__row { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr) 180px 160px; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .wk-short__title { margin: 0; }
 .wk-short__sum { margin: 0; }
-.wk-short__thumb { height: 100px; display: flex; align-items: center; justify-content: flex-end; }
+.wk-short__thumb { height: 100px; display: flex; align-items: center; justify-content: center; }
 .wk-short__thumb .work-thumb { margin: 0; }
 .wk-short__thumb.work-cell__cover--browser .work-thumb, .wk-short__thumb.work-cell__cover--app .work-thumb { width: 160px; }
 .wk-short__thumb.work-cell__cover--phone .work-thumb { height: 100px; --phone-h: 100px; }
