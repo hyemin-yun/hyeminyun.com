@@ -180,6 +180,62 @@ export const VARIANTS: Variant[] = [
       description: '상태가 복잡한 서비스를 쉬운 흐름으로 바꾸는 프로덕트 디자이너 윤혜민입니다. 고객 앱과 운영자 도구, 코드와 AI에 연결된 디자인 시스템을 만들었습니다.',
     },
   },
+  {
+    slug: 'bioresearch',
+    company: 'Bio-Research.AI',
+    aboutParagraphs: [
+      '프로덕트와 브랜드를 함께 설계해 왔습니다. C2C 환전 앱 Bottari에서는 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 만들었고, 회사 사이트 cocode.im 개편에서는 비주얼과 모션 방향을 정했습니다.',
+      '디자인 토큰과 컴포넌트 규칙을 정하고, 그 기준을 개발팀과 AI가 같은 저장소에서 쓰도록 옮겼습니다. 디자인 시스템 문서 사이트는 Claude Code로 직접 구현해 배포했습니다.',
+    ],
+    aboutExperience: {
+      Cocode: { desc: '디자인 시스템 CoUI와 문서 사이트, C2C 환전 앱 Bottari 브랜드·앱 0→1, cocode.im 개편, Cocode IDE' },
+      Norric: { desc: '기관투자자용 B2B SaaS 알림 규칙과 활동 기록(Audit Log), 디자인 시스템 0→1, UX writing과 QA 문서' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['Workflow · IA', 'B2B · Admin', '권한 설계', 'UX writing'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Brand', items: ['브랜드 가이드', '랜딩 페이지', 'Motion · 그래픽'] },
+      { title: 'Design engineering', items: ['Claude Code · MCP', 'Figma ↔ code', 'Figma plugins', 'GitHub'] },
+    ],
+    statement:
+      '복잡한 정보를 빠르게 읽히는 화면으로 정리하는 프로덕트 디자이너. 디자인 시스템과 브랜드 기준을 세우고, AI 도구로 직접 구현해 확인합니다.',
+    main: ['coui', 'bottari', 'cocode-ide'],
+    short: ['cocode-im', 'notification-rules'],
+    summaries: {
+      coui: '토큰과 컴포넌트 규칙을 다시 정하고, 개발팀과 AI가 같은 기준으로 쓰도록 문서 사이트까지 직접 구현한 디자인 시스템',
+      bottari: '로고도 없던 C2C 환전 서비스의 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 설계',
+      'cocode-ide': 'AI 에이전트가 일하는 동안 바뀌는 상태를 보여 주고 묻는 흐름을 설계한 데스크톱 앱',
+      'cocode-im': '비주얼과 모션 방향을 정하고, 15개 페이지 프로토타입을 AI 도구로 직접 만들어 넘긴 회사 사이트 개편',
+      'notification-rules': '기관투자자용 B2B SaaS에서 알림이 다음 할 일이 되도록 무엇을 누구에게 보여 줄지 정한 규칙',
+    },
+    fitTitle: 'Bio-Research.AI에서 이어갈 경험',
+    fit: [
+      {
+        label: '토큰과 컴포넌트를 개발과 같은 기준으로',
+        case: 'coui',
+        proof: '디자인 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 옮겨 개발자와 AI가 같은 기준으로 만들게 했고, 문서 사이트는 직접 구현해 배포했습니다.',
+      },
+      {
+        label: '프로덕트와 브랜드를 함께',
+        case: 'bottari',
+        proof: '로고도 없던 서비스의 브랜드 가이드를 만들고, 고객 앱과 운영 콘솔 화면까지 처음부터 설계했습니다.',
+      },
+      {
+        label: '랜딩 페이지 리뉴얼',
+        case: 'cocode-im',
+        proof: '회사 사이트 개편에서 비주얼과 모션 방향을 정하고, 15개 페이지 프로토타입을 Claude Code와 함께 코드로 만들어 넘겼습니다.',
+      },
+      {
+        label: '투자기관이 쓰는 B2B SaaS',
+        case: 'notification-rules',
+        proof: '기관투자자용 SaaS에서 프로젝트를 열지 않아도 다음 할 일을 알 수 있도록 알림 규칙을 설계했습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · Bio-Research.AI Product Designer 지원',
+      description: '복잡한 정보를 빠르게 읽히는 화면으로 정리하는 프로덕트 디자이너 윤혜민입니다. 디자인 시스템과 브랜드 기준을 세우고, AI 도구로 직접 구현해 확인합니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
