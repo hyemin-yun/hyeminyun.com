@@ -358,6 +358,64 @@ export const VARIANTS: Variant[] = [
       description: '설계한 것을 직접 만들어 확인하는 프로덕트 디자이너 윤혜민입니다. 현장의 업무 순서에서 문제를 찾고, 화면과 규칙으로 풀어낸 뒤, 개발팀과 같은 코드로 완성합니다.',
     },
   },
+  {
+    slug: 'ride',
+    company: 'Ride',
+    aboutParagraphs: [
+      '서비스의 처음부터 운영까지 넓게 맡아 왔습니다. C2C 환전 앱 Bottari에서는 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 설계했고, 무인매장 운영 도구에서는 운영팀 인터뷰와 매장 QA로 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      '지금은 코코드의 유일한 디자이너로 앱과 데스크톱 제품, 회사 웹사이트, 디자인 시스템을 함께 맡고 있습니다. 설계한 화면은 Claude Code로 직접 구현해, 실제로 동작하는 상태에서 확인합니다.',
+    ],
+    aboutExperience: {
+      Cocode: { role: 'Product Designer', desc: 'C2C 환전 앱 Bottari 브랜드·앱·운영 콘솔 0→1, 회사 사이트 cocode.im 개편, Cocode IDE, 디자인 시스템 CoUI' },
+      Norric: { desc: 'B2B SaaS 기능 고도화와 UX writing 가이드, 알림 규칙과 활동 기록(Audit Log), 디자인 시스템 0→1' },
+      'Fainders.AI': { desc: '운영자 Mobile ERP 업무 흐름 개선, 키오스크·입장 게이트·전자영수증, 현장 QA' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['Web · App', 'B2B · Admin', 'Workflow · IA', 'UX writing'] },
+      { title: 'Brand · Graphic', items: ['브랜드 가이드', '웹사이트', 'Motion · Lottie'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Design engineering', items: ['Claude Code · MCP', 'Figma ↔ code', 'Figma plugins'] },
+    ],
+    statement:
+      '서비스의 처음부터 운영까지 넓게 설계하는 프로덕트 디자이너. 고객 앱과 운영 어드민을 함께 만들고, 브랜드와 웹사이트까지 같은 기준으로 다듬습니다.',
+    main: ['bottari', 'cocode-ide', 'coui'],
+    short: ['store-operations-flow', 'cocode-im', 'notification-rules'],
+    summaries: {
+      bottari: '로고도 없던 C2C 환전 서비스의 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 설계',
+      'cocode-ide': 'Free·Pro·Admin 권한마다 다른 정보를 하나의 구조로 정리하고 기획부터 출시까지 맡은 데스크톱 앱',
+      coui: '여러 제품이 같은 기준으로 만들어지도록 160개 이상 컴포넌트의 규칙을 다시 정한 디자인 시스템',
+      'store-operations-flow': '운영팀 인터뷰와 매장 QA로 업무 순서를 찾아 상품 처리 단계를 6단계에서 3단계로 줄인 운영자 도구',
+      'cocode-im': '비주얼과 모션 방향을 정하고, 프로토타입을 Claude Code로 직접 만들어 넘긴 회사 사이트 개편',
+      'notification-rules': '누가 무엇을 했는지 바로 읽히도록 알림의 중요도와 문장 규칙을 정한 B2B SaaS 알림',
+    },
+    fitTitle: '라이드에서 이어갈 경험',
+    fit: [
+      {
+        label: '고객 앱과 어드민을 함께',
+        case: 'bottari',
+        proof: '로고도 없던 서비스의 브랜드 가이드를 만들고, 고객 앱과 운영 콘솔 화면 106개를 처음부터 설계했습니다.',
+      },
+      {
+        label: '현장의 반복 업무',
+        case: 'store-operations-flow',
+        proof: '운영팀 인터뷰와 매장 QA로 실제 업무 순서를 찾고, 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      },
+      {
+        label: '브랜드와 웹사이트',
+        case: 'cocode-im',
+        proof: '회사 사이트 개편에서 비주얼과 모션 방향을 정하고, 15개 페이지 프로토타입을 Claude Code와 함께 코드로 만들어 넘겼습니다.',
+      },
+      {
+        label: 'UX 문구 기준',
+        case: 'notification-rules',
+        proof: '누가, 무엇을, 누구에게, 몇 건을 했는지 바로 읽히도록 알림 문장 규칙을 정했습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · Ride Product Designer 지원',
+      description: '서비스의 처음부터 운영까지 넓게 설계하는 프로덕트 디자이너 윤혜민입니다. 고객 앱과 운영 어드민을 함께 만들고, 브랜드와 웹사이트까지 같은 기준으로 다듬습니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
