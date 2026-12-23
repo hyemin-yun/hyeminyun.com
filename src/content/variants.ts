@@ -294,6 +294,70 @@ export const VARIANTS: Variant[] = [
       description: '앱의 경험과 기준을 함께 설계하는 프로덕트 디자이너 윤혜민입니다. 디자인 시스템을 직접 만들고 운영하며, 화면과 브랜드를 같은 기준으로 다듬습니다.',
     },
   },
+  {
+    slug: 'aroa',
+    company: 'Aroa Labs',
+    aboutParagraphs: [
+      '현장의 업무 순서에서 문제를 찾아 왔습니다. 무인매장 운영 도구에서는 운영팀 인터뷰와 매장 QA로 실제 순서를 찾아 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였고, 기관투자자용 B2B SaaS에서는 알림과 활동 기록(Audit Log)을 설계했습니다.',
+      '지금은 코코드의 유일한 디자이너로 디자인 시스템 CoUI를 총괄합니다. 토큰과 컴포넌트 규칙을 정하고, Claude Code와 함께 개발팀과 같은 저장소에 직접 반영합니다.',
+    ],
+    aboutExperience: {
+      Cocode: { desc: '디자인 시스템 CoUI 총괄과 코드 반영, AI 에이전트 데스크톱 앱 Cocode IDE, C2C 환전 앱 Bottari 0→1' },
+      Norric: { desc: '기관투자자용 B2B SaaS 알림 규칙과 활동 기록(Audit Log), 디자인 시스템 0→1, UX writing과 QA 문서' },
+      'Fainders.AI': { desc: '운영자 Mobile ERP 업무 흐름 개선과 현장 QA, 키오스크·입장 게이트·전자영수증' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['Workflow · IA', 'B2B · Admin', '현장 리서치 · QA', 'UX writing'] },
+      { title: 'Design engineering', items: ['Claude Code · MCP', 'Figma ↔ code', 'GitHub', 'Figma plugins'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
+    ],
+    statement:
+      '설계한 것을 직접 만들어 확인하는 프로덕트 디자이너. 현장의 업무 순서에서 문제를 찾고, 화면과 규칙으로 풀어낸 뒤, 개발팀과 같은 코드로 완성합니다.',
+    main: ['coui', 'cocode-ide', 'bottari'],
+    short: ['store-operations-flow', 'notification-rules', 'cocode-im'],
+    summaries: {
+      coui: '토큰과 컴포넌트 규칙을 다시 정하고, Claude Code와 함께 개발팀 저장소에 직접 반영한 디자인 시스템',
+      'cocode-ide': 'AI 에이전트가 일하는 동안 바뀌는 상태를 보여 주고 묻는 흐름을 기획부터 출시까지 맡은 데스크톱 앱',
+      bottari: '고객 앱과 운영 콘솔을 처음부터 함께 설계한 C2C 환전 서비스',
+      'store-operations-flow': '운영팀 인터뷰와 매장 QA로 업무 순서를 찾아 상품 처리 단계를 6단계에서 3단계로 줄인 운영자 도구',
+      'notification-rules': '기관투자자용 B2B SaaS에서 알림이 다음 할 일이 되도록 무엇을 누구에게 보여 줄지 정한 규칙',
+      'cocode-im': '15개 페이지 프로토타입을 Claude Code로 직접 만들어 개발팀에 넘긴 회사 사이트 개편',
+    },
+    cases: {
+      'store-operations-flow': {
+        overviewLead:
+          'Mobile ERP는 AI 무인매장 운영자가 매장에서 입고, 재고 확인, 폐기를 처리하는 운영자 도구입니다. 운영팀 인터뷰와 매장 QA로 ==운영자가 실제로 일하는 순서==를 찾아 다시 설계했습니다.',
+      },
+    },
+    fitTitle: '아로아랩스에서 이어갈 경험',
+    fit: [
+      {
+        label: '현장의 업무 도구',
+        case: 'store-operations-flow',
+        proof: '운영팀 인터뷰와 매장 QA로 실제 업무 순서를 찾고, 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      },
+      {
+        label: '개발팀과 같은 저장소에서',
+        case: 'coui',
+        proof: '160개 이상 컴포넌트의 규칙을 다시 정하고, Claude Code와 함께 개발팀 저장소에 직접 반영하며 리디자인을 이끌었습니다.',
+      },
+      {
+        label: '복잡한 B2B SaaS',
+        case: 'notification-rules',
+        proof: '기관투자자용 SaaS에서 여러 사람이 함께 쓰는 문서의 알림을 중요도와 문장 규칙으로 정리했습니다.',
+      },
+      {
+        label: 'AI로 만든 동작하는 결과물',
+        case: 'cocode-im',
+        proof: '15개 페이지 프로토타입과 히어로 애니메이션을 Claude Code와 함께 코드로 만들어 개발팀에 넘겼습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · Aroa Labs Product Designer 지원',
+      description: '설계한 것을 직접 만들어 확인하는 프로덕트 디자이너 윤혜민입니다. 현장의 업무 순서에서 문제를 찾고, 화면과 규칙으로 풀어낸 뒤, 개발팀과 같은 코드로 완성합니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
