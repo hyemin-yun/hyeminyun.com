@@ -416,6 +416,70 @@ export const VARIANTS: Variant[] = [
       description: '서비스의 처음부터 운영까지 넓게 설계하는 프로덕트 디자이너 윤혜민입니다. 고객 앱과 운영 어드민을 함께 만들고, 브랜드와 웹사이트까지 같은 기준으로 다듬습니다.',
     },
   },
+  {
+    slug: 'elice',
+    company: 'Elice',
+    aboutParagraphs: [
+      'AI가 일하는 과정을 사용자가 이해하고 믿을 수 있는 화면으로 설계해 왔습니다. Cocode IDE에서는 AI가 파일을 바꾸기 전에 바뀔 내용을 보여 주고 허용을 묻는 흐름을 기획하고 디자인해 출시했습니다.',
+      '여러 사용자가 함께 쓰는 제품의 요구사항을 하나의 흐름으로 정리하는 일도 해 왔습니다. 기관투자자용 B2B SaaS에서는 알림과 활동 기록(Audit Log)을, 무인매장에서는 고객 화면과 운영자 도구를 함께 설계했습니다. 지금은 디자인 시스템 CoUI를 총괄하며 확장 가능한 기준을 세우고 있습니다.',
+    ],
+    aboutExperience: {
+      Cocode: { desc: 'AI 에이전트 데스크톱 앱 Cocode IDE, 디자인 시스템 CoUI 총괄, C2C 환전 앱 Bottari 0→1, cocode.im 개편' },
+      Norric: { desc: '기관투자자용 B2B SaaS 알림 규칙과 활동 기록(Audit Log), 디자인 시스템 0→1, UX writing과 QA 문서' },
+      'Fainders.AI': { desc: '운영자 Mobile ERP 업무 흐름 개선, 키오스크·입장 게이트·전자영수증 고객 화면, 현장 QA' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['AI agent UX', 'B2B · SaaS', '권한 설계', 'Workflow · IA'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site'] },
+      { title: 'Design engineering', items: ['Claude Code · MCP', 'Figma ↔ code', 'Figma plugins', 'GitHub'] },
+      { title: 'Motion', items: ['Lottie', 'Video · motion graphics'] },
+    ],
+    statement:
+      'AI가 일하는 과정을 이해하고 믿을 수 있는 화면으로 설계하는 프로덕트 디자이너. 여러 사용자의 요구를 하나의 흐름으로 정리하고, 디자인 시스템으로 확장 가능한 기준을 세웁니다.',
+    main: ['cocode-ide', 'coui', 'bottari'],
+    short: ['notification-rules', 'store-operations-flow', 'cocode-im'],
+    summaries: {
+      'cocode-ide': 'AI 에이전트가 일하는 동안 무엇이 바뀌는지 보여 주고 먼저 묻는 흐름을 기획부터 출시까지 맡은 데스크톱 앱',
+      coui: '여러 제품이 같은 기준으로 확장되도록 160개 이상 컴포넌트의 규칙을 다시 정하고, 사람과 AI가 함께 쓰게 만든 디자인 시스템',
+      bottari: '고객 앱과 운영 콘솔을 처음부터 함께 설계한 C2C 환전 서비스',
+      'notification-rules': '여러 사람이 함께 쓰는 B2B SaaS에서 무엇을 누구에게 보여 줄지 정한 알림 규칙',
+      'store-operations-flow': '운영팀 인터뷰와 매장 QA로 업무 순서를 찾아 상품 처리 단계를 6단계에서 3단계로 줄인 운영자 도구',
+      'cocode-im': '15개 페이지 프로토타입을 Claude Code로 직접 만들어 넘긴 회사 사이트 개편',
+    },
+    cases: {
+      'cocode-ide': {
+        overviewLead:
+          'Cocode IDE는 말로 앱을 만들고 AI가 코드를 고쳐 주는 데스크톱 앱입니다. 에이전트가 일하는 동안 ==무엇이 바뀌는지 보여 주고 먼저 묻는 흐름==을 기획하고 디자인해 2026년 10월에 출시했습니다.',
+      },
+    },
+    fitTitle: '엘리스에서 이어갈 경험',
+    fit: [
+      {
+        label: 'AI 에이전트 경험',
+        case: 'cocode-ide',
+        proof: 'AI가 파일을 바꾸기 전에 바뀔 내용을 보여 주고 허용을 묻는 승인 흐름을 기획부터 출시까지 맡았습니다.',
+      },
+      {
+        label: '확장 가능한 디자인 시스템',
+        case: 'coui',
+        proof: '160개 이상 컴포넌트의 규칙을 다시 정하고, 디자이너와 개발자, AI가 같은 기준으로 화면을 만들게 했습니다.',
+      },
+      {
+        label: '여러 사용자가 쓰는 B2B SaaS',
+        case: 'notification-rules',
+        proof: '여러 사람이 함께 고치는 문서에서 놓치면 안 되는 알림을 중요도와 문장 규칙으로 정리했습니다.',
+      },
+      {
+        label: '고객과 운영자를 함께',
+        case: 'bottari',
+        proof: '고객 앱과 운영 콘솔을 처음부터 함께 설계해, 두 사용자가 같은 거래를 다른 관점에서 다루게 했습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · Elice Product Designer 지원',
+      description: 'AI가 일하는 과정을 이해하고 믿을 수 있는 화면으로 설계하는 프로덕트 디자이너 윤혜민입니다. 여러 사용자의 요구를 하나의 흐름으로 정리하고, 디자인 시스템으로 확장 가능한 기준을 세웁니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
