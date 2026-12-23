@@ -236,6 +236,64 @@ export const VARIANTS: Variant[] = [
       description: '복잡한 정보를 빠르게 읽히는 화면으로 정리하는 프로덕트 디자이너 윤혜민입니다. 디자인 시스템과 브랜드 기준을 세우고, AI 도구로 직접 구현해 확인합니다.',
     },
   },
+  {
+    slug: 'mpag',
+    company: 'MPAG',
+    aboutParagraphs: [
+      '앱을 처음 만드는 단계부터 실제로 쓰이는 단계까지 설계해 왔습니다. C2C 환전 앱 Bottari에서는 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 만들었고, 무인매장 운영 앱에서는 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      '지금은 코코드의 유일한 디자이너로 디자인 시스템 CoUI를 총괄합니다. 160개 이상 컴포넌트의 규칙을 다시 정하고, 디자이너와 개발자, AI가 같은 기준으로 화면을 만들도록 가이드와 검수 기준을 세웠습니다.',
+    ],
+    aboutExperience: {
+      Cocode: { role: 'Product Designer', desc: '디자인 시스템 CoUI 총괄, C2C 환전 앱 Bottari 브랜드·앱 0→1, Cocode IDE, cocode.im 개편' },
+      Norric: { desc: '뉴욕 기관투자자용 B2B SaaS 디자인 시스템 0→1, 알림 규칙과 활동 기록(Audit Log), UX writing과 QA 문서' },
+      'Fainders.AI': { desc: 'AI 무인매장 Mobile ERP 앱 업무 흐름 개선, 키오스크·입장 게이트·전자영수증, 현장 QA' },
+    },
+    aboutCapabilities: [
+      { title: 'Product design', items: ['App UX/UI', 'Workflow · IA', 'UX writing'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Docs site', 'Guidelines · QA'] },
+      { title: 'Brand · Graphic', items: ['브랜드 가이드', 'Motion · Lottie', 'Video · motion graphics'] },
+      { title: 'Design engineering', items: ['Figma ↔ code', 'Claude Code · MCP', 'Figma plugins'] },
+    ],
+    statement:
+      '앱의 경험과 기준을 함께 설계하는 프로덕트 디자이너. 디자인 시스템을 직접 만들고 운영하며, 화면과 브랜드를 같은 기준으로 다듬습니다.',
+    main: ['bottari', 'coui', 'cocode-ide'],
+    short: ['store-operations-flow', 'cocode-im', 'notification-rules'],
+    summaries: {
+      bottari: '로고도 없던 C2C 환전 앱의 브랜드 가이드부터 고객 앱과 운영 콘솔까지 처음부터 설계',
+      coui: '160개 이상 컴포넌트의 규칙을 다시 정하고, 디자이너와 개발자, AI가 같은 기준으로 쓰도록 운영하는 디자인 시스템',
+      'cocode-ide': 'AI 에이전트가 일하는 동안 바뀌는 상태를 보여 주고 묻는 흐름을 설계해 출시한 데스크톱 앱',
+      'store-operations-flow': '매장 운영자의 업무 순서를 따라가 상품 처리 단계를 6단계에서 3단계로 줄인 모바일 앱',
+      'cocode-im': '비주얼과 모션 방향을 정하고, 시안과 실제 페이지를 1px까지 맞춘 회사 사이트 개편',
+      'notification-rules': '뉴욕 기관투자자용 B2B SaaS에서 무엇을 누구에게 보여 줄지 정한 알림 규칙',
+    },
+    fitTitle: '엠피에이지에서 이어갈 경험',
+    fit: [
+      {
+        label: '앱 경험 0→1',
+        case: 'bottari',
+        proof: '로고도 없던 서비스의 브랜드 가이드를 만들고, 고객 앱과 운영 콘솔 화면 106개를 처음부터 설계했습니다.',
+      },
+      {
+        label: '디자인 시스템 구축과 운영',
+        case: 'coui',
+        proof: '160개 이상 컴포넌트의 색, 반경, 글자 규칙을 다시 정하고, 라이트·다크·고대비 4개 모드에서 새 대비 위반 0건을 지켰습니다.',
+      },
+      {
+        label: '그래픽과 모션',
+        case: 'cocode-im',
+        proof: '회사 사이트 개편에서 비주얼과 모션 방향을 정하고, 본문과 경쟁하던 그래픽을 정리해 읽히는 화면으로 바꿨습니다.',
+      },
+      {
+        label: '해외 사용자 대상 서비스',
+        case: 'notification-rules',
+        proof: '뉴욕 기관투자자를 위한 B2B SaaS에서 알림 규칙과 알림 문장 규칙을 설계했습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · MPAG Product Designer 지원',
+      description: '앱의 경험과 기준을 함께 설계하는 프로덕트 디자이너 윤혜민입니다. 디자인 시스템을 직접 만들고 운영하며, 화면과 브랜드를 같은 기준으로 다듬습니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
