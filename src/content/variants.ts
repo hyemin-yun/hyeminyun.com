@@ -480,6 +480,64 @@ export const VARIANTS: Variant[] = [
       description: 'AI가 일하는 과정을 이해하고 믿을 수 있는 화면으로 설계하는 프로덕트 디자이너 윤혜민입니다. 여러 사용자의 요구를 하나의 흐름으로 정리하고, 디자인 시스템으로 확장 가능한 기준을 세웁니다.',
     },
   },
+  {
+    slug: 'ohou',
+    company: 'Ohouse',
+    aboutParagraphs: [
+      'AI로 빠르게 만든 화면이 하나의 제품처럼 보이도록 기준을 세우고 직접 다듬어 왔습니다. 코코드에서는 디자인 시스템 CoUI의 리디자인을 총괄하며, 디자이너와 개발자, AI 에이전트가 같은 규칙으로 화면을 만들게 했습니다.',
+      '의견을 남기는 데서 멈추지 않고 Claude Code로 코드까지 직접 고칩니다. 회사 사이트 cocode.im은 Figma 시안과 1px 이내로 맞추고 라벨 대비를 4.5:1로 올렸습니다. 같은 실수가 다시 나오지 않도록, 고친 판단은 가이드와 저장소 규칙, 에이전트 스킬로 남깁니다.',
+    ],
+    aboutExperience: {
+      Cocode: { desc: '디자인 시스템 CoUI 리디자인 총괄과 AI 에이전트 규칙, cocode.im 구현 검수, Cocode IDE, C2C 환전 앱 Bottari 0→1' },
+      Norric: { desc: 'B2B SaaS 디자인 시스템 0→1, 알림 문장 규칙과 UX writing 가이드, 출시 전 QA 문서' },
+      'Fainders.AI': { desc: '운영자 Mobile ERP 업무 흐름 개선, 공통 컴포넌트와 UI 기준, 매장 현장 QA' },
+    },
+    aboutCapabilities: [
+      { title: 'Design QA', items: ['Layout · Type · Color', '대비 · 접근성', 'Figma ↔ code 1px'] },
+      { title: 'Design system', items: ['Tokens · Themes', 'Components', 'Guides · Docs site'] },
+      { title: 'AI workflow', items: ['Claude Code · MCP', 'Agent skills · rules', 'Figma plugins'] },
+      { title: 'Product design', items: ['Web · App', 'Workflow · IA', 'UX writing'] },
+    ],
+    statement:
+      'AI로 만든 화면을 하나의 제품처럼 다듬는 프로덕트 디자이너. 어긋난 부분은 코드까지 직접 고치고, 같은 실수가 다시 나오지 않도록 기준으로 남깁니다.',
+    main: ['coui', 'cocode-ide', 'bottari'],
+    short: ['cocode-im', 'store-operations-flow', 'notification-rules'],
+    summaries: {
+      coui: '160개 이상 컴포넌트의 규칙을 다시 정하고, 디자이너와 개발자, AI 에이전트가 같은 기준으로 화면을 만들게 한 디자인 시스템',
+      'cocode-ide': 'AI 에이전트가 일하는 동안 무엇이 바뀌는지 보여 주고 먼저 묻는 흐름을 기획부터 출시까지 맡은 데스크톱 앱',
+      bottari: '로고도 없던 서비스의 브랜드 가이드를 만들고, 화면 106개를 같은 기준으로 설계한 C2C 환전 앱',
+      'cocode-im': 'Claude Code로 15개 페이지를 직접 만들고, 시안과 1px 이내로 맞추고 라벨 대비를 4.5:1로 올린 회사 사이트',
+      'store-operations-flow': '운영팀 인터뷰와 매장 QA로 업무 순서를 찾아 상품 처리 단계를 6단계에서 3단계로 줄인 운영자 도구',
+      'notification-rules': '누가 무엇을 했는지 바로 읽히도록 알림의 중요도와 문장 규칙을 정한 B2B SaaS 알림',
+    },
+    fitTitle: '오늘의집에서 이어갈 경험',
+    fit: [
+      {
+        label: 'AI가 따르는 기준',
+        case: 'coui',
+        proof: '같은 규칙을 기여 가이드, 저장소 규칙, AI 에이전트 스킬 세 곳에 두어 사람과 AI가 같은 기준으로 화면을 만들게 했습니다.',
+      },
+      {
+        label: '코드까지 직접 교정',
+        case: 'cocode-im',
+        proof: '15개 페이지를 Claude Code로 직접 만들고, 주요 페이지를 Figma 시안과 1px 이내로 맞췄습니다.',
+      },
+      {
+        label: '컬러와 대비 검수',
+        case: 'coui',
+        proof: '상태 색을 눈이 아니라 대비로 계산해, 라이트·다크·고대비 4개 모드에서 새 대비 위반을 0건으로 만들었습니다.',
+      },
+      {
+        label: '사용자가 헤매는 흐름',
+        case: 'store-operations-flow',
+        proof: '운영팀 인터뷰와 매장 QA로 막히는 지점을 찾아, 상품 하나를 처리하는 단계를 6단계에서 3단계로 줄였습니다.',
+      },
+    ],
+    meta: {
+      title: 'Hyemin Yun · 오늘의집 AI UI Designer 지원',
+      description: 'AI로 만든 화면을 하나의 제품처럼 다듬는 프로덕트 디자이너 윤혜민입니다. 어긋난 부분은 코드까지 직접 고치고, 같은 실수가 다시 나오지 않도록 기준으로 남깁니다.',
+    },
+  },
 ]
 
 export const findVariant = (slug: string) => VARIANTS.find((v) => v.slug === slug)
