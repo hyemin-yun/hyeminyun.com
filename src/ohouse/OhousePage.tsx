@@ -14,6 +14,8 @@ import './ohouse.css'
 // 설명 대신 영상과 직접 조작하는 화면이 중심이에요. PDF 문구를 고치면 여기도 맞춰 주세요.
 
 const P = '/ohouse/'
+// 오늘의집용 이력서. 공개 페이지라 전화번호는 뺀 파일이에요
+const RESUME = '/hyemin-yun-resume-ohouse.pdf'
 const BACK = { x: 0.6, y: 0.9, w: 12.2, h: 4.8 }
 const SEARCH = { x: 87.95, y: 1.45, w: 2.6, h: 3.72, to: 'search', label: '검색 열기' }
 const PAGES = { x: 92, y: 1.45, w: 2.6, h: 3.72, to: 'pages', label: '페이지 모아 보기' }
@@ -251,7 +253,7 @@ export function OhousePage() {
         </div>
       </section>
 
-      <ContactSection links={CONTACT_LINKS.filter((l) => l.label !== 'Resume')} />
+      <ContactSection links={CONTACT_LINKS.map((l) => (l.label === 'Resume' ? { ...l, href: RESUME } : l))} />
     </div>
   )
 }
