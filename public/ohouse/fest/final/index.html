@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>새해 수납·살림 기획전</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  /* 글자: 크기 5개, 굵기 3개 */
+  --t-xl:22px;--t-lg:18px;--t-md:16px;--t-sm:14px;--t-xs:12px;
+  --w-r:400;--w-m:500;--w-b:700;
+  /* 색 */
+  --ink:#1F2330;--sub:#5F6675;--line:#E6E8EC;--bg:#F6F7F9;--blue:#3A63C8;--sale:#C9430F;--ivory:#FBF4E8;--sky:#E6F3FD;
+  /* 모서리 3개 */
+  --r-s:6px;--r-m:12px;--r-f:999px
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:var(--t-sm);font-weight:var(--w-r);letter-spacing:-.01em;line-height:1.5;color:var(--ink);background:#fff;max-width:430px;margin:0 auto;padding-bottom:96px;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:10;background:#fff;display:grid;grid-template-columns:88px 1fr 88px;align-items:center;height:56px;padding:0 8px}
+header h1{font-size:var(--t-lg);font-weight:var(--w-b);letter-spacing:-.02em;text-align:center}
+.ib{width:44px;height:44px;display:grid;place-items:center}
+.icons{display:flex}
+.hero{display:block;width:100%}
+section{padding:24px 20px}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-title{font-size:var(--t-xl);font-weight:var(--w-b);letter-spacing:-.025em;line-height:1.35}
+.more{color:var(--sub);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.more svg{width:16px;height:16px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 0}
+.category{text-align:center}
+.category i{display:block;width:68px;height:68px;margin:0 auto 8px}
+.category img{width:68px;height:68px;display:block}
+.category span{font-weight:var(--w-m)}
+@font-face{font-family:Orbit;src:url(orbit-latin-400-normal.woff2) format("woff2")}
+.cp{padding:40px 20px;margin:16px 0;text-align:center}.cp h3{font-size:var(--t-xl);font-weight:var(--w-b);letter-spacing:-.025em;line-height:1.35}.cp .d{font-size:var(--t-sm);margin-top:4px}.num{font-family:Orbit;line-height:1;letter-spacing:-.06em;display:block;font-weight:400}.cta2{display:block;width:100%;height:52px;margin-top:12px;background:var(--ink);color:#fff;font-size:var(--t-md);font-weight:var(--w-b);border-radius:var(--r-m)}
+.cp{background:#F7F0E4}
+.tk{position:relative;width:216px;margin:28px auto 0}.bd{height:252px;width:100%;display:flex;flex-direction:column;align-items:center;padding:28px 0 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#fff 20%,#8FACF0 100%);-webkit-mask:radial-gradient(circle 8px at 0 172px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 172px,#0000 97%,#000) right/51% 100% no-repeat}
+.bd small{font-size:var(--t-sm);font-weight:var(--w-m)}.num{font-size:76px;margin-top:22px;-webkit-text-stroke:.8px}.bd svg{width:34px;height:34px;margin-top:auto}
+.st{position:absolute;right:-40px;top:-22px;width:76px;height:76px;border-radius:var(--r-f);background:#C9430F;color:#fff;font-size:var(--t-sm);font-weight:var(--w-b);line-height:1.3;display:grid;place-items:center}
+.btn{height:44px;padding:0 16px;border-radius:var(--r-m);background:var(--blue);color:#fff;font-weight:var(--w-b)}
+.timer{display:flex;gap:4px;align-items:center;font-size:var(--t-md);font-weight:var(--w-b);font-variant-numeric:tabular-nums;color:var(--sale)}
+.deal-list{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px}
+.deal-card{flex:0 0 160px}
+.thumb{height:160px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:var(--r-m);background:#ECEEF1}
+.deal-info,.product-info{padding-top:12px}
+h4{font-size:var(--t-sm);font-weight:var(--w-r);line-height:1.45}
+.price{font-size:var(--t-lg);font-weight:var(--w-b);letter-spacing:-.02em;line-height:1.4;font-variant-numeric:tabular-nums}
+.price em{font-style:normal;color:var(--sale);margin-right:4px}
+.origin{font-size:var(--t-xs);color:var(--sub);text-decoration:line-through;margin-top:4px}
+.bar{height:4px;background:var(--line);border-radius:var(--r-f);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sale)}
+.sold{font-size:var(--t-xs);color:var(--sub);margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
+.product{display:flex;flex-direction:column}
+.product-info{display:flex;flex-direction:column;flex:1}
+.rank{position:absolute;top:8px;left:8px;width:24px;height:24px;display:grid;place-items:center;border-radius:var(--r-s);background:var(--ink);color:#fff;font-size:var(--t-xs);font-weight:var(--w-b)}
+.like{position:absolute;right:0;bottom:0;color:var(--ink)}
+.brand,.rating{font-size:var(--t-xs);color:var(--sub)}
+.product h4{margin:2px 0 4px}
+.rating{display:flex;align-items:center;gap:2px;margin:4px 0 12px}
+.rating svg,.stars svg{width:14px;height:14px;fill:#F2A516;stroke:none}
+.cart{width:100%;height:44px;margin-top:auto;border-radius:var(--r-m);border:1px solid var(--line);font-weight:var(--w-b)}
+.stars{display:flex}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;padding:12px 20px 20px;border-top:1px solid var(--line);display:flex;gap:8px}
+.bottom .share{width:52px;height:52px;border:1px solid var(--line);border-radius:var(--r-m);display:grid;place-items:center}
+.bottom .cta{flex:1;height:52px;border-radius:var(--r-m);background:var(--blue);color:#fff;font-size:var(--t-md);font-weight:var(--w-b)}
+
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:100px}
+nav{position:sticky;top:56px;z-index:9;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+nav a{flex:none;height:44px;min-width:44px;display:grid;place-items:center;color:var(--sub);text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--ink);font-weight:var(--w-b);border-color:var(--ink)}
+.head{text-align:center;margin-bottom:24px}
+.head .n{font-size:var(--t-xs);font-weight:var(--w-b);letter-spacing:.04em;color:var(--blue);margin-bottom:6px}
+.head p:last-child{color:var(--sub);margin-top:6px}
+.cp .n{font-size:var(--t-xs);font-weight:var(--w-b);letter-spacing:.04em;color:var(--blue);margin-bottom:6px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.sum a{color:inherit;text-decoration:none;padding:4px 0}
+.sum a+a{border-left:1px solid var(--line)}
+.sum span{display:block;color:var(--sub)}
+.sum b{display:block;font-size:var(--t-lg);font-weight:var(--w-b);letter-spacing:-.02em;margin-top:2px}
+.wide{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:52px;margin-top:20px;border-radius:var(--r-m);background:var(--ink);color:#fff;font-size:var(--t-md);font-weight:var(--w-b);text-decoration:none}
+.wide svg{width:18px;height:18px}
+.days{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#DFE8FD,#F2F6FF);padding:40px 20px;margin:16px 0}
+.days ol{list-style:none}
+.days li{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #1F233026}
+.days .num{text-align:center;transform:translateY(-12px);color:var(--blue)}
+.days h4{font-size:var(--t-lg);font-weight:var(--w-b);letter-spacing:-.02em}
+.days p{margin-top:2px}
+.space{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.space a{grid-column:span 2;height:128px;border-radius:var(--r-m);background:#ECEEF1;color:var(--ink);text-decoration:none;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.space a:nth-child(-n+2){grid-column:span 3;height:176px}
+.space b{font-size:var(--t-md);font-weight:var(--w-b);letter-spacing:-.01em}
+.svc{display:grid;gap:8px}
+.svc a{display:flex;align-items:center;justify-content:space-between;height:104px;padding:0 20px;border-radius:var(--r-m);background:var(--bg);color:inherit;text-decoration:none}
+.svc b{display:block;font-size:var(--t-md);font-weight:var(--w-b)}
+.svc span span{color:var(--sub)}
+.svc img{width:80px;height:80px}
+details{margin:8px 20px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:var(--w-m)}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;transform:rotate(90deg)}
+details[open] summary svg{transform:rotate(-90deg)}
+details ul{padding:0 0 16px 16px;color:var(--sub)}
+.home-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.home{scroll-snap-align:start;color:inherit;text-decoration:none}
+.home h4{letter-spacing:-.02em;line-height:1.35;font-weight:var(--w-b)}
+.home ul{list-style:none}
+.home li{display:flex;align-items:center;gap:12px}
+.home li span{flex:1}
+.home li b{font-weight:var(--w-b)}
+.home{position:relative;flex:0 0 300px;padding:24px 20px 20px;border-radius:var(--r-m);overflow:hidden}
+.home small{font-size:var(--t-sm);font-weight:var(--w-m)}
+.home h4{font-size:var(--t-xl);margin-top:4px}
+.home img{display:block;width:176px;height:176px;margin:8px auto 12px}
+.home dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding-top:16px;border-top:1px solid #1F233026}
+.home dt{font-weight:var(--w-m)}
+.home dd+dt,.home dd+dt+dd{font-weight:var(--w-b)}
+.home:nth-child(1){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#C4D3FA,#EEF3FE)}
+.home:nth-child(2){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#F8E3B4,#FDF6E6)}
+.home:nth-child(3){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#C9E8FA,#EFF8FE)}
+</style>
+</head>
+<body>
+<header><button class="ib" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>새해 기획전</h1><div class="icons"><button class="ib" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button><button class="ib" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.2l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></button></div></header>
+<img class="hero" src="banner.webp" alt="설맞이 살림 기획전. 새해 복 많이 담으세요. 수납·살림 최대 40%, 1월 2일부터 1월 11일까지">
+<nav aria-label="기획전 메뉴"><a href="#benefit" aria-current="true">혜택</a><a href="#deal">타임딜</a><a href="#days">3일 정리</a><a href="#space">공간별 수납</a><a href="#home">집 구경</a><a href="#best">베스트</a></nav>
+<section class="categories">
+<div class="category"><i><img src="icon/icon-chair.webp" alt=""></i><span>가구</span></div>
+<div class="category"><i><img src="icon/icon-bedding.webp" alt=""></i><span>침구</span></div>
+<div class="category"><i><img src="icon/icon-lamp.webp" alt=""></i><span>조명</span></div>
+<div class="category"><i><img src="icon/icon-pot.webp" alt=""></i><span>주방</span></div>
+<div class="category"><i><img src="icon/icon-storage.webp" alt=""></i><span>수납</span></div>
+<div class="category"><i><img src="icon/icon-hammer.webp" alt=""></i><span>시공</span></div>
+<div class="category"><i><img src="icon/icon-truck.webp" alt=""></i><span>이사</span></div>
+<div class="category"><i><img src="icon/icon-spray.webp" alt=""></i><span>청소</span></div>
+</section>
+<section id="benefit"><div class="sum"><a href="#best"><span>기획전</span><b>최대 40%</b></a><a href="#coupon"><span>새해 쿠폰</span><b>15%</b></a><a href="#deal"><span>타임딜</span><b>매일 열려요</b></a></div></section>
+<section class="cp" id="coupon"><p class="n">BENEFIT 1</p><h3>새해 쿠폰을 받아 보세요</h3><div class="tk"><button class="bd" aria-label="15% 쿠폰 받기"><small>3만 원 이상 구매 시</small><span class="num">15%</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11.500L12 16.500l5-5M5 20h14"/></svg></button><span class="st">1.11(월)<br>까지</span></div></section>
+<section class="deal" id="deal"><div class="head"><p class="n">BENEFIT 2</p><h3 class="section-title">하루만 여는 타임딜</h3></div>
+<div class="section-header"><span>오늘 마감까지</span><div class="timer">05:23:41</div></div>
+<div class="deal-list">
+<div class="deal-card"><div class="thumb"></div><div class="deal-info"><h4>3단 서랍 수납장</h4><div class="origin">59,000원</div><div class="price"><em>40%</em>35,400원</div><div class="bar"><i style="width:78%"></i></div><div class="sold">78% 판매됨</div></div></div>
+<div class="deal-card"><div class="thumb"></div><div class="deal-info"><h4>라탄 바구니 세트</h4><div class="origin">32,000원</div><div class="price"><em>30%</em>22,400원</div><div class="bar"><i style="width:54%"></i></div><div class="sold">54% 판매됨</div></div></div>
+<div class="deal-card"><div class="thumb"></div><div class="deal-info"><h4>밀폐 유리 용기</h4><div class="origin">24,000원</div><div class="price"><em>25%</em>18,000원</div><div class="bar"><i style="width:32%"></i></div><div class="sold">32% 판매됨</div></div></div>
+</div>
+</section>
+<section class="days" id="days"><div class="head"><p class="n">HOW TO</p><h3 class="section-title">설 전에 끝내는<br>3일 정리</h3></div>
+<ol>
+<li><span class="num">1</span><div><h4>옷장부터 비워요</h4><p>안 입는 옷부터 빼고 같은 옷걸이에 걸어요.</p></div></li>
+<li><span class="num">2</span><div><h4>주방은 자주 쓰는 순서로</h4><p>매일 쓰는 팬은 앞에, 명절 그릇은 위 칸에 둬요.</p></div></li>
+<li><span class="num">3</span><div><h4>현관은 바닥을 비워요</h4><p>손님 신발이 들어올 자리만큼 신발을 올려 둬요.</p></div></li>
+</ol>
+<a class="wide" href="#space">정리에 필요한 상품 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></section>
+<section id="space"><div class="head"><h3 class="section-title">어디부터 정리할까요?</h3><p>공간을 고르면 맞는 수납용품을 보여드려요</p></div>
+<div class="space"><a href="#"><b>옷장</b>옷걸이, 리빙박스</a><a href="#"><b>주방</b>팬 정리대, 용기</a><a href="#"><b>현관</b>신발 정리대</a><a href="#"><b>욕실</b>코너 선반</a><a href="#"><b>거실</b>서랍장</a></div></section>
+<section id="home"><div class="section-header"><h3 class="section-title">이 집은 이렇게 정리했어요</h3></div>
+<div class="home-list"><a class="home" href="#"><small>8평 원룸</small><h4>침대 밑을<br>옷장으로 써요</h4><img src="icon/icon-bedding.webp" alt=""><dl><dt>전</dt><dd>의자 위에 쌓인 겨울옷</dd><dt>후</dt><dd>리빙박스 두 개로 침대 밑에</dd></dl></a><a class="home" href="#"><small>좁은 주방</small><h4>팬은 겹치지 않고<br>세워 둬요</h4><img src="icon/icon-pot.webp" alt=""><dl><dt>전</dt><dd>꺼낼 때마다 와르르</dd><dt>후</dt><dd>정리대에 한 칸씩 세워서</dd></dl></a><a class="home" href="#"><small>세 식구 거실</small><h4>장난감 자리를<br>하나만 정해요</h4><img src="icon/icon-storage.webp" alt=""><dl><dt>전</dt><dd>바닥에 흩어진 장난감</dd><dt>후</dt><dd>바구니 하나에 모두 담기</dd></dl></a></div></section>
+<section id="best">
+<div class="section-header"><h3 class="section-title">베스트 상품</h3><a class="more" href="#">더보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+<div class="grid">
+<div class="product"><div class="thumb"><span class="rank">1</span><button class="like ib" aria-label="찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/></svg></button></div><div class="product-info"><div class="brand">홈스토리</div><h4>접이식 리빙박스 대용량 2개 세트</h4><div class="price"><em>35%</em>25,900원</div><div class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/></svg>4.8 (2,341)</div><button class="cart">장바구니 담기</button></div></div>
+<div class="product"><div class="thumb"><span class="rank">2</span><button class="like ib" aria-label="찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/></svg></button></div><div class="product-info"><div class="brand">데일리룸</div><h4>논슬립 옷걸이 50개입</h4><div class="price"><em>20%</em>15,900원</div><div class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/></svg>4.7 (1,892)</div><button class="cart">장바구니 담기</button></div></div>
+<div class="product"><div class="thumb"><span class="rank">3</span><button class="like ib" aria-label="찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/></svg></button></div><div class="product-info"><div class="brand">클린하우스</div><h4>욕실 코너 선반 3단</h4><div class="price"><em>28%</em>19,800원</div><div class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/></svg>4.6 (987)</div><button class="cart">장바구니 담기</button></div></div>
+<div class="product"><div class="thumb"><span class="rank">4</span><button class="like ib" aria-label="찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/></svg></button></div><div class="product-info"><div class="brand">모던키친</div><h4>프라이팬 정리대 5단 조절형</h4><div class="price"><em>22%</em>17,500원</div><div class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/></svg>4.9 (1,205)</div><button class="cart">장바구니 담기</button></div></div>
+</div>
+</section>
+<section><div class="head"><h3 class="section-title">혼자 하기 힘든 일은<br>맡겨도 좋아요</h3></div>
+<div class="svc"><a href="#"><span><b>입주 청소</b><span>이사 전에 깨끗하게</span></span><img src="icon/icon-spray.webp" alt=""></a><a href="#"><span><b>이사</b><span>견적부터 한 번에</span></span><img src="icon/icon-truck.webp" alt=""></a><a href="#"><span><b>붙박이장 시공</b><span>우리 집 크기에 맞게</span></span><img src="icon/icon-hammer.webp" alt=""></a></div></section>
+<details><summary>쿠폰과 기획전 유의사항<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>쿠폰은 1월 11일까지 한 번만 받을 수 있어요.</li><li>3만 원 이상 살 때 쓸 수 있어요.</li><li>타임딜 상품에는 쿠폰을 함께 쓸 수 없어요.</li></ul></details>
+<div class="bottom"><button class="share" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V19h14v-6.500"/></svg></button><button class="cta">전체 상품 보러가기</button></div>
+<script>
+const links = [...document.querySelectorAll('nav a')]
+const watch = new IntersectionObserver((entries) => {
+  const on = entries.find((e) => e.isIntersecting)
+  if (!on) return
+  links.forEach((a) => {
+    const active = a.hash === '#' + on.target.id
+    active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+    if (active) a.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' })
+  })
+}, { rootMargin: '-110px 0px -70% 0px' })
+links.forEach((a) => watch.observe(document.querySelector(a.hash)))
+</script>
+</body>
+</html>

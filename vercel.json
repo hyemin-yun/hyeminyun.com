@@ -1,3 +1,4 @@
 {
+  "redirects": [{ "source": "/ohou/:path*", "destination": "/ohouse", "permanent": false }],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -69,6 +69,14 @@ export const PAGE_META: PageMeta[] = [
     image: `/og/work-${w.slug}.png`,
     imageAlt: `${w.title}. ${w.heroPill}`,
   })),
+  {
+    path: '/ohouse',
+    title: 'Hyemin Yun · 오늘의집 AI UI Designer 지원',
+    description: 'AI로 빠르게 만들고, 끝까지 다듬는 프로덕트 디자이너 윤혜민입니다. 영상과 직접 눌러 보는 화면으로 작업을 소개합니다.',
+    image: DEFAULT_IMAGE,
+    imageAlt: 'Hyemin Yun Portfolio 2027',
+    noindex: true,
+  },
   ...VARIANTS.map((v) => ({
     path: `/${v.slug}`,
     title: v.meta.title,

@@ -12,6 +12,7 @@ import {
   ToolsPage,
   WorkIndexPage,
 } from './pages/SubPages'
+import { OhousePage } from './ohouse/OhousePage'
 import './styles/site.css'
 import './styles/case-v12.css'
 
@@ -31,6 +32,10 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {/* 오늘의집 지원용 한 페이지. 예전 주소 /ohou로 들어와도 이어져요 */}
+        <Route path="/ohouse" element={<OhousePage />} />
+        <Route path="/ohouse/*" element={<Navigate to="/ohouse" replace />} />
+        <Route path="/ohou/*" element={<Navigate to="/ohouse" replace />} />
         {/* 회사별 맞춤 홈. 메뉴엔 없고 지원할 때 보낸 주소로만 들어와요 */}
         {VARIANTS.map((v) => (
           <Route key={v.slug} path={`/${v.slug}`} element={<VariantBase.Provider value={`/${v.slug}`}><VariantHomePage variant={v} /></VariantBase.Provider>} />
