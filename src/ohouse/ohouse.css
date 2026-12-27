@@ -34,7 +34,6 @@ html:has(.oh) { scroll-behavior: smooth; }
 
 .oh-panel { position: relative; border-radius: var(--oh-r); padding: clamp(16px, 4.4vw, 64px); background: var(--surface); }
 .oh-panel--norric { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 3vw, 48px); align-items: center; }
-.oh-panel--play { padding: 0; border-radius: 0; background: none; }
 .oh-window { width: 100%; border-radius: clamp(8px, 1vw, 14px); box-shadow: 0 12px 40px rgba(12, 12, 12, 0.12); }
 
 /* 누르는 프로토타입 */

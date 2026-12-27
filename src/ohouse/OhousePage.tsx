@@ -4,7 +4,6 @@ import { Hero } from '../components/Hero'
 import { ContactSection } from '../components/Sections'
 import { WORDS } from '../content/hero'
 import { CONTACT_LINKS } from '../content/site'
-import { BrandPlayground } from '../components/BrandPlayground'
 import { ClickPrototype, type Screen } from './ClickPrototype'
 import { Compare } from './Compare'
 import { FestLab } from './FestLab'
@@ -182,8 +181,6 @@ export function OhousePage() {
         links={[{ href: 'https://coui.cocode.im/', text: 'coui.cocode.im' }]}
       >
         <div className="oh-panel"><Video name="coui-components" className="oh-window" label="CoUI 문서 사이트에서 컴포넌트 목록을 훑어보는 영상" /></div>
-        <Sub title="눈이 아니라 대비로 계산한 색">색을 하나 고르면 10단계 팔레트와 네 가지 모드의 대비를 바로 계산합니다.</Sub>
-        <div className="oh-panel oh-panel--play"><BrandPlayground /></div>
       </Case>
 
       <Case
