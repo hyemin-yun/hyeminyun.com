@@ -46,7 +46,8 @@ html:has(.oh) { scroll-behavior: smooth; }
 .oh-proto__screen { position: relative; overflow: hidden; background: #fff; cursor: pointer; }
 .oh-proto__screen img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.28s; user-select: none; }
 .oh-proto__screen img.is-on { opacity: 1; }
-.oh .oh-spot { position: absolute; border-radius: 10px; }
+.oh .oh-spot { position: absolute; }
+.oh .oh-spot::after { content: ''; position: absolute; inset: -5px; }
 .oh .oh-spot.is-live { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--work); }
 .oh .oh-spot:hover { background: rgba(212, 255, 58, 0.35); }
 .oh-spot.is-hint { animation: oh-hint 0.9s ease-out; }

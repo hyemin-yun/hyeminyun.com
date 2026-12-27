@@ -15,36 +15,36 @@ import './ohouse.css'
 // 설명 대신 영상과 직접 조작하는 화면이 중심이에요. PDF 문구를 고치면 여기도 맞춰 주세요.
 
 const P = '/ohouse/'
-const BACK = { x: 0, y: 0, w: 14, h: 6.6 }
-const SEARCH = { x: 87.4, y: 0.6, w: 3.8, h: 5.6, to: 'search', label: '검색 열기' }
-const PAGES = { x: 91.2, y: 0.6, w: 3.8, h: 5.6, to: 'pages', label: '페이지 모아 보기' }
+const BACK = { x: 0.6, y: 0.9, w: 12.2, h: 4.8 }
+const SEARCH = { x: 87.95, y: 1.45, w: 2.6, h: 3.72, to: 'search', label: '검색 열기' }
+const PAGES = { x: 92, y: 1.45, w: 2.6, h: 3.72, to: 'pages', label: '페이지 모아 보기' }
 
 const GEULLO: Screen[] = [
-  { id: 'library', src: `${P}g-now-library.webp`, alt: '글로 노트 목록', spots: [{ x: 25, y: 18, w: 14.4, h: 32, to: 'editor', label: '12월 기획 회의 노트 열기' }] },
+  { id: 'library', src: `${P}g-now-library.webp`, alt: '글로 노트 목록', spots: [{ x: 24.4, y: 17.4, w: 15.5, h: 33.2, to: 'editor', label: '12월 기획 회의 노트 열기' }] },
   {
     id: 'editor', src: `${P}g-now-editor.webp`, alt: '손글씨 노트와 펜 도구 창',
-    spots: [{ x: 69.4, y: 8.4, w: 6.8, h: 5.2, to: 'tidy', label: '손글씨 정리' }, { x: 49.5, y: 56, w: 14, h: 4, to: 'pen', label: '펜 끝과 필압 자세히 설정' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
+    spots: [{ x: 69.75, y: 8.62, w: 6.15, h: 4.6, r: 32, to: 'tidy', label: '손글씨 정리' }, { x: 50, y: 56.1, w: 11.6, h: 3.8, to: 'pen', label: '펜 끝과 필압 자세히 설정' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
   },
-  { id: 'pen', src: `${P}g-now-pen.webp`, alt: '펜 끝 모양과 굵기를 고르는 펜 설정', spots: [{ x: 69.4, y: 8.4, w: 6.8, h: 5.2, to: 'tidy', label: '손글씨 정리' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }] },
+  { id: 'pen', src: `${P}g-now-pen.webp`, alt: '펜 끝 모양과 굵기를 고르는 펜 설정', spots: [{ x: 69.75, y: 8.62, w: 6.15, h: 4.6, r: 32, to: 'tidy', label: '손글씨 정리' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }] },
   {
     id: 'tidy', src: `${P}g-now-tidy.webp`, alt: '정리 전과 정리 후를 나란히 보여 주는 손글씨 정리 창',
-    spots: [{ x: 78.6, y: 89.6, w: 6, h: 5.6, to: 'done', label: '정리 적용' }, { x: 70.6, y: 89.6, w: 7.4, h: 5.6, to: 'editor', label: '원본 유지' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
+    spots: [{ x: 79.3, y: 90.3, w: 4.6, h: 4.58, to: 'done', label: '정리 적용' }, { x: 71.25, y: 90.3, w: 7.1, h: 4.58, to: 'editor', label: '원본 유지' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
   },
   {
     id: 'done', src: `${P}g-now-done.webp`, alt: '내 글씨체로 정리된 노트와 되돌리기 알림',
-    spots: [{ x: 60.6, y: 91.6, w: 6.4, h: 5, to: 'tidy', label: '되돌리기' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
+    spots: [{ x: 61.2, y: 92.1, w: 5.8, h: 3.9, to: 'tidy', label: '되돌리기' }, SEARCH, PAGES, { ...BACK, to: 'library', label: '노트 목록으로' }],
   },
-  { id: 'search', src: `${P}g-now-search.webp`, alt: '손글씨로 쓴 기획이라는 낱말을 찾은 검색 결과', spots: [{ x: 94.4, y: 8.6, w: 4.4, h: 5.6, to: 'editor', label: '검색 닫기' }, { ...BACK, to: 'library', label: '노트 목록으로' }] },
-  { id: 'pages', src: `${P}g-now-pages.webp`, alt: '페이지 두 장을 고른 페이지 모아 보기', spots: [{ x: 56.4, y: 91.4, w: 7.6, h: 5.6, to: 'export', label: '내보내기' }, { ...BACK, to: 'editor', label: '노트로 돌아가기' }] },
-  { id: 'export', src: `${P}g-now-export.webp`, alt: '형식과 범위를 고르는 내보내기 창', spots: [{ x: 74.6, y: 11.4, w: 4.4, h: 6, to: 'pages', label: '내보내기 닫기' }] },
+  { id: 'search', src: `${P}g-now-search.webp`, alt: '손글씨로 쓴 기획이라는 낱말을 찾은 검색 결과', spots: [{ x: 95.35, y: 9, w: 2.6, h: 3.72, to: 'editor', label: '검색 닫기' }, { ...BACK, to: 'library', label: '노트 목록으로' }] },
+  { id: 'pages', src: `${P}g-now-pages.webp`, alt: '페이지 두 장을 고른 페이지 모아 보기', spots: [{ x: 56.7, y: 92, w: 7.3, h: 4.2, to: 'export', label: '내보내기' }, { ...BACK, w: 19.2, to: 'editor', label: '노트로 돌아가기' }] },
+  { id: 'export', src: `${P}g-now-export.webp`, alt: '형식과 범위를 고르는 내보내기 창', spots: [{ x: 75.3, y: 12, w: 3, h: 4.3, to: 'pages', label: '내보내기 닫기' }] },
 ]
 const GEULLO_TOUR: [string, number][] = [['library', 0], ['editor', 0], ['tidy', 0], ['done', 1], ['search', 0], ['editor', 3], ['pages', 0], ['export', 0], ['pages', 1], ['editor', 4]]
 
 const BOTTARI: Screen[] = [
-  { id: 'home', src: `${P}bt-home.webp`, alt: '내 환전과 주변 환전 상대를 보여 주는 홈', spots: [{ x: 28, y: 90, w: 20, h: 7, to: 'map', label: '지도 보기' }] },
-  { id: 'map', src: `${P}bt-map.webp`, alt: '안전한 장소를 초록색으로 표시한 지도', spots: [{ x: 9, y: 80.6, w: 82, h: 6.8, to: 'warn', label: '채팅으로 약속 잡기' }, { x: 5, y: 90, w: 20, h: 7, to: 'home', label: '홈으로' }] },
-  { id: 'warn', src: `${P}bt-warn.webp`, alt: '위험한 메시지에 뜨는 경고 창', spots: [{ x: 17, y: 53.6, w: 32, h: 7, to: 'report', label: '신고하기' }, { x: 51, y: 53.6, w: 32, h: 7, to: 'map', label: '알겠어요' }] },
-  { id: 'report', src: `${P}bt-report.webp`, alt: '신고 사유를 고르는 화면', spots: [{ x: 5, y: 89.6, w: 90, h: 7, to: 'home', label: '신고하기' }, { x: 2, y: 8, w: 14, h: 6, to: 'warn', label: '뒤로' }] },
+  { id: 'home', src: `${P}bt-home.webp`, alt: '내 환전과 주변 환전 상대를 보여 주는 홈', spots: [{ x: 28, y: 90, w: 20, h: 7, r: 24, to: 'map', label: '지도 보기' }] },
+  { id: 'map', src: `${P}bt-map.webp`, alt: '안전한 장소를 초록색으로 표시한 지도', spots: [{ x: 10.57, y: 80.49, w: 78.86, h: 6.29, r: 32, to: 'warn', label: '채팅으로 약속 잡기' }, { x: 4.6, y: 90, w: 20, h: 7, r: 24, to: 'home', label: '홈으로' }] },
+  { id: 'warn', src: `${P}bt-warn.webp`, alt: '위험한 메시지에 뜨는 경고 창', spots: [{ x: 17.79, y: 54.18, w: 31.09, h: 6.29, r: 32, to: 'report', label: '신고하기' }, { x: 51.12, y: 54.18, w: 31.09, h: 6.29, r: 32, to: 'map', label: '알겠어요' }] },
+  { id: 'report', src: `${P}bt-report.webp`, alt: '신고 사유를 고르는 화면', spots: [{ x: 5.1, y: 89.76, w: 89.8, h: 6.29, r: 32, to: 'home', label: '신고하기' }, { x: 1.5, y: 7.8, w: 10.9, h: 5, r: 24, to: 'warn', label: '뒤로' }] },
 ]
 const BOTTARI_TOUR: [string, number][] = [['home', 0], ['map', 0], ['warn', 0], ['report', 0]]
 

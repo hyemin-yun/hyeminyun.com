@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-/** 누를 수 있는 곳. 위치와 크기는 화면 대비 % */
-export type Spot = { x: number; y: number; w: number; h: number; to: string; label: string }
+/** 누를 수 있는 곳. 위치와 크기는 화면 대비 %, r은 이미지 픽셀 기준 모서리 둥글기 */
+export type Spot = { x: number; y: number; w: number; h: number; r?: number; to: string; label: string }
 export type Screen = { id: string; src: string; alt: string; spots: Spot[] }
 
 const STEP_MS = 2600
@@ -74,7 +74,7 @@ export function ClickPrototype({ screens, tour, frame, width, height, label }: {
               key={`${cur}-${p.label}-${hint}`}
               type="button"
               className={`oh-spot${hint ? ' is-hint' : ''}${auto ? '' : ' is-live'}`}
-              style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%` }}
+              style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%`, borderRadius: `${((p.r ?? 16) / (p.w * width)) * 1e4}% / ${((p.r ?? 16) / (p.h * height)) * 1e4}%` }}
               aria-label={p.label}
               onClick={(e) => { e.stopPropagation(); go(p.to) }}
             />
