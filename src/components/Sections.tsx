@@ -277,7 +277,7 @@ export function Principles() {
   )
 }
 
-export function ContactSection() {
+export function ContactSection({ links = CONTACT_LINKS }: { links?: typeof CONTACT_LINKS } = {}) {
   return (
     <section className="contact page-pad" id="contact" aria-labelledby="contact-title">
       {/* 사이트의 다른 섹션처럼: 왼쪽 라벨 + 오른쪽 문장, 그 아래 얇은 선으로 나눈 연락처 목록 */}
@@ -290,7 +290,7 @@ export function ContactSection() {
         </h2>
       </div>
       <ul className="contact__list">
-        {CONTACT_LINKS.map((l) => (
+        {links.map((l) => (
           <li key={l.label} className={`contact__row${l.href ? '' : ' is-todo'}`}>
             <span className="mono-l caps">{l.label}</span>
             {l.href ? (

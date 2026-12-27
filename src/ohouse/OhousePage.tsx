@@ -1,5 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { usePageTitle } from '../pages/usePageTitle'
+import { Hero } from '../components/Hero'
+import { ContactSection } from '../components/Sections'
+import { WORDS } from '../content/hero'
+import { CONTACT_LINKS } from '../content/site'
 import { BrandPlayground } from '../components/BrandPlayground'
 import { ClickPrototype, type Screen } from './ClickPrototype'
 import { Compare } from './Compare'
@@ -7,8 +11,8 @@ import { FestLab } from './FestLab'
 import { NotificationRules } from './NotificationRules'
 import './ohouse.css'
 
-// 오늘의집 지원용 한 페이지 (/ohouse). PDF 포트폴리오와 같은 순서와 문구를 쓰고,
-// 여기서는 설명 대신 영상과 직접 조작하는 화면을 중심에 둬요. PDF 문구를 고치면 여기도 맞춰 주세요.
+// 오늘의집 지원용 한 페이지 (/ohouse). 첫 화면, 글꼴, 여백은 기본 사이트와 같고 순서와 문구는 PDF 포트폴리오를 따라요.
+// 설명 대신 영상과 직접 조작하는 화면이 중심이에요. PDF 문구를 고치면 여기도 맞춰 주세요.
 
 const P = '/ohouse/'
 const BACK = { x: 0, y: 0, w: 14, h: 6.6 }
@@ -57,6 +61,21 @@ const ROLES = [
 const INDEX = [
   ['geullo', '글로'], ['fest', 'AI 기획전'], ['coui', 'CoUI'], ['ide', 'Cocode IDE'], ['bottari', 'Bottari FX'], ['norric', 'Norric'],
 ]
+const NAV = [{ label: 'Work', to: '#geullo' }, { label: 'About', to: '#about' }, { label: 'Contact', to: '#contact' }]
+// 퍼즐 단서를 누르면 다른 페이지 대신 이 페이지의 프로젝트로 내려가요
+const CLUES: Record<number, { to: string; label: string; clue?: string }> = {
+  1: { to: '#coui', label: 'CoUI' },
+  2: { to: '#norric', label: 'Norric' },
+  3: { to: '#bottari', label: 'Bottari FX' },
+  4: { to: '#coui', label: 'CoUI' },
+  5: { to: '#fest', label: 'AI 기획전' },
+  6: { to: '#ide', label: 'Cocode IDE', clue: '말로 요청하면 화면을 만들고 고치는 AI 동료' },
+  7: { to: '#geullo', label: '글로' },
+}
+const HERO_WORDS = WORDS.map((w) => {
+  const { to, label, clue } = CLUES[w.number]
+  return { ...w, clue: clue ?? w.clue, link: { to, label } }
+})
 const CAREER = [
   { co: 'Cocode', logo: 'cocode', role: 'Product Designer (Design Engineering)', when: '2026.08 ~ 재직 중', what: '유일한 디자이너 · 앱과 웹 · AI 제작 도구 · 디자인 시스템' },
   { co: 'Norric', logo: 'norric', role: 'Product Designer Intern', when: '2026.02 ~ 2026.05', what: 'B2B SaaS · 디자인 시스템 0→1 · UX 문구 가이드 · QA 문서' },
@@ -67,16 +86,14 @@ function Case({ id, num, kind, title, lead, meta, links, children }: {
   id: string; num?: string; kind: string; title: ReactNode; lead: ReactNode; meta: string; links?: { href: string; text: string }[]; children: ReactNode
 }) {
   return (
-    <section className="oh-case" id={id} aria-labelledby={`${id}-t`}>
+    <section className="oh-case page-pad" id={id} aria-labelledby={`${id}-t`}>
       <header className="oh-case__head">
+        <p className="mono-l oh-label"><span>({num ?? 'Short'})</span>{kind}</p>
         <div>
-          <p className="oh-label">{num && <b>{num}</b>}{kind}</p>
-          <h2 id={`${id}-t`}>{title}</h2>
-        </div>
-        <div className="oh-case__lead">
-          <p>{lead}</p>
+          <h2 className="h1" id={`${id}-t`}>{title}</h2>
+          <p className="oh-lead">{lead}</p>
           <p className="oh-meta">{meta}</p>
-          {links && <p className="oh-links">{links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.text} ↗</a>)}</p>}
+          {links && <p className="oh-links mono-l">{links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.text} ↗</a>)}</p>}
         </div>
       </header>
       {children}
@@ -85,7 +102,7 @@ function Case({ id, num, kind, title, lead, meta, links, children }: {
 }
 
 function Sub({ title, children }: { title: string; children?: ReactNode }) {
-  return <div className="oh-sub"><h3>{title}</h3>{children && <p>{children}</p>}</div>
+  return <div className="oh-sub"><h3 className="h2">{title}</h3>{children && <p>{children}</p>}</div>
 }
 
 function Video({ name, label, className = '' }: { name: string; label: string; className?: string }) {
@@ -114,16 +131,14 @@ export function OhousePage() {
 
   return (
     <div className="oh">
-      <header className="oh-cover">
-        <p className="oh-cover__for">2027 Portfolio for Ohouse</p>
-        <h1>Hyemin Yun</h1>
-        <div className="oh-cover__foot">
-          <p>AI로 빠르게 만들고, <br />끝까지 다듬는 프로덕트 디자이너</p>
-          <p className="oh-cover__contact">윤혜민 <br /><a href="mailto:yuigkdl@gmail.com">yuigkdl@gmail.com</a></p>
-        </div>
-      </header>
+      <Hero subtitle="Portfolio for Ohouse" words={HERO_WORDS} nav={NAV} />
 
-      <nav className="oh-nav" aria-label="프로젝트">
+      <section className="oh-intro page-pad" aria-label="소개">
+        <p className="mono-l muted caps">(About)</p>
+        <p className="h1">AI로 빠르게 만들고, <br />끝까지 다듬는 프로덕트 디자이너</p>
+      </section>
+
+      <nav className="oh-nav mono-l" aria-label="프로젝트">
         <ul>{INDEX.map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}</ul>
       </nav>
 
@@ -134,12 +149,11 @@ export function OhousePage() {
         meta="2026.12 (1주) · 디자인, CoUI 적용, AI로 화면 수정"
         links={[{ href: 'https://www.geullo-app.com/', text: 'geullo-app.com' }, { href: 'https://apps.apple.com/app/id6847400387', text: 'App Store' }, { href: 'https://play.google.com/store/apps/details?id=im.cocode.geullo', text: 'Google Play' }]}
       >
-        <div className="oh-panel oh-panel--geullo">
-          <img className="oh-panel__logo" src={`${P}geullo-white.svg`} alt="geullo" />
+        <div className="oh-panel">
           <ClickPrototype screens={GEULLO} tour={GEULLO_TOUR} frame="tablet" width={2000} height={1397} label="글로 앱 프로토타입" />
         </div>
         <Sub title="기능은 있었지만 구분이 어려웠던 UI">{pair.note}</Sub>
-        <div className="oh-panel oh-panel--soft">
+        <div className="oh-panel">
           <Tabs items={UI_PAIRS.map((p) => p.name)} value={ui} onChange={setUi} label="비교할 곳 고르기" />
           <Compare
             key={pair.key}
@@ -167,7 +181,7 @@ export function OhousePage() {
         meta="2026.08 ~ 2026.11 · 총괄, 기획, 디자인, 개발"
         links={[{ href: 'https://coui.cocode.im/', text: 'coui.cocode.im' }]}
       >
-        <div className="oh-panel oh-panel--coui"><Video name="coui-components" className="oh-window" label="CoUI 문서 사이트에서 컴포넌트 목록을 훑어보는 영상" /></div>
+        <div className="oh-panel"><Video name="coui-components" className="oh-window" label="CoUI 문서 사이트에서 컴포넌트 목록을 훑어보는 영상" /></div>
         <Sub title="눈이 아니라 대비로 계산한 색">색을 하나 고르면 10단계 팔레트와 네 가지 모드의 대비를 바로 계산합니다.</Sub>
         <div className="oh-panel oh-panel--play"><BrandPlayground /></div>
       </Case>
@@ -178,9 +192,9 @@ export function OhousePage() {
         lead={<>원하는 것을 말하면 AI가 앱 화면을 만들고 고쳐 주는 데스크톱 앱입니다. 대화 옆에 실제 화면을 두어, <b>요청한 내용이 바로 바뀌어 보이게</b> 했습니다.</>}
         meta="2026.10 (2주) · 기획, 디자인 · 출시"
       >
-        <div className="oh-panel oh-panel--ide"><Video name="cocode-ide" className="oh-window" label="말로 요청해 예약 버튼 색을 바꾸는 Cocode IDE 영상" /></div>
+        <div className="oh-panel"><Video name="cocode-ide" className="oh-window" label="말로 요청해 예약 버튼 색을 바꾸는 Cocode IDE 영상" /></div>
         <Sub title="하나의 홈 구조, 세 가지 권한">같은 홈 화면이 권한에 따라 다른 카드와 메뉴를 보여 줍니다.</Sub>
-        <div className="oh-panel oh-panel--ide">
+        <div className="oh-panel">
           <Tabs items={ROLES.map((r) => r.name)} value={role} onChange={setRole} label="권한 바꾸기" />
           <div className="oh-window oh-roles">
             {ROLES.map((r, i) => <img key={r.name} src={r.src} alt={i === role ? r.alt : ''} aria-hidden={i !== role} className={i === role ? 'is-on' : ''} loading="lazy" width={2400} height={1500} />)}
@@ -189,12 +203,12 @@ export function OhousePage() {
       </Case>
 
       <Case
-        id="bottari" kind="Short case · C2C 환전 앱"
+        id="bottari" kind="C2C 환전 앱"
         title="AI로만 만든 화면의 구조부터 다시 설계"
         lead={<>처음 보는 사람끼리 만나 현금을 바꾸는 앱입니다. 먼저 봐야 할 것부터 보이게 다시 설계하고, <b>위험한 메시지에는 바로 경고</b>를 띄웠습니다.</>}
         meta="Bottari FX · 2026.10 (1주) · 출시 준비 중"
       >
-        <div className="oh-panel oh-panel--bottari oh-phones">
+        <div className="oh-panel oh-phones">
           <figure>
             <div className="oh-proto oh-proto--phone"><div className="oh-proto__device">
               <Compare before={{ src: `${P}bt-old-register.webp`, alt: 'AI로만 만든 환전 등록 화면' }} after={{ src: `${P}bt-register-v2.webp`, alt: '다시 설계한 환전 등록 화면' }} width={804} height={1748} label="환전 등록 처음과 지금 비교" />
@@ -213,7 +227,7 @@ export function OhousePage() {
       </Case>
 
       <Case
-        id="norric" kind="Short case · B2B SaaS"
+        id="norric" kind="B2B SaaS"
         title="알림이 다음 할 일이 되도록"
         lead={<>기관투자자의 질의서를 팀이 함께 쓰는 서비스입니다. 알림 10가지를 세 단계로 나누고, <b>다음에 행동할 사람에게만</b> 보내도록 정했습니다.</>}
         meta="Norric · 2026.02 ~ 04 · 알림 규칙, UX writing"
@@ -224,11 +238,10 @@ export function OhousePage() {
         </div>
       </Case>
 
-      <section className="oh-about" aria-labelledby="about-t">
+      <section className="oh-about page-pad" id="about" aria-labelledby="about-t">
+        <p className="mono-l muted caps">(Experience)</p>
         <div>
-          <p className="oh-label">About</p>
-          <h2 id="about-t">직접 고치고, 다음에는 <br />더 쉽게 만들 수 있게 <br />정리합니다.</h2>
-        </div>
+          <h2 className="h1" id="about-t">직접 고치고, 다음에는 <br />더 쉽게 만들 수 있게 정리합니다.</h2>
         <ul>
           {CAREER.map((c) => (
             <li key={c.co}>
@@ -238,15 +251,10 @@ export function OhousePage() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
-      <footer className="oh-cover oh-end">
-        <h2>Thank you</h2>
-        <div className="oh-cover__foot">
-          <p>AI로 빠르게 만들고, <br />끝까지 다듬는 프로덕트 디자이너</p>
-          <p className="oh-cover__contact">윤혜민 <br /><a href="mailto:yuigkdl@gmail.com">yuigkdl@gmail.com</a></p>
-        </div>
-      </footer>
+      <ContactSection links={CONTACT_LINKS.filter((l) => l.label !== 'Resume')} />
     </div>
   )
 }

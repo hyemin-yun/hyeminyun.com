@@ -6,14 +6,15 @@ import { useLinkTo } from './VariantBase'
 const TITLES: Record<Direction, string> = { across: 'Across', down: 'Down' }
 
 type Props = {
+  words: typeof WORDS
   active: number | null
   onHover: (number: number | null) => void
   onSolve: (number: number) => void
 }
 
-function ClueList({ direction, active, onHover, onSolve }: Props & { direction: Direction }) {
+function ClueList({ direction, words: all, active, onHover, onSolve }: Props & { direction: Direction }) {
   const linkTo = useLinkTo()
-  const words = WORDS.filter((w) => w.direction === direction)
+  const words = all.filter((w) => w.direction === direction)
   return (
     <section className={`clues__group clues__group--${direction}`} aria-labelledby={`clues-${direction}`}>
       <h2 id={`clues-${direction}`} className="clues__title">
@@ -49,7 +50,7 @@ function ClueList({ direction, active, onHover, onSolve }: Props & { direction: 
               }}
             >
               {w.link.hidden ? (
-                <span className="sr-only">{w.link.label} 페이지로 이동</span>
+                <span className="sr-only">{w.link.label}{w.link.to.startsWith('#') ? '로' : ' 페이지로'} 이동</span>
               ) : (
                 <>
                   {w.link.label} <span aria-hidden="true">→</span>
